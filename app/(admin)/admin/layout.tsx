@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AppShell } from "@/components/dashboard/AppShell";
 import { ClientGate } from "@/components/gates/ClientGate";
 import { AuthProviders } from "@/components/providers/AuthProviders";
 
@@ -8,7 +9,9 @@ export const metadata: Metadata = { title: "Admin", robots: { index: false, foll
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <AuthProviders>
-      <ClientGate area="admin">{children}</ClientGate>
+      <ClientGate area="admin">
+        <AppShell mode="admin">{children}</AppShell>
+      </ClientGate>
     </AuthProviders>
   );
 }

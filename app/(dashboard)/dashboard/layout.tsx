@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AppShell } from "@/components/dashboard/AppShell";
 import { ClientGate } from "@/components/gates/ClientGate";
 import { AuthProviders } from "@/components/providers/AuthProviders";
 
@@ -8,7 +9,9 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 export default function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
   return (
     <AuthProviders>
-      <ClientGate area="dashboard">{children}</ClientGate>
+      <ClientGate area="dashboard">
+        <AppShell mode="user">{children}</AppShell>
+      </ClientGate>
     </AuthProviders>
   );
 }

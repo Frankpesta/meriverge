@@ -1,6 +1,8 @@
 import type { ReactElement } from "react";
 import type { EmailBrand } from "./components/theme";
 import AccountWelcome from "./templates/AccountWelcome";
+import AdminAlert from "./templates/AdminAlert";
+import KycStatus, { kycSubjects, type KycStatusKind } from "./templates/KycStatus";
 import AuthCode from "./templates/AuthCode";
 import SecurityEvent, { securitySubject, type SecurityEventKind } from "./templates/SecurityEvent";
 
@@ -17,6 +19,24 @@ const when = (p: Props): string =>
     timeStyle: "short",
     timeZone: "UTC",
   }) + " UTC";
+
+const kyc = (kind: KycStatusKind): Entry => ({
+  subject: () => kycSubjects[kind],
+  render: (brand, p) => <KycStatus brand={brand} kind={kind} firstName={str(p, "firstName")} reason={str(p, "reason")} />,
+});
+
+const rows = (p: Props): Array<[string, string]> =>
+  Array.isArray(p.rows)
+    ? (p.rows as unknown[]).filter((r): r is [string, string] => Array.isArray(r) && r.length === 2).map(([a, b]) => [String(a), String(b)])
+    : [];
+
+/** Admin alerts share one layout; `title`, `intro`, `rows`, `path`, `cta` come from the caller. */
+const adminAlert: Entry = {
+  subject: (p) => `[Meriverge admin] ${str(p, "title")}`,
+  render: (brand, p) => (
+    <AdminAlert brand={brand} title={str(p, "title")} intro={str(p, "intro")} rows={rows(p)} path={str(p, "path") || "/admin"} cta={str(p, "cta") || "Open admin"} />
+  ),
+};
 
 const security = (kind: SecurityEventKind): Entry => ({
   subject: () => securitySubject(kind),
@@ -38,6 +58,14 @@ export const templates = {
     subject: () => "Welcome to Meriverge — verify your identity",
     render: (brand, p) => <AccountWelcome brand={brand} firstName={str(p, "firstName")} />,
   },
+  "kyc.received": kyc("received"),
+  "kyc.approved": kyc("approved"),
+  "kyc.rejected": kyc("rejected"),
+  "admin.kyc_new": adminAlert,
+  "admin.deposit_new": adminAlert,
+  "admin.withdrawal_new": adminAlert,
+  "admin.ticket_new": adminAlert,
+  "admin.contact_new": adminAlert,
   "security.2fa_enabled": security("2fa_enabled"),
   "security.2fa_disabled": security("2fa_disabled"),
   "security.password_changed": security("password_changed"),

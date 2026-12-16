@@ -30,6 +30,8 @@ export function ClientGate({ area, children }: { area: "dashboard" | "admin"; ch
     }
   }, [result, router, signOut]);
 
-  if (result === null || result.kind !== "ok") return null;
+  // While `me` loads, render the page: proxy.ts already gated this request server-side and every query is
+  // guarded, so there's nothing to hide. Only blank the page while a redirect is in flight.
+  if (result !== null && result.kind !== "ok") return null;
   return <>{children}</>;
 }

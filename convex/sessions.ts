@@ -1,7 +1,8 @@
 import { getAuthSessionId } from "@convex-dev/auth/server";
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
-import { internalMutation, mutation } from "./_generated/server";
+import type { Id } from "./_generated/dataModel";
+import { internalMutation, mutation, query, type MutationCtx } from "./_generated/server";
 import { requireUser } from "./lib/auth";
 import { fail } from "./lib/errors";
 
@@ -68,5 +69,87 @@ export const expire = internalMutation({
     }
     if (flags !== null) await ctx.db.delete("sessionFlags", flags._id);
     return null;
+  },
+});
+
+/** Active sessions for settings → security (docs/05 §18). */
+export const list = query({
+  args: {},
+  returns: v.array(
+    v.object({
+      id: v.id("authSessions"),
+      current: v.boolean(),
+      userAgent: v.optional(v.string()),
+      startedAt: v.number(),
+      keepSignedIn: v.boolean(),
+    }),
+  ),
+  handler: async (ctx) => {
+    const user = await requireUser(ctx, { allowSuspended: true });
+    const currentId = await getAuthSessionId(ctx);
+    const sessions = await ctx.db
+      .query("authSessions")
+      .withIndex("userId", (q) => q.eq("userId", user._id))
+      .take(50);
+    const out = [];
+    for (const s of sessions) {
+      const flags = await ctx.db
+        .query("sessionFlags")
+        .withIndex("by_session", (q) => q.eq("sessionId", s._id))
+        .unique();
+      out.push({
+        id: s._id,
+        current: s._id === currentId,
+        userAgent: flags?.userAgent,
+        startedAt: flags?.createdAt ?? s._creationTime,
+        keepSignedIn: flags?.keepSignedIn ?? false,
+      });
+    }
+    return out.sort((a, b) => Number(b.current) - Number(a.current) || b.startedAt - a.startedAt);
+  },
+});
+
+async function deleteSession(ctx: MutationCtx, sessionId: Id<"authSessions">) {
+  for await (const token of ctx.db.query("authRefreshTokens").withIndex("sessionId", (q) => q.eq("sessionId", sessionId))) {
+    await ctx.db.delete("authRefreshTokens", token._id);
+  }
+  const flags = await ctx.db
+    .query("sessionFlags")
+    .withIndex("by_session", (q) => q.eq("sessionId", sessionId))
+    .unique();
+  if (flags !== null) await ctx.db.delete("sessionFlags", flags._id);
+  if ((await ctx.db.get("authSessions", sessionId)) !== null) await ctx.db.delete("authSessions", sessionId);
+}
+
+export const revoke = mutation({
+  args: { sessionId: v.id("authSessions") },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const user = await requireUser(ctx, { allowSuspended: true });
+    const session = await ctx.db.get("authSessions", args.sessionId);
+    if (session === null || session.userId !== user._id) fail("NOT_FOUND", "Session not found.");
+    if (args.sessionId === (await getAuthSessionId(ctx))) fail("INVALID_STATE", "Use Sign out to end this session.");
+    await deleteSession(ctx, args.sessionId);
+    return null;
+  },
+});
+
+export const revokeOthers = mutation({
+  args: {},
+  returns: v.object({ revoked: v.number() }),
+  handler: async (ctx) => {
+    const user = await requireUser(ctx, { allowSuspended: true });
+    const currentId = await getAuthSessionId(ctx);
+    const sessions = await ctx.db
+      .query("authSessions")
+      .withIndex("userId", (q) => q.eq("userId", user._id))
+      .take(100);
+    let revoked = 0;
+    for (const s of sessions) {
+      if (s._id === currentId) continue;
+      await deleteSession(ctx, s._id);
+      revoked++;
+    }
+    return { revoked };
   },
 });

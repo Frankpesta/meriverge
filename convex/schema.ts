@@ -432,6 +432,17 @@ export default defineSchema({
     updatedAt: v.number(),
   }).index("by_key", ["key"]),
 
+  // D27: every uploaded file is registered to its uploader; domain mutations attach it exactly once.
+  uploads: defineTable({
+    storageId: v.id("_storage"),
+    ownerId: v.id("users"),
+    purpose: v.union(v.literal("kyc"), v.literal("deposit"), v.literal("ticket")),
+    attachedTo: v.optional(v.string()), // "kycSubmissions:<id>" etc.
+    createdAt: v.number(),
+  })
+    .index("by_storage", ["storageId"])
+    .index("by_attached_created", ["attachedTo", "createdAt"]),
+
   counters: defineTable({ name: v.string(), value: v.number() }).index("by_name", ["name"]),
 
   newsletterSubscribers: defineTable({ email: v.string(), createdAt: v.number() }).index("by_email", [

@@ -14,6 +14,17 @@ const isGuestOnly = createRouteMatcher(["/sign-in", "/sign-up"]);
 const isDashboard = createRouteMatcher(["/dashboard(.*)"]);
 const isAdmin = createRouteMatcher(["/admin(.*)"]);
 
+async function fetchMe(token: string | undefined) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      return await fetchQuery(api.users.me, {}, { token });
+    } catch (err) {
+      if (attempt === 1) console.warn("[proxy] users.me unavailable:", err instanceof Error ? err.message : err);
+    }
+  }
+  return "unavailable" as const;
+}
+
 export default convexAuthNextjsMiddleware(
   async (request, { convexAuth }) => {
     const path = request.nextUrl.pathname;
@@ -32,7 +43,10 @@ export default convexAuthNextjsMiddleware(
     }
 
     const token = await convexAuth.getToken();
-    const me = await fetchQuery(api.users.me, {}, { token });
+    const me = await fetchMe(token);
+    // Convex unreachable (transient network error): let the page load. ClientGate applies the same rules once
+    // the client connects, and every Convex function enforces access itself — the proxy is not the boundary.
+    if (me === "unavailable") return;
     const result = isAdmin(request) ? adminGate(me, path) : dashboardGate(me, path);
     switch (result.kind) {
       case "ok":

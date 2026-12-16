@@ -8,13 +8,20 @@
  * @module
  */
 
+import type * as account from "../account.js";
+import type * as admin_kyc from "../admin/kyc.js";
 import type * as auth from "../auth.js";
+import type * as crons from "../crons.js";
 import type * as emails_data from "../emails/data.js";
 import type * as emails_send from "../emails/send.js";
+import type * as files from "../files.js";
 import type * as http from "../http.js";
+import type * as kyc from "../kyc.js";
 import type * as lib_audit from "../lib/audit.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_errors from "../lib/errors.js";
+import type * as lib_files from "../lib/files.js";
+import type * as lib_labels from "../lib/labels.js";
 import type * as lib_ledger from "../lib/ledger.js";
 import type * as lib_money from "../lib/money.js";
 import type * as lib_notify from "../lib/notify.js";
@@ -27,7 +34,9 @@ import type * as lib_totp from "../lib/totp.js";
 import type * as lib_turnstile from "../lib/turnstile.js";
 import type * as lib_users from "../lib/users.js";
 import type * as lib_validators from "../lib/validators.js";
+import type * as notifications from "../notifications.js";
 import type * as sessions from "../sessions.js";
+import type * as shell from "../shell.js";
 import type * as testing from "../testing.js";
 import type * as twoFactor from "../twoFactor.js";
 import type * as twoFactorNode from "../twoFactorNode.js";
@@ -40,13 +49,20 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  account: typeof account;
+  "admin/kyc": typeof admin_kyc;
   auth: typeof auth;
+  crons: typeof crons;
   "emails/data": typeof emails_data;
   "emails/send": typeof emails_send;
+  files: typeof files;
   http: typeof http;
+  kyc: typeof kyc;
   "lib/audit": typeof lib_audit;
   "lib/auth": typeof lib_auth;
   "lib/errors": typeof lib_errors;
+  "lib/files": typeof lib_files;
+  "lib/labels": typeof lib_labels;
   "lib/ledger": typeof lib_ledger;
   "lib/money": typeof lib_money;
   "lib/notify": typeof lib_notify;
@@ -59,7 +75,9 @@ declare const fullApi: ApiFromModules<{
   "lib/turnstile": typeof lib_turnstile;
   "lib/users": typeof lib_users;
   "lib/validators": typeof lib_validators;
+  notifications: typeof notifications;
   sessions: typeof sessions;
+  shell: typeof shell;
   testing: typeof testing;
   twoFactor: typeof twoFactor;
   twoFactorNode: typeof twoFactorNode;

@@ -25,3 +25,14 @@
 - Tests: 42 unit/convex-test (guards matrix, account creation, referrals, admin seeding, 24 h session expiry, 2FA challenge, gates) + 8 Playwright (desktop 1440 + mobile 360): sign-up → OTP → `/dashboard/verification`, KYC redirect, protected-route redirects, generic wrong-password error, user gets 404 on `/admin`, admin → `/admin/account`.
 
 **Next:** Phase 1 (marketing) or Phase 3 (dashboard shell, KYC, settings/2FA UI, admin KYC review).
+
+## 2026-12-16 — Phase 3: Dashboard shell, KYC, settings, admin KYC ✅
+- Shell (`components/dashboard`): sidebar per Sidebar.dc.html (locked mode before KYC, balance card, user card + sign out; admin sections with live badges), mobile header + drawer, bottom tab bar (raised Deposit; reduced set before KYC), top bar (title, reference search, notification bell popover, avatar menu), banners (maintenance, 2FA nudge dismissible 7 days).
+- `/dashboard/verification` per Kyc.dc.html: stepper, form/pending/rejected states, `FileDrop` (drag-drop, browse, camera capture, progress, preview, replace/remove), sticky mobile CTA, one-time "verified" toast on approval.
+- `/dashboard/notifications` (grouped, filter, mark read/all, load more), `/dashboard/settings/{profile,security,notifications}`, `/dashboard/suspended`.
+- 2FA UI: QR + manual key → code → 8 recovery codes (copy/download once); disable with code (not for admins). Change password (current password required; other sessions signed out). Active sessions with revoke / revoke others.
+- Admin: `/admin/kyc` queue (tabs + counts, desktop side panel with auto-advance, mobile → detail), `/admin/kyc/[id]` (history), secure document viewer (zoom/rotate, inline PDF, download), confirm dialogs, `/admin/account` with blocking 2FA setup.
+- Backend: `kyc.ts`, `admin/kyc.ts`, `files.ts` + authenticated `/files/` endpoint (D27), `notifications.ts`, `account.ts`, `sessions.list/revoke/revokeOthers`, `shell.ts`, daily orphan-upload cron. Emails: `kyc.received/approved/rejected`, `admin.*` alert template.
+- Tests: 54 unit/convex-test (KYC state machine, file ownership/type/single-use, private-file access, notifications ownership, profile lock, session revocation) + 12 Playwright incl. full KYC flow (allow-list, submit with uploads, admin enables 2FA via UI, reject with reason → live → resubmit → approve → live unlock) and a no-horizontal-scroll check at 360px.
+
+**Next:** Phase 1 (marketing) or Phase 4 (wallets, deposits, referrals).

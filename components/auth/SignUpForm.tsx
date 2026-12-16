@@ -132,7 +132,7 @@ export function SignUpForm({
           <FieldLabel htmlFor="referralCode" hint="(optional)">
             Referral code
           </FieldLabel>
-          <TextInput id="referralCode" name="referralCode" defaultValue={referralCode} maxLength={8} autoCapitalize="characters" className="font-mono uppercase" />
+          <TextInput id="referralCode" name="referralCode" defaultValue={referralCode} maxLength={8} autoCapitalize="characters" className="font-mono uppercase placeholder:normal-case" />
         </div>
       </div>
       <CheckboxField

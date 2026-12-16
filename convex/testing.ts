@@ -44,3 +44,23 @@ export const makeAdmin = internalMutation({
     return null;
   },
 });
+
+/** E2E only: latest KYC submission id for an email. */
+export const latestSubmission = internalQuery({
+  args: { email: v.string() },
+  returns: v.union(v.id("kycSubmissions"), v.null()),
+  handler: async (ctx, args) => {
+    if (env.E2E !== "true") return null;
+    const user = await ctx.db
+      .query("users")
+      .withIndex("email", (q) => q.eq("email", args.email.toLowerCase()))
+      .unique();
+    if (!user) return null;
+    const sub = await ctx.db
+      .query("kycSubmissions")
+      .withIndex("by_user", (q) => q.eq("userId", user._id))
+      .order("desc")
+      .first();
+    return sub?._id ?? null;
+  },
+});
