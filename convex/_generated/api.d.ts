@@ -10,8 +10,12 @@
 
 import type * as account from "../account.js";
 import type * as admin_kyc from "../admin/kyc.js";
+import type * as admin_payments from "../admin/payments.js";
+import type * as admin_settings from "../admin/settings.js";
+import type * as admin_wallets from "../admin/wallets.js";
 import type * as auth from "../auth.js";
 import type * as crons from "../crons.js";
+import type * as deposits from "../deposits.js";
 import type * as emails_data from "../emails/data.js";
 import type * as emails_send from "../emails/send.js";
 import type * as files from "../files.js";
@@ -20,6 +24,7 @@ import type * as kyc from "../kyc.js";
 import type * as lib_audit from "../lib/audit.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_errors from "../lib/errors.js";
+import type * as lib_explorers from "../lib/explorers.js";
 import type * as lib_files from "../lib/files.js";
 import type * as lib_labels from "../lib/labels.js";
 import type * as lib_ledger from "../lib/ledger.js";
@@ -27,6 +32,7 @@ import type * as lib_money from "../lib/money.js";
 import type * as lib_notify from "../lib/notify.js";
 import type * as lib_password from "../lib/password.js";
 import type * as lib_rateLimit from "../lib/rateLimit.js";
+import type * as lib_referrals from "../lib/referrals.js";
 import type * as lib_refs from "../lib/refs.js";
 import type * as lib_schedule from "../lib/schedule.js";
 import type * as lib_settings from "../lib/settings.js";
@@ -35,12 +41,14 @@ import type * as lib_turnstile from "../lib/turnstile.js";
 import type * as lib_users from "../lib/users.js";
 import type * as lib_validators from "../lib/validators.js";
 import type * as notifications from "../notifications.js";
+import type * as referrals from "../referrals.js";
 import type * as sessions from "../sessions.js";
 import type * as shell from "../shell.js";
 import type * as testing from "../testing.js";
 import type * as twoFactor from "../twoFactor.js";
 import type * as twoFactorNode from "../twoFactorNode.js";
 import type * as users from "../users.js";
+import type * as wallets from "../wallets.js";
 
 import type {
   ApiFromModules,
@@ -51,8 +59,12 @@ import type {
 declare const fullApi: ApiFromModules<{
   account: typeof account;
   "admin/kyc": typeof admin_kyc;
+  "admin/payments": typeof admin_payments;
+  "admin/settings": typeof admin_settings;
+  "admin/wallets": typeof admin_wallets;
   auth: typeof auth;
   crons: typeof crons;
+  deposits: typeof deposits;
   "emails/data": typeof emails_data;
   "emails/send": typeof emails_send;
   files: typeof files;
@@ -61,6 +73,7 @@ declare const fullApi: ApiFromModules<{
   "lib/audit": typeof lib_audit;
   "lib/auth": typeof lib_auth;
   "lib/errors": typeof lib_errors;
+  "lib/explorers": typeof lib_explorers;
   "lib/files": typeof lib_files;
   "lib/labels": typeof lib_labels;
   "lib/ledger": typeof lib_ledger;
@@ -68,6 +81,7 @@ declare const fullApi: ApiFromModules<{
   "lib/notify": typeof lib_notify;
   "lib/password": typeof lib_password;
   "lib/rateLimit": typeof lib_rateLimit;
+  "lib/referrals": typeof lib_referrals;
   "lib/refs": typeof lib_refs;
   "lib/schedule": typeof lib_schedule;
   "lib/settings": typeof lib_settings;
@@ -76,12 +90,14 @@ declare const fullApi: ApiFromModules<{
   "lib/users": typeof lib_users;
   "lib/validators": typeof lib_validators;
   notifications: typeof notifications;
+  referrals: typeof referrals;
   sessions: typeof sessions;
   shell: typeof shell;
   testing: typeof testing;
   twoFactor: typeof twoFactor;
   twoFactorNode: typeof twoFactorNode;
   users: typeof users;
+  wallets: typeof wallets;
 }>;
 
 /**

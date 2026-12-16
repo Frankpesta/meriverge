@@ -4,6 +4,8 @@ import AccountWelcome from "./templates/AccountWelcome";
 import AdminAlert from "./templates/AdminAlert";
 import KycStatus, { kycSubjects, type KycStatusKind } from "./templates/KycStatus";
 import AuthCode from "./templates/AuthCode";
+import DepositStatus, { depositSubjects, type DepositKind } from "./templates/DepositStatus";
+import ReferralReward from "./templates/ReferralReward";
 import SecurityEvent, { securitySubject, type SecurityEventKind } from "./templates/SecurityEvent";
 
 // Template registry: key → subject + element. Keys follow docs/09-emails.md §3.
@@ -38,6 +40,30 @@ const adminAlert: Entry = {
   ),
 };
 
+const num = (p: Props, k: string): number => (typeof p[k] === "number" ? (p[k] as number) : 0);
+const optNum = (p: Props, k: string): number | undefined => (typeof p[k] === "number" ? (p[k] as number) : undefined);
+
+const deposit = (kind: DepositKind): Entry => ({
+  subject: (p) => depositSubjects[kind](str(p, "ref")),
+  render: (brand, p) => (
+    <DepositStatus
+      brand={brand}
+      kind={kind}
+      firstName={str(p, "firstName")}
+      reference={str(p, "ref")}
+      depositId={str(p, "depositId")}
+      coin={str(p, "coin")}
+      network={str(p, "network")}
+      claimedCents={num(p, "claimedCents")}
+      creditedCents={optNum(p, "creditedCents")}
+      availableCents={optNum(p, "availableCents")}
+      txHash={str(p, "txHash")}
+      reviewHours={optNum(p, "reviewHours")}
+      reason={str(p, "reason")}
+    />
+  ),
+});
+
 const security = (kind: SecurityEventKind): Entry => ({
   subject: () => securitySubject(kind),
   render: (brand, p) => <SecurityEvent brand={brand} kind={kind} firstName={str(p, "firstName")} when={when(p)} />,
@@ -61,6 +87,15 @@ export const templates = {
   "kyc.received": kyc("received"),
   "kyc.approved": kyc("approved"),
   "kyc.rejected": kyc("rejected"),
+  "deposit.received": deposit("received"),
+  "deposit.approved": deposit("approved"),
+  "deposit.rejected": deposit("rejected"),
+  "referral.reward": {
+    subject: (p) => `You earned a ${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(num(p, "amountCents") / 100)} referral reward`,
+    render: (brand, p) => (
+      <ReferralReward brand={brand} firstName={str(p, "firstName")} referredFirstName={str(p, "referredFirstName")} amountCents={num(p, "amountCents")} />
+    ),
+  },
   "admin.kyc_new": adminAlert,
   "admin.deposit_new": adminAlert,
   "admin.withdrawal_new": adminAlert,

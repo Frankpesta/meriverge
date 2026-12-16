@@ -64,3 +64,36 @@ export const latestSubmission = internalQuery({
     return sub?._id ?? null;
   },
 });
+
+/** E2E only: mark a test user's KYC approved (the KYC UI has its own spec). */
+export const approveKyc = internalMutation({
+  args: { email: v.string() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    if (env.E2E !== "true") return null;
+    const user = await ctx.db
+      .query("users")
+      .withIndex("email", (q) => q.eq("email", args.email.toLowerCase()))
+      .unique();
+    if (user) await ctx.db.patch("users", user._id, { kycStatus: "approved", kycApprovedAt: Date.now() });
+    return null;
+  },
+});
+
+/** E2E only: soft-delete test wallets with this address (skips any with pending deposits). */
+export const retireWallets = internalMutation({
+  args: { address: v.string() },
+  returns: v.number(),
+  handler: async (ctx, args) => {
+    if (env.E2E !== "true") return 0;
+    let retired = 0;
+    for (const w of await ctx.db.query("wallets").take(500)) {
+      if (w.address !== args.address || w.deletedAt !== undefined) continue;
+      const pending = await ctx.db.query("deposits").withIndex("by_wallet", (q) => q.eq("walletId", w._id).eq("status", "pending")).first();
+      if (pending) continue;
+      await ctx.db.patch("wallets", w._id, { deletedAt: Date.now(), isActive: false, withdrawalsEnabled: false });
+      retired++;
+    }
+    return retired;
+  },
+});

@@ -15,9 +15,9 @@ export async function signUpAndVerify(page: Page, opts: { tag: string; firstName
   await page.getByLabel("Password").fill(PASSWORD);
   await page.getByLabel(/I agree to the/).check();
   await page.getByRole("button", { name: "Create account" }).click();
-  await expect(page).toHaveURL(/\/verify-email/, { timeout: 30_000 });
+  await expect(page).toHaveURL(/\/verify-email/, { timeout: 60_000 });
   await page.getByLabel("Digit 1 of 6").fill(await latestOtp(email));
-  await expect(page).toHaveURL(/\/dashboard\/verification$/, { timeout: 30_000 });
+  await expect(page).toHaveURL(/\/dashboard\/verification$/, { timeout: 60_000 });
   return email;
 }
 

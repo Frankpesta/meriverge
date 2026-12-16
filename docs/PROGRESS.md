@@ -36,3 +36,13 @@
 - Tests: 54 unit/convex-test (KYC state machine, file ownership/type/single-use, private-file access, notifications ownership, profile lock, session revocation) + 12 Playwright incl. full KYC flow (allow-list, submit with uploads, admin enables 2FA via UI, reject with reason → live → resubmit → approve → live unlock) and a no-horizontal-scroll check at 360px.
 
 **Next:** Phase 1 (marketing) or Phase 4 (wallets, deposits, referrals).
+
+## 2026-12-17 — Phase 4: Wallets, deposits, ledger, referrals ✅
+- Network registry (`convex/lib/explorers.ts`): strict address + tx-hash formats and explorer links for 9 networks.
+- Admin: `/admin/wallets` (cards with active toggle, edit/delete with confirm, add form with live QR and per-network address check, inline fees & minimums table with one Save, referral % card), `/admin/wallets/new`, `/admin/wallets/[id]` (totals, pending lock notice, edit). `/admin/payments` deposits queue (counts + totals, status filters, DEP-/email search, desktop review panel), `/admin/deposits/[id]` (review, timeline, user card, internal note, ledger entries).
+- Review: explorer link, private screenshot viewer, USD-to-credit prefilled with difference shown, required "funds arrived" confirmation, approve/reject confirm dialogs.
+- User: `/dashboard/deposit` (Deposit.dc.html desktop; MobileDeposit.dc.html 4-step wizard with sticky CTA), approx. crypto from `/api/market` (CoinGecko, 60 s cache), `/dashboard/deposits/[id]` (status hero, timeline, details, cancel, contact support), `/dashboard/referrals` (link/code, WhatsApp/X/native share, stats, masked list).
+- Money: approval posts one `deposit` ledger entry (ref = DEP-…), lifetime deposited, referral reward on the first deposited deposit only (`REF-…`, floor of bps). Emails: `deposit.received/approved/rejected`, `referral.reward`, `admin.deposit_new`.
+- Tests: 69 unit/convex-test (hash single-use incl. case + cancelled edge, minimums, KYC + maintenance gates, max 5 pending, owner-only cancel, approve-once exact cents, reject no effect, referral once + rounding + suspended referrer + rate setting, wallet address/fee/pending guards, label privacy, ledger invariants) + 14 Playwright (new: admin adds wallet → referral link → referred user deposits via wizard → admin approves → live balance + referrer reward; desktop and mobile).
+
+**Next:** Phase 5 (plans & investments) — or Phase 6 (withdrawals) / Phase 1 (marketing).
