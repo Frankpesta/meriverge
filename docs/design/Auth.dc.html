@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Sign up or sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.drt{stroke-dasharray:1;stroke-dashoffset:1;animation:mvDraw 2s cubic-bezier(.6,0,.2,1) forwards}
+.in{animation:mvIn .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvDraw{to{stroke-dashoffset:0}}
+@keyframes mvIn{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes mvPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.fld{width:100%;padding:15px 16px;border-radius:13px;border:1px solid rgba(255,255,255,.12);background:#0D1017;color:#F4F5F7;font:inherit;font-size:15px;transition:border-color .25s,box-shadow .25s}.fld:focus{outline:none;border-color:#D7263D;box-shadow:0 0 0 4px rgba(215,38,61,.18)}
+.lbl{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2;margin-bottom:8px}
+.btn{transition:transform .2s,box-shadow .3s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,77,94,.75)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 480px;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 30%,#2A0A10,#07080C 70%);padding:48px;display:flex;flex-direction:column;justify-content:space-between;min-height:560px;border-right:1px solid rgba(255,255,255,.06)">
+<a href="Main.dc.html" aria-label="Meriverge home" style="display:flex;align-items:center;gap:10px;position:relative;z-index:1"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32V11l12 12.5" fill="none" stroke="#D7263D" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 23.5L32 11v21" fill="none" stroke="#F4F5F7" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 3.5l3.4 3.4L20 10.3l-3.4-3.4z" fill="#FF4D5E"/></svg><span style="font-family:Sora,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.035em">Meriverge</span></a>
+<svg viewBox="0 0 600 420" style="position:absolute;left:0;top:22%;width:100%;height:auto;opacity:.9" aria-hidden="true"><g fill="none" stroke-width="1.4"><path class="drt" pathLength="1" d="M0 40 C240 40 260 220 320 220" stroke="rgba(255,255,255,.2)"/><path class="drt" style="animation-delay:.15s" pathLength="1" d="M0 130 C230 130 270 220 320 220" stroke="rgba(255,255,255,.28)"/><path class="drt" style="animation-delay:.3s" pathLength="1" d="M0 220 H320" stroke="#D7263D"/><path class="drt" style="animation-delay:.45s" pathLength="1" d="M0 310 C230 310 270 220 320 220" stroke="rgba(255,255,255,.28)"/><path class="drt" style="animation-delay:.6s" pathLength="1" d="M0 400 C240 400 260 220 320 220" stroke="rgba(255,255,255,.18)"/><path class="drt" style="animation-delay:.9s" pathLength="1" d="M320 220 C400 220 430 70 600 40" stroke="#FF4D5E" stroke-width="2.6"/></g><circle cx="320" cy="220" r="8" fill="#FF4D5E"/></svg>
+<div style="position:relative;z-index:1">
+<h2 style="margin:0;font-family:Sora,sans-serif;font-size:clamp(34px,3.4vw,52px);line-height:1.02;letter-spacing:-.04em">Every market.<br>One account.</h2>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:28px;font-size:14px;color:#C9CED8"><span>✓&#160; Verified accounts and 2FA by default</span><span>✓&#160; A dedicated account manager</span><span>✓&#160; Withdraw only to addresses you confirm</span></div>
+</div>
+</aside>
+<main style="flex:1 1 520px;display:flex;align-items:center;justify-content:center;padding:48px 24px">
+<div style="width:100%;max-width:500px">
+<div role="tablist" aria-label="Account" style="display:flex;padding:5px;border-radius:14px;background:#10131B;border:1px solid rgba(255,255,255,.08)"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="flex:1;padding:12px;border:0;border-radius:10px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:{{t.bg}};color:{{t.fg}};transition:background .3s,color .3s">{{t.k}}</button></sc-for></div>
+
+<sc-if value="{{isUp}}" hint-placeholder-val="{{true}}">
+<form class="in" style="margin-top:32px">
+<h1 style="margin:0;font-family:Sora,sans-serif;font-size:34px;letter-spacing:-.035em">Create your account</h1>
+<p style="margin:8px 0 0;color:#9AA3B2">It takes about two minutes.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px">
+<div style="min-width:0"><label class="lbl" for="fn">First name</label><input id="fn" class="fld" autocomplete="given-name"></div>
+<div style="min-width:0"><label class="lbl" for="ln">Last name</label><input id="ln" class="fld" autocomplete="family-name"></div>
+<div style="grid-column:span 2"><label class="lbl" for="em">Email</label><input id="em" class="fld" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div style="min-width:0"><label class="lbl" for="co">Country</label><select id="co" class="fld"><option>Nigeria</option><option>United States</option><option>United Kingdom</option><option>Other…</option></select></div>
+<div style="min-width:0"><label class="lbl" for="ph">Phone</label><input id="ph" class="fld" type="tel" autocomplete="tel" placeholder="+234 …"></div>
+<div style="grid-column:span 2"><label class="lbl" for="pw">Password</label><input id="pw" class="fld" type="password" autocomplete="new-password" placeholder="At least 12 characters"><div style="display:flex;gap:4px;margin-top:10px"><span style="flex:1;height:4px;border-radius:2px;background:#D7263D"></span><span style="flex:1;height:4px;border-radius:2px;background:#E8B86B"></span><span style="flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.1)"></span><span style="flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.1)"></span></div></div>
+<div style="grid-column:span 2"><label class="lbl" for="rf">Referral code <span style="text-transform:none;letter-spacing:0;color:#7E8799">(optional)</span></label><input id="rf" class="fld"></div>
+</div>
+<label style="display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:14px;color:#AEB5C2;line-height:1.5"><input type="checkbox" style="margin-top:3px;width:18px;height:18px;accent-color:#D7263D">I agree to the <a href="Legal.dc.html" style="color:#FF8A94">Terms</a> and <a href="Legal.dc.html" style="color:#FF8A94">Risk disclosure</a>.</label>
+<button type="button" class="btn" style="width:100%;margin-top:24px;padding:17px;border:0;border-radius:14px;background:#D7263D;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer">Create account</button>
+<p style="margin:18px 0 0;text-align:center;font-size:13px;color:#7E8799">We’ll email a code to confirm it’s you.</p>
+</form>
+</sc-if>
+
+<sc-if value="{{isIn}}" hint-placeholder-val="{{false}}">
+<form class="in" style="margin-top:32px">
+<h1 style="margin:0;font-family:Sora,sans-serif;font-size:34px;letter-spacing:-.035em">Welcome back</h1>
+<p style="margin:8px 0 0;color:#9AA3B2">Sign in to your dashboard.</p>
+<div style="display:flex;flex-direction:column;gap:16px;margin-top:28px">
+<div><label class="lbl" for="si">Email or username</label><input id="si" class="fld" autocomplete="username"></div>
+<div><div style="display:flex;justify-content:space-between"><label class="lbl" for="sp">Password</label><a href="Help.dc.html" style="font-size:13px;color:#FF8A94">Forgot?</a></div><input id="sp" class="fld" type="password" autocomplete="current-password"></div>
+</div>
+<label style="display:flex;gap:10px;align-items:center;margin-top:18px;font-size:14px;color:#AEB5C2"><input type="checkbox" style="width:18px;height:18px;accent-color:#D7263D">Keep me signed in on this device</label>
+<button type="button" class="btn" style="width:100%;margin-top:24px;padding:17px;border:0;border-radius:14px;background:#D7263D;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer">Sign in</button>
+<div style="margin-top:22px;padding:16px 18px;border-radius:14px;background:rgba(61,220,151,.06);border:1px solid rgba(61,220,151,.25);font-size:13px;color:#9DD9BE;line-height:1.55">Check the address bar reads <b>[meriverge domain]</b> before entering your password. You’ll be asked for your 2FA code next.</div>
+</form>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { m: 'up' }; }
+  renderVals() {
+    const m = this.state.m;
+    return {
+      isUp: m === 'up', isIn: m === 'in',
+      tabs: [['up', 'Create account'], ['in', 'Sign in']].map(([k, l]) => ({ k: l, on: k === m ? 'true' : 'false', bg: k === m ? '#D7263D' : 'transparent', fg: k === m ? '#fff' : '#9AA3B2', pick: () => this.setState({ m: k }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

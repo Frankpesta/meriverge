@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — About</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.rv{animation:mvRise linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+.rvs{animation:mvScale linear both;animation-timeline:view();animation-range:entry 5% cover 32%}
+.rvl{animation:mvLeft linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+.drw{stroke-dasharray:1;stroke-dashoffset:1;animation:mvDraw linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+.in{animation:mvIn .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvRise{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+@keyframes mvScale{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes mvLeft{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+@keyframes mvDraw{to{stroke-dashoffset:0}}
+@keyframes mvIn{from{opacity:0;transform:translateY(28px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes mvMarq{to{transform:translateX(-50%)}}
+.lift{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}.lift:hover{transform:translateY(-8px);border-color:rgba(215,38,61,.6)!important;box-shadow:0 30px 70px -24px rgba(215,38,61,.5)}
+.btn{transition:transform .2s,box-shadow .3s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,77,94,.75)}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}.ul:hover{background-size:100% 1px}
+.marq{animation:mvMarq 40s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+<dc-import name="Nav" active="about" hint-size="100%,72px"></dc-import>
+
+<section style="padding:96px 24px 72px;position:relative">
+<div style="position:absolute;width:560px;height:560px;left:-160px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(215,38,61,.22),transparent 65%)"></div>
+<div style="position:relative;max-width:1240px;margin:0 auto">
+<div class="in" style="font-size:13px;color:#7E8799"><a href="Main.dc.html" class="ul">Home</a> &#160;/&#160; <span style="color:#C9CED8">About</span></div>
+<h1 class="in" style="animation-delay:.1s;margin:28px 0 0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(48px,7vw,104px);line-height:.96;letter-spacing:-.045em;max-width:1100px">Trust, experience, expertise — <span style="color:#FF4D5E">and knowledge.</span></h1>
+<p class="in" style="animation-delay:.22s;margin:32px 0 0;max-width:640px;font-size:19px;line-height:1.65;color:#AEB5C2">Meriverge is an investment company focused on trading in financial markets and digital-asset exchanges, real estate, stocks and gold — all run by qualified professional traders.</p>
+</div>
+</section>
+
+<div style="border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden;padding:26px 0"><div class="marq" style="display:flex;width:max-content"><sc-for list="{{words}}" as="w" hint-placeholder-count="12"><span style="padding:0 32px;font-family:Sora,sans-serif;font-size:44px;font-weight:600;letter-spacing:-.03em;color:{{w.c}};white-space:nowrap">{{w.t}}</span></sc-for></div></div>
+
+<section style="padding:120px 24px"><div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:64px">
+<div class="rvl"><div style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#FF4D5E;font-weight:600">Who we are</div><h2 style="margin:18px 0 0;font-family:Sora,sans-serif;font-size:clamp(34px,4vw,54px);letter-spacing:-.035em;line-height:1.05">One platform for wealth across every major market.</h2></div>
+<div class="rv" style="color:#AEB5C2;font-size:17px;line-height:1.8"><p style="margin:0">We give investors access to funds and assets across capital markets — foreign exchange, gold, digital currencies, ETFs and listed equities — alongside portfolio management, retirement planning and long-term cash-flow modelling.</p><p style="margin:20px 0 0">Our job is to make that breadth simple: one account, one dashboard, one named account manager, and reporting you can actually read.</p></div>
+</div></section>
+
+<section style="padding:0 24px 120px"><div style="max-width:1240px;margin:0 auto">
+<div class="rv"><div style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#FF4D5E;font-weight:600">Our journey</div><h2 style="margin:18px 0 0;font-family:Sora,sans-serif;font-size:clamp(34px,4vw,54px);letter-spacing:-.035em">From registration to launch</h2></div>
+<div style="position:relative;margin-top:64px;padding-left:48px">
+<svg viewBox="0 0 4 600" preserveAspectRatio="none" style="position:absolute;left:11px;top:8px;width:4px;height:calc(100% - 16px)" aria-hidden="true"><path class="drw" pathLength="1" d="M2 0V600" stroke="#D7263D" stroke-width="2"/></svg>
+<div style="display:flex;flex-direction:column;gap:44px">
+<sc-for list="{{timeline}}" as="m" hint-placeholder-count="4">
+<div class="rv" style="position:relative"><span style="position:absolute;left:-46px;top:6px;width:22px;height:22px;border-radius:50%;background:#07080C;border:2px solid #FF4D5E;box-shadow:0 0 18px rgba(255,77,94,.6)"></span><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#FF8A94">{{m.d}}</div><div style="margin-top:8px;font-family:Sora,sans-serif;font-size:26px;font-weight:600;letter-spacing:-.02em">{{m.t}}</div><p style="margin:10px 0 0;max-width:620px;color:#9AA3B2;line-height:1.65">{{m.x}}</p></div>
+</sc-for>
+</div>
+</div>
+</div></section>
+
+<section style="background:#F4F1EC;color:#0B0D13;padding:120px 24px;border-radius:40px 40px 0 0"><div style="max-width:1240px;margin:0 auto">
+<div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px"><div><div style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#B0182C;font-weight:600">One-of-a-kind</div><h2 style="margin:18px 0 0;font-family:Sora,sans-serif;font-size:clamp(40px,5.4vw,80px);letter-spacing:-.045em;line-height:1">Why Meriverge</h2></div><p style="margin:0;max-width:420px;color:#525A68;font-size:17px;line-height:1.6">Eight commitments we hold ourselves to — and that you can hold us to.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:56px">
+<sc-for list="{{why}}" as="w" hint-placeholder-count="8">
+<div class="rv lift" style="padding:30px;border-radius:24px;background:#fff;border:1px solid rgba(11,13,19,.08)"><span style="width:52px;height:52px;border-radius:50%;background:#FBE4E6;display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B0182C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{w.icon}}"/></svg></span><div style="margin-top:22px;font-family:Sora,sans-serif;font-size:18px;font-weight:600;letter-spacing:-.01em">{{w.t}}</div><p style="margin:10px 0 0;color:#525A68;line-height:1.6;font-size:14px">{{w.d}}</p></div>
+</sc-for>
+</div>
+</div></section>
+
+<section style="background:#F4F1EC;padding:0 24px 120px"><div class="rvs" style="max-width:1240px;margin:0 auto;border-radius:36px;background:#0B0D13;color:#F4F5F7;padding:72px 64px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 480px"><div style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#FF8A94;font-weight:600">Meriverge Community Fund</div><h2 style="margin:18px 0 0;font-family:Sora,sans-serif;font-size:clamp(34px,4vw,56px);letter-spacing:-.035em;line-height:1.05">Making a difference: the power of giving and receiving.</h2><p style="margin:22px 0 0;color:#AEB5C2;line-height:1.75;font-size:17px">The gap between people with enough and people who are struggling keeps widening. The Community Fund connects generous donors with families, small businesses and people facing emergencies.</p></div>
+<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px"><a href="Auth.dc.html" class="btn" style="padding:20px 24px;border-radius:16px;background:#D7263D;color:#fff;font-weight:600;display:flex;justify-content:space-between">Donate to the fund <span>→</span></a><a href="Auth.dc.html" class="btn" style="padding:20px 24px;border-radius:16px;border:1px solid rgba(255,255,255,.2);font-weight:600;display:flex;justify-content:space-between">Request support <span>→</span></a><span style="font-size:13px;color:#7E8799;line-height:1.6">Requests are reviewed by the fund team. Approved support is paid directly from the fund.</span></div>
+</div></section>
+
+<dc-import name="Footer" hint-size="100%,980px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const w = ['Trust', 'Experience', 'Expertise', 'Knowledge', 'Transparency', 'Discipline'];
+    const words = w.concat(w).map((t, i) => ({ t: t + ' ✦', c: i % 2 ? '#2A303D' : '#F4F5F7' }));
+    return {
+      words,
+      timeline: [
+        { d: '[Year]', t: 'Meriverge is founded', x: 'A team of traders and engineers sets out to bring every major market into one well-run account.' },
+        { d: '[Date]', t: 'Registered as a company', x: 'Incorporated in [country], registration number [RC number].' },
+        { d: '2026', t: 'Platform build & licensing', x: 'Secure dashboard, verification flows and custody partners put in place ahead of launch.' },
+        { d: '[Launch date]', t: 'Accounts open', x: 'Founding investors onboard, each paired with a dedicated account manager.' }
+      ],
+      why: [
+        { t: 'Registered company', d: 'A legally registered business, with our details published in full.', icon: 'M4 21h16M6 21V9l6-5 6 5v12M10 21v-5h4v5' },
+        { t: 'High reliability', d: 'Infrastructure built for uptime, monitored around the clock.', icon: 'M3 12h4l3-8 4 16 3-8h4' },
+        { t: 'Clear withdrawals', d: 'Requests processed from your dashboard with status at every step.', icon: 'M4 7h16v12H4zM4 11h16M8 15h3' },
+        { t: 'Referral programme', d: 'Earn a referral reward when people you invite open accounts.', icon: 'M16 11a4 4 0 10-8 0 4 4 0 008 0zM3 21c1-4 4-6 9-6s8 2 9 6' },
+        { t: '24/7 support', d: 'Email, live chat, Telegram and WhatsApp — staffed by people.', icon: 'M4 14v-2a8 8 0 0116 0v2M4 14h3v5H5a1 1 0 01-1-1zm16 0h-3v5h2a1 1 0 001-1z' },
+        { t: 'Dedicated infrastructure', d: 'Isolated servers reserved for the platform.', icon: 'M4 5h16v6H4zM4 13h16v6H4zM8 8h.01M8 16h.01' },
+        { t: 'TLS encryption', d: 'Every page and API call is encrypted in transit.', icon: 'M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z' },
+        { t: 'DDoS protection', d: 'Traffic filtered by an enterprise mitigation provider.', icon: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

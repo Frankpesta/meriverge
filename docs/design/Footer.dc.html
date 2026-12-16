@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — CTA and footer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<footer style="background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif">
+<div style="padding:0 24px">
+<div style="max-width:1240px;margin:0 auto;position:relative;overflow:hidden;border-radius:36px;padding:80px 56px;background:#D7263D">
+<svg viewBox="0 0 600 400" style="position:absolute;right:-60px;top:-40px;width:640px;height:auto;opacity:.22" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><path d="M0 40 C260 40 280 220 340 220"/><path d="M0 120 C250 120 290 220 340 220"/><path d="M0 220 H340"/><path d="M0 320 C250 320 290 220 340 220"/><path d="M340 220 C420 220 440 60 600 40" stroke-width="3"/></g></svg>
+<div style="position:relative;max-width:680px">
+<h2 style="margin:0;font-family:Sora,sans-serif;font-size:clamp(40px,5.4vw,76px);line-height:.98;letter-spacing:-.045em;font-weight:700;color:#fff">Take the right direction.</h2>
+<p style="margin:22px 0 0;font-size:18px;line-height:1.6;color:#FFE1E4">Open your Meriverge account in minutes and put your capital to work across five markets.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:36px">
+<a href="Auth.dc.html" class="btn" style="padding:17px 28px;border-radius:14px;background:#fff;color:#9E1622;font-weight:700;text-decoration:none">Create account</a>
+<a href="Help.dc.html" class="btn" style="padding:17px 28px;border-radius:14px;border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:600;text-decoration:none">Talk to an advisor</a>
+</div>
+</div>
+</div>
+</div>
+<div style="max-width:1240px;margin:0 auto;padding:88px 24px 40px">
+<div style="display:flex;flex-wrap:wrap;gap:48px 40px">
+<div style="flex:1 1 280px">
+<div style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32V11l12 12.5" fill="none" stroke="#D7263D" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 23.5L32 11v21" fill="none" stroke="#F4F5F7" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 3.5l3.4 3.4L20 10.3l-3.4-3.4z" fill="#FF4D5E"/></svg><span style="font-family:Sora,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.035em">Meriverge</span></div>
+<p style="margin:20px 0 0;color:#9AA3B2;line-height:1.7;font-size:14px;max-width:300px">Capital, converged. Crypto, forex, metals, energy and real estate in one secure account.</p>
+<form style="margin-top:28px;display:flex;max-width:340px;border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden"><label for="nl" style="position:absolute;left:-9999px">Email address</label><input id="nl" type="email" placeholder="Email for insights" style="flex:1;min-width:0;background:transparent;border:0;padding:14px 16px;color:#F4F5F7;font:inherit;font-size:14px"><button type="button" style="border:0;background:#D7263D;color:#fff;padding:0 18px;font:inherit;font-weight:600;cursor:pointer">Subscribe</button></form>
+</div>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="4">
+<div style="flex:0 1 160px"><div style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7E8799;font-weight:600">{{c.h}}</div>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:18px;font-size:14px"><sc-for list="{{c.l}}" as="x"><a href="{{x.href}}" class="ul" style="color:#C9CED8;text-decoration:none;align-self:flex-start">{{x.t}}</a></sc-for></div></div>
+</sc-for>
+</div>
+<div style="margin-top:64px;padding-top:32px;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;font-size:12px;line-height:1.75;color:#7E8799">
+<p style="margin:0"><strong style="color:#AEB5C2;letter-spacing:.12em;text-transform:uppercase">Risk warning.</strong> Investing in digital assets, foreign exchange, commodities and property carries risk. The value of investments can go down as well as up, and you may get back less than you invest. Past performance is not a guide to future returns. Consider whether investing suits your circumstances and seek independent advice if unsure.</p>
+<p style="margin:0"><strong style="color:#AEB5C2;letter-spacing:.12em;text-transform:uppercase">Company.</strong> Meriverge is a registered company — [registration number], [country of registration]. Registered office: [address]. Regulatory status: [licence / regulator details]. Nothing on this site is an offer in any jurisdiction where it would be unlawful.</p>
+</div>
+<div style="margin-top:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:#7E8799"><span>© 2026 Meriverge. All rights reserved.</span><span style="display:flex;gap:20px"><a href="Legal.dc.html" style="color:#9AA3B2;text-decoration:none">Privacy</a><a href="Legal.dc.html" style="color:#9AA3B2;text-decoration:none">Terms</a><a href="Legal.dc.html" style="color:#9AA3B2;text-decoration:none">Cookies</a></span></div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const L = (t, href) => ({ t, href });
+    return { cols: [
+      { h: 'Company', l: [L('About us', 'About.dc.html'), L('Legal & compliance', 'Legal.dc.html'), L('Contact', 'Help.dc.html'), L('Community fund', 'About.dc.html')] },
+      { h: 'Services', l: [L('Asset management', 'Services.dc.html'), L('Stocks & shares', 'Services.dc.html'), L('Retirement planning', 'Services.dc.html'), L('Market insights', 'Services.dc.html')] },
+      { h: 'Markets', l: [L('Forex', 'Markets.dc.html'), L('Crypto', 'Markets.dc.html'), L('Metals', 'Markets.dc.html'), L('Energy', 'Markets.dc.html'), L('Real estate', 'Services.dc.html')] },
+      { h: 'More', l: [L('EV charging spots', 'Services.dc.html'), L('FAQs', 'Help.dc.html'), L('Open account', 'Auth.dc.html')] }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.card{background:#0E1118;border:1px solid rgba(255,255,255,.07);border-radius:22px}
+.in{animation:mvIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fld{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0A0C12;color:#F4F5F7;font:inherit;font-size:15px}.fld:focus{outline:none;border-color:#D7263D}
+.lbl{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2;margin-bottom:8px}
+.tab{cursor:pointer;transition:background .2s,color .2s}
+.btn{transition:transform .2s,box-shadow .3s;cursor:pointer}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,77,94,.7)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;min-height:100vh">
+<dc-import name="Sidebar" active="settings" hint-size="264px,1100px"></dc-import>
+<main style="flex:999 1 560px;min-width:0">
+<dc-import name="Topbar" title="Settings" sub="Manage your profile, security and notifications." hint-size="100%,96px"></dc-import>
+<div style="padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1000px">
+<div role="tablist" aria-label="Settings sections" style="display:flex;gap:6px;padding:5px;border-radius:14px;background:#0E1118;border:1px solid rgba(255,255,255,.07);align-self:flex-start;flex-wrap:wrap"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" class="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="padding:10px 18px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:600;background:{{t.bg}};color:{{t.fg}}">{{t.k}}</button></sc-for></div>
+
+<sc-if value="{{isProfile}}" hint-placeholder-val="{{false}}">
+<section class="card in" style="padding:28px">
+<div style="display:flex;align-items:center;gap:18px"><span style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#D7263D,#7A1020);display:grid;place-items:center;font-family:Sora,sans-serif;font-size:26px;font-weight:600">AO</span><div><div style="font-family:Sora,sans-serif;font-size:20px;font-weight:600">Ada Okafor</div><div style="display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(61,220,151,.12);color:#7DEBB9">✓ Identity verified</div></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:24px">
+<div><label class="lbl" for="pf">First name</label><input id="pf" class="fld" value="Ada" readonly></div>
+<div><label class="lbl" for="pl">Last name</label><input id="pl" class="fld" value="Okafor" readonly></div>
+<div><label class="lbl" for="pe">Email</label><input id="pe" class="fld" value="ada@example.com" readonly></div>
+<div><label class="lbl" for="pp">Phone</label><input id="pp" class="fld" value="+234 803 000 0000"></div>
+<div><label class="lbl" for="pc">Country</label><input id="pc" class="fld" value="Nigeria" readonly></div>
+</div>
+<p style="margin:14px 0 0;font-size:13px;color:#7E8799">Name, email and country are locked after verification. Contact support to change them.</p>
+<button type="button" class="btn" style="margin-top:20px;padding:13px 22px;border:0;border-radius:12px;background:#D7263D;color:#fff;font:inherit;font-weight:600">Save changes</button>
+</section>
+</sc-if>
+
+<sc-if value="{{isSecurity}}" hint-placeholder-val="{{true}}">
+<div class="in" style="display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:26px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+<div style="flex:1 1 360px"><div style="display:flex;align-items:center;gap:10px"><span style="font-family:Sora,sans-serif;font-weight:600;font-size:18px">Two-factor authentication</span><span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(232,184,107,.14);color:#F1D29E">Recommended</span></div><p style="margin:8px 0 0;color:#9AA3B2;font-size:14px;line-height:1.6">Scan the QR code with Google Authenticator, Authy or 1Password, then enter the 6-digit code to switch it on. You’ll need a code to sign in and to withdraw.</p>
+<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><input class="fld" placeholder="6-digit code" aria-label="Authenticator code" style="max-width:200px;font-family:'JetBrains Mono',monospace;letter-spacing:.3em"><button type="button" class="btn" style="padding:13px 20px;border:0;border-radius:12px;background:#D7263D;color:#fff;font:inherit;font-weight:600">Enable 2FA</button></div></div>
+<div style="padding:12px;border-radius:16px;background:#fff;flex:none"><svg width="132" height="132" viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="2FA setup QR code"><path fill="#07080C" fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 1h1v1H9zM11 2h2v1h-2zM8 4h2v2H8zM12 5h1v3h-1zM9 8h3v1H9zM14 9h2v1h-2zM17 8h2v2h-2zM1 9h2v1H1zM4 10h2v2H4zM9 11h1v2H9zM11 12h3v1h-3zM15 12h1v3h-1zM18 13h2v1h-2zM9 15h2v2H9zM12 16h2v1h-2zM17 16h1v3h-1zM10 18h1v2h-1zM13 19h3v1h-3zM19 19h1v1h-1z"/></svg></div>
+</section>
+<section class="card" style="padding:26px"><div style="font-family:Sora,sans-serif;font-weight:600;font-size:18px">Change password</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px"><div><label class="lbl" for="op">Current</label><input id="op" type="password" class="fld"></div><div><label class="lbl" for="np">New</label><input id="np" type="password" class="fld"></div><div><label class="lbl" for="cp">Confirm</label><input id="cp" type="password" class="fld"></div></div><button type="button" class="btn" style="margin-top:16px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#F4F5F7;font:inherit;font-weight:600">Update password</button></section>
+<section class="card" style="padding:22px 0 6px"><div style="font-family:Sora,sans-serif;font-weight:600;font-size:18px;padding:0 26px">Active sessions</div><sc-for list="{{sessions}}" as="s" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 26px;border-top:1px solid rgba(255,255,255,.05);margin-top:8px"><span style="display:flex;align-items:center;gap:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA3B2" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="{{s.icon}}"/></svg><span><span style="display:block;font-weight:600;font-size:14px">{{s.d}}</span><span style="display:block;font-size:12px;color:#7E8799;margin-top:2px">{{s.w}}</span></span></span><span style="font-size:13px;font-weight:600;color:{{s.c}}">{{s.a}}</span></div></sc-for></section>
+</div>
+</sc-if>
+
+<sc-if value="{{isNotif}}" hint-placeholder-val="{{false}}">
+<section class="card in" style="padding:8px 0"><sc-for list="{{notifs}}" as="n" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 26px;border-top:1px solid {{n.line}}"><span><span style="display:block;font-weight:600;font-size:15px">{{n.t}}</span><span style="display:block;font-size:13px;color:#7E8799;margin-top:3px">{{n.d}}</span></span><span style="display:flex;gap:10px;font-size:12px;color:#9AA3B2"><span style="padding:6px 12px;border-radius:999px;background:rgba(215,38,61,.16);color:#FF9AA2;font-weight:600">Email</span><span style="padding:6px 12px;border-radius:999px;background:rgba(215,38,61,.16);color:#FF9AA2;font-weight:600">In-app</span></span></div></sc-for></section>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":950}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { t: 'Security' }; }
+  renderVals() {
+    const t = this.state.t;
+    return {
+      isProfile: t === 'Profile', isSecurity: t === 'Security', isNotif: t === 'Notifications',
+      tabs: ['Profile', 'Security', 'Notifications'].map(k => ({ k, on: k === t ? 'true' : 'false', bg: k === t ? '#D7263D' : 'transparent', fg: k === t ? '#fff' : '#9AA3B2', pick: () => this.setState({ t: k }) })),
+      sessions: [{ d: 'Chrome on macOS', w: 'Lagos, NG · this device', a: 'Current', c: '#3DDC97', icon: 'M3 5h18v11H3zM8 20h8M12 16v4' }, { d: 'Safari on iPhone', w: 'Lagos, NG · 2 hours ago', a: 'Sign out', c: '#FF8A94', icon: 'M7 2h10v20H7zM11 18h2' }, { d: 'Chrome on Windows', w: 'Abuja, NG · 3 days ago', a: 'Sign out', c: '#FF8A94', icon: 'M3 5h18v11H3zM8 20h8M12 16v4' }],
+      notifs: [['Deposit updates', 'When a deposit is approved or rejected'], ['Withdrawal updates', 'When a withdrawal is sent or rejected'], ['Earnings credited', 'Each time a plan pays out'], ['Plan maturity', 'When a plan ends or auto-reinvests'], ['Support replies', 'When our team answers a ticket']].map(([tt, d], i) => ({ t: tt, d, line: i ? 'rgba(255,255,255,.05)' : 'transparent' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Products and services</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.rv{animation:mvRise linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+.rvs{animation:mvScale linear both;animation-timeline:view();animation-range:entry 5% cover 32%}
+.drw{stroke-dasharray:1;stroke-dashoffset:1;animation:mvDraw linear both;animation-timeline:view();animation-range:entry 20% cover 55%}
+.in{animation:mvIn .9s cubic-bezier(.2,.7,.2,1) both}
+.swap{animation:mvIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvRise{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+@keyframes mvScale{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes mvDraw{to{stroke-dashoffset:0}}
+@keyframes mvIn{from{opacity:0;transform:translateY(20px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes mvPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.lift{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}.lift:hover{transform:translateY(-8px);border-color:rgba(215,38,61,.6)!important;box-shadow:0 30px 70px -24px rgba(215,38,61,.5)}
+.btn{transition:transform .2s,box-shadow .3s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,77,94,.75)}
+.tab{transition:background .3s,color .3s,border-color .3s;cursor:pointer}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}.ul:hover{background-size:100% 1px}
+@media (max-width:820px){.bento>*{grid-column:span 6!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+<dc-import name="Nav" active="services" hint-size="100%,72px"></dc-import>
+
+<section style="padding:96px 24px 40px"><div style="max-width:1240px;margin:0 auto">
+<div class="in" style="font-size:13px;color:#7E8799"><a href="Main.dc.html" class="ul">Home</a> &#160;/&#160; <span style="color:#C9CED8">Products &amp; services</span></div>
+<h1 class="in" style="animation-delay:.1s;margin:28px 0 0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(48px,7vw,100px);line-height:.96;letter-spacing:-.045em">Everything you can<br>invest in, <span style="color:#FF4D5E">in one place.</span></h1>
+</div></section>
+
+<section style="padding:48px 24px 120px"><div style="max-width:1240px;margin:0 auto">
+<div class="rv" style="display:flex;flex-wrap:wrap;gap:10px" role="tablist" aria-label="Tradable markets">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" role="tab" class="tab" onClick="{{t.pick}}" aria-selected="{{t.on}}" style="padding:14px 22px;border-radius:999px;font:inherit;font-size:15px;font-weight:600;border:1px solid {{t.bd}};background:{{t.bg}};color:{{t.fg}}">{{t.name}}</button></sc-for>
+</div>
+<div class="rvs" style="margin-top:28px;border-radius:32px;background:linear-gradient(150deg,#141822,#0B0D13);border:1px solid rgba(255,255,255,.08);padding:56px;display:flex;flex-wrap:wrap;gap:48px;align-items:center;min-height:420px">
+<div class="swap" style="flex:1 1 440px" key="{{cur.name}}">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#FF8A94">{{cur.tag}}</div>
+<h2 style="margin:14px 0 0;font-family:Sora,sans-serif;font-size:clamp(40px,5vw,68px);letter-spacing:-.04em;line-height:1">{{cur.name}}</h2>
+<p style="margin:20px 0 0;color:#AEB5C2;font-size:17px;line-height:1.7;max-width:520px">{{cur.desc}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:28px"><sc-for list="{{cur.chips}}" as="c" hint-placeholder-count="5"><span style="padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-family:'JetBrains Mono',monospace;font-size:13px;color:#C9CED8">{{c}}</span></sc-for></div>
+<a href="Auth.dc.html" class="btn" style="display:inline-block;margin-top:36px;padding:16px 26px;border-radius:14px;background:#D7263D;color:#fff;font-weight:600">Start investing in {{cur.name}}</a>
+</div>
+<div style="flex:1 1 360px;height:320px;position:relative">
+<svg viewBox="0 0 400 320" style="width:100%;height:100%" aria-hidden="true"><g stroke="rgba(255,255,255,.06)"><path d="M0 80H400M0 160H400M0 240H400"/></g><path d="{{cur.area}}" fill="rgba(215,38,61,.14)"/><path d="{{cur.line}}" fill="none" stroke="#FF4D5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span style="position:absolute;right:8px;top:8px;font-size:11px;color:#7E8799">Illustrative trend</span>
+</div>
+</div>
+</div></section>
+
+<section style="background:#F4F1EC;color:#0B0D13;padding:120px 24px;border-radius:40px 40px 0 0"><div style="max-width:1240px;margin:0 auto">
+<div class="rv"><div style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#B0182C;font-weight:600">Our innovative</div><h2 style="margin:18px 0 0;font-family:Sora,sans-serif;font-size:clamp(40px,5.4vw,80px);letter-spacing:-.045em;line-height:1">Services</h2></div>
+<div class="bento" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:56px">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="5">
+<div class="rv lift" style="grid-column:span {{s.span}};padding:36px;border-radius:28px;background:{{s.bg}};color:{{s.fg}};border:1px solid rgba(11,13,19,.08);min-height:320px;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;opacity:.6">{{s.n}}</span><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="{{s.ic}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"/></svg></div>
+<div style="margin-top:auto;padding-top:48px;font-family:Sora,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.02em">{{s.t}}</div>
+<p style="margin:12px 0 0;opacity:.75;line-height:1.65;font-size:15px;max-width:520px">{{s.d}}</p>
+</div>
+</sc-for>
+</div>
+</div></section>
+
+<section style="background:#F4F1EC;padding:0 24px 120px"><div class="rvs" style="max-width:1240px;margin:0 auto;border-radius:36px;background:#06120D;color:#F4F5F7;padding:72px 64px;position:relative;overflow:hidden">
+<div style="position:absolute;right:80px;top:60px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(61,220,151,.6);animation:mvPulse 3s ease-out infinite"></div>
+<div style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#3DDC97;font-weight:600">EV charging spots</div>
+<h2 style="margin:18px 0 0;font-family:Sora,sans-serif;font-size:clamp(36px,4.6vw,64px);letter-spacing:-.04em;line-height:1.02;max-width:760px">How a charging spot earns for you</h2>
+<div style="position:relative;margin-top:64px">
+<svg viewBox="0 0 1100 4" preserveAspectRatio="none" style="position:absolute;left:0;right:0;top:27px;width:100%;height:4px" aria-hidden="true"><path class="drw" pathLength="1" d="M30 2H1070" stroke="#3DDC97" stroke-width="2"/></svg>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;position:relative">
+<sc-for list="{{ev}}" as="e" hint-placeholder-count="3"><div class="rv"><span style="width:56px;height:56px;border-radius:50%;background:#06120D;border:2px solid #3DDC97;display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:700;color:#3DDC97">{{e.n}}</span><div style="margin-top:22px;font-family:Sora,sans-serif;font-size:21px;font-weight:600">{{e.t}}</div><p style="margin:10px 0 0;color:#9DB8AC;line-height:1.65;font-size:15px">{{e.d}}</p></div></sc-for>
+</div>
+</div>
+<div style="margin-top:56px;display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a href="Auth.dc.html" class="btn" style="padding:17px 28px;border-radius:14px;background:#3DDC97;color:#04140D;font-weight:700">See EV plans in your dashboard</a><span style="color:#7FA192;font-size:14px">Plan pricing and terms are shown after sign-in.</span></div>
+</div></section>
+
+<dc-import name="Footer" hint-size="100%,980px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 0 }; }
+  renderVals() {
+    const P = [
+      { name: 'Forex', tag: 'FOREIGN EXCHANGE', desc: 'Trade the world’s most liquid market — major, minor and exotic currency pairs, around the clock on weekdays.', chips: ['EUR/USD', 'GBP/USD', 'USD/JPY', 'AUD/USD', 'USD/NGN'], line: 'M0 220 L60 200 L120 210 L180 150 L240 170 L300 110 L360 120 L400 80' },
+      { name: 'Crypto', tag: 'DIGITAL ASSETS', desc: 'Bitcoin, Ethereum, Solana, XRP and other leading digital assets, held with institutional custody partners.', chips: ['BTC', 'ETH', 'SOL', 'XRP', 'USDT'], line: 'M0 250 L50 230 L100 260 L150 170 L200 190 L250 120 L300 150 L350 70 L400 50' },
+      { name: 'Metals', tag: 'PRECIOUS METALS', desc: 'Gold, silver and platinum — the classic hedge against inflation and currency risk.', chips: ['XAU', 'XAG', 'XPT', 'XPD'], line: 'M0 200 L80 190 L160 180 L240 150 L320 140 L400 110' },
+      { name: 'Energy', tag: 'COMMODITIES', desc: 'Exposure to crude oil and natural gas, markets driven by global supply and demand.', chips: ['WTI', 'BRENT', 'NAT GAS'], line: 'M0 160 L60 200 L120 140 L180 190 L240 120 L300 160 L360 100 L400 130' },
+      { name: 'Real estate', tag: 'PROPERTY', desc: 'Participate in income-generating residential and commercial property without buying a whole building.', chips: ['Residential', 'Commercial', 'Short-let'], line: 'M0 240 L100 220 L200 190 L300 160 L400 120' }
+    ];
+    const sel = this.state.sel;
+    const cur = { ...P[sel], area: P[sel].line + ' L400 320 L0 320 Z' };
+    return {
+      cur,
+      tabs: P.map((p, i) => ({ name: p.name, on: i === sel ? 'true' : 'false', bg: i === sel ? '#D7263D' : 'transparent', fg: i === sel ? '#FFFFFF' : '#C9CED8', bd: i === sel ? '#D7263D' : 'rgba(255,255,255,.14)', pick: () => this.setState({ sel: i }) })),
+      services: [
+        { n: '01', span: 3, bg: '#0B0D13', fg: '#F4F5F7', ic: '#FF4D5E', t: 'Asset management', d: 'In fast-moving markets, disciplined asset management protects long-term growth. Our traders build and rebalance your portfolio around your risk profile.', icon: 'M4 20V10m6 10V4m6 16v-8m4 8H2' },
+        { n: '02', span: 3, bg: '#FFFFFF', fg: '#0B0D13', ic: '#D7263D', t: 'Stocks & shares', d: 'Listed equities and ETFs with research that explains every position, so you understand what you own and why.', icon: 'M3 3v18h18M7 15l4-4 3 3 6-7' },
+        { n: '03', span: 2, bg: '#FFFFFF', fg: '#0B0D13', ic: '#D7263D', t: 'Retirement planning', d: 'Long-horizon plans that grow steadily and protect what you have built.', icon: 'M12 21a9 9 0 110-18 9 9 0 010 18zM12 7v5l3 3' },
+        { n: '04', span: 2, bg: '#D7263D', fg: '#FFFFFF', ic: '#FFFFFF', t: 'Market insights', d: 'Signals and analysis from our desk, delivered in plain language.', icon: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z' },
+        { n: '05', span: 2, bg: '#FFFFFF', fg: '#0B0D13', ic: '#D7263D', t: 'EV charging spots', d: 'Own a stake in charging infrastructure and share its revenue.', icon: 'M13 2L4 14h7l-1 8 9-12h-7z' }
+      ],
+      ev: [
+        { n: '1', t: 'Choose a spot plan', d: 'Pick a plan in your dashboard — each maps to capacity at a live charging location.' },
+        { n: '2', t: 'Drivers charge', d: 'Every session at that location generates revenue, tracked by the station operator.' },
+        { n: '3', t: 'You get your share', d: 'Your portion of the revenue is credited to your account on the plan’s schedule.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Mobile dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.drt{stroke-dasharray:1;stroke-dashoffset:1;animation:mvDraw 1.4s cubic-bezier(.6,0,.2,1) forwards}
+.in{animation:mvIn .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvDraw{to{stroke-dashoffset:0}}
+@keyframes mvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px">
+<button type="button" aria-label="Open menu" style="width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0E1118;color:#F4F5F7;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<span style="display:flex;align-items:center;gap:8px"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32V11l12 12.5" fill="none" stroke="#D7263D" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 23.5L32 11v21" fill="none" stroke="#F4F5F7" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 3.5l3.4 3.4L20 10.3l-3.4-3.4z" fill="#FF4D5E"/></svg><span style="font-family:Sora,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.03em">Meriverge</span></span>
+<button type="button" aria-label="Notifications" style="position:relative;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0E1118;color:#F4F5F7;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/></svg><span style="position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:#FF4D5E"></span></button>
+</header>
+<div style="padding:6px 20px 0;font-size:14px;color:#9AA3B2">Good morning, Ada</div>
+<section class="in" style="margin:12px 20px 0;padding:20px;border-radius:24px;background:linear-gradient(150deg,#3A0C15,#160A0E 60%,#0E1118);border:1px solid rgba(215,38,61,.35);position:relative;overflow:hidden">
+<div style="font-size:13px;color:#D9B8BC">Total balance</div>
+<div style="margin-top:6px;font-family:Sora,sans-serif;font-size:34px;font-weight:600;letter-spacing:-.02em">$48,920.40</div>
+<div style="font-size:12px;color:#7DEBB9;margin-top:4px">▲ 8.2% this month</div>
+<svg viewBox="0 0 350 70" style="width:100%;height:62px;margin-top:8px" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4D5E" stop-opacity=".4"/><stop offset="1" stop-color="#FF4D5E" stop-opacity="0"/></linearGradient></defs><path d="M0 58 L30 54 L60 56 L90 46 L120 48 L150 38 L180 40 L210 30 L240 32 L270 22 L300 20 L350 8 L350 70 L0 70Z" fill="url(#mg)"/><path class="drt" pathLength="1" d="M0 58 L30 54 L60 56 L90 46 L120 48 L150 38 L180 40 L210 30 L240 32 L270 22 L300 20 L350 8" fill="none" stroke="#FF4D5E" stroke-width="2.4"/></svg>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;font-size:11px"><span style="padding:10px;border-radius:12px;background:rgba(0,0,0,.28)"><span style="display:block;color:#D9B8BC">Available</span><b style="display:block;margin-top:3px;font-size:13px">$12,480</b></span><span style="padding:10px;border-radius:12px;background:rgba(0,0,0,.28)"><span style="display:block;color:#D9B8BC">Invested</span><b style="display:block;margin-top:3px;font-size:13px">$33,000</b></span><span style="padding:10px;border-radius:12px;background:rgba(0,0,0,.28)"><span style="display:block;color:#D9B8BC">Earnings</span><b style="display:block;margin-top:3px;font-size:13px;color:#7DEBB9">$3,440</b></span></div>
+</section>
+<div class="in" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 20px 0;animation-delay:.08s">
+<sc-for list="{{acts}}" as="a" hint-placeholder-count="4"><a href="{{a.h}}" style="display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#C9CED8"><span style="width:52px;height:52px;border-radius:16px;background:{{a.bg}};border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;color:{{a.c}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.i}}"/></svg></span>{{a.l}}</a></sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:22px 20px 0"><span style="font-family:Sora,sans-serif;font-weight:600;font-size:16px">Active plans</span><span style="font-size:12px;color:#FF8A94;font-weight:600">See all</span></div>
+<div class="in" style="display:flex;gap:12px;overflow:hidden;padding:12px 20px 0;animation-delay:.14s">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="3"><div style="flex:none;width:200px;padding:16px;border-radius:18px;background:#0E1118;border:1px solid rgba(255,255,255,.07)"><div style="display:flex;justify-content:space-between;font-size:12px;color:#7E8799"><span>{{p.cat}}</span><span style="color:{{p.c}}">●</span></div><div style="font-weight:600;margin-top:6px">{{p.n}}</div><div style="font-family:'JetBrains Mono',monospace;font-size:15px;margin-top:8px">{{p.a}}</div><div style="height:5px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:12px;overflow:hidden"><div style="width:{{p.pct}};height:100%;background:{{p.c}}"></div></div><div style="font-size:11px;color:#7E8799;margin-top:7px">{{p.left}}</div></div></sc-for>
+</div>
+<div style="margin:22px 20px 0;font-family:Sora,sans-serif;font-weight:600;font-size:16px">Recent activity</div>
+<div class="in" style="margin:8px 20px 0;animation-delay:.2s"><sc-for list="{{tx}}" as="t" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)"><span style="width:38px;height:38px;border-radius:12px;background:{{t.bg}};display:grid;place-items:center;color:{{t.c}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.i}}"/></svg></span><span style="flex:1;min-width:0"><span style="display:block;font-weight:600;font-size:14px">{{t.n}}</span><span style="display:block;font-size:12px;color:#7E8799">{{t.s}}</span></span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:{{t.ac}}">{{t.a}}</span></div></sc-for></div>
+<nav aria-label="Primary" style="position:absolute;left:12px;right:12px;bottom:14px;height:70px;border-radius:22px;background:rgba(18,22,33,.92);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center">
+<sc-for list="{{tabs}}" as="b" hint-placeholder-count="5"><a href="{{b.h}}" aria-current="{{b.cur}}" style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:600;color:{{b.c}}"><span style="width:{{b.w}};height:{{b.w}};border-radius:16px;display:grid;place-items:center;background:{{b.bg}};box-shadow:{{b.sh}};margin-top:{{b.mt}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.i}}"/></svg></span>{{b.l}}</a></sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = { dep: 'M12 4v12M6 10l6 6 6-6M5 20h14', wd: 'M12 20V8M6 14l6-6 6 6M5 4h14', inv: 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4', ref: 'M16 11a4 4 0 10-8 0 4 4 0 008 0zM3 21c1-4 4-6 9-6s8 2 9 6', home: 'M3 11l9-7 9 7v9h-6v-6H9v6H3z', act: 'M4 7h13l-3-3M20 17H7l3 3', me: 'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z', plus: 'M12 5v14M5 12h14' };
+    return {
+      acts: [['Deposit', 'Deposit.dc.html', I.dep, 'rgba(215,38,61,.2)', '#FF8A94'], ['Withdraw', 'Withdraw.dc.html', I.wd, '#0E1118', '#C9CED8'], ['Invest', 'Plans.dc.html', I.inv, '#0E1118', '#C9CED8'], ['Refer', 'Referrals.dc.html', I.ref, '#0E1118', '#C9CED8']].map(([l, h, i, bg, c]) => ({ l, h, i, bg, c })),
+      plans: [['Crypto', 'Crypto Growth', '$15,000', '64%', '#FF4D5E', '34 days left'], ['Metals', 'Gold Reserve', '$8,000', '40%', '#E8B86B', '108 days left'], ['Forex', 'FX Balanced', '$6,000', '82%', '#7AA2FF', '11 days left']].map(([cat, n, a, pct, c, left]) => ({ cat, n, a, pct, c, left })),
+      tx: [['Deposit', 'USDT · Pending', '+$2,500.00', '#F1D29E', 'rgba(232,184,107,.14)', '#E8B86B', I.dep], ['Earnings', 'Crypto Growth', '+$210.00', '#3DDC97', 'rgba(61,220,151,.12)', '#3DDC97', 'M3 17l6-6 4 4 8-8']].map(([n, s, a, ac, bg, c, i]) => ({ n, s, a, ac, bg, c, i })),
+      tabs: [['Home', 'MobileDash.dc.html', I.home, true], ['Plans', 'MobilePlans.dc.html', I.inv], ['', 'MobileDeposit.dc.html', I.plus, false, true], ['Activity', 'Transactions.dc.html', I.act], ['Profile', 'Settings.dc.html', I.me]].map(([l, h, i, on, fab]) => ({ l, h, i, cur: on ? 'page' : 'false', c: on || fab ? '#FFFFFF' : '#7E8799', w: fab ? '54px' : '28px', bg: fab ? '#D7263D' : 'transparent', sh: fab ? '0 10px 30px -6px rgba(215,38,61,.8)' : 'none', mt: fab ? '-30px' : '0' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

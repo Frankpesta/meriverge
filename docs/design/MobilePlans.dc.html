@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Mobile plans</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>body{margin:0}*{box-sizing:border-box}a{color:inherit;text-decoration:none}</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif">
+<header style="padding:22px 20px 0"><h1 style="margin:0;font-family:Sora,sans-serif;font-size:26px;font-weight:600;letter-spacing:-.03em">Plans</h1><div style="font-size:13px;color:#9AA3B2;margin-top:4px">Available to invest: <b style="color:#F4F5F7">$12,480.20</b></div></header>
+<div style="display:flex;gap:8px;overflow:hidden;padding:18px 20px 0"><sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><span style="flex:none;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:600;background:{{c.bg}};color:{{c.fg}};border:1px solid {{c.bd}}">{{c.k}}</span></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:14px;padding:18px 20px 0">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+<article style="position:relative;overflow:hidden;padding:18px;border-radius:20px;background:{{p.bg}};border:1px solid {{p.bd}}">
+<div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:{{p.c}}"></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{p.c}}">{{p.tier}}</div><div style="font-family:Sora,sans-serif;font-weight:600;font-size:17px;margin-top:4px">{{p.n}}</div></div><div style="text-align:right"><div style="font-family:Sora,sans-serif;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1">{{p.r}}</div><div style="font-size:11px;color:#9AA3B2;margin-top:3px">per month</div></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;font-size:11px"><span style="padding:8px;border-radius:10px;background:rgba(255,255,255,.04)"><span style="display:block;color:#7E8799">Term</span><b style="display:block;margin-top:2px;font-size:12px">{{p.t}}</b></span><span style="padding:8px;border-radius:10px;background:rgba(255,255,255,.04)"><span style="display:block;color:#7E8799">Min</span><b style="display:block;margin-top:2px;font-size:12px">{{p.min}}</b></span><span style="padding:8px;border-radius:10px;background:rgba(255,255,255,.04)"><span style="display:block;color:#7E8799">Payouts</span><b style="display:block;margin-top:2px;font-size:12px">Monthly</b></span></div>
+<button type="button" style="margin-top:14px;width:100%;padding:12px;border-radius:12px;border:{{p.bb}};background:{{p.bbg}};color:#fff;font:inherit;font-size:14px;font-weight:600">Invest now</button>
+</article>
+</sc-for>
+</div>
+<nav aria-label="Primary" style="position:absolute;left:12px;right:12px;bottom:14px;height:70px;border-radius:22px;background:rgba(18,22,33,.94);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center">
+<sc-for list="{{tabs}}" as="b" hint-placeholder-count="5"><a href="{{b.h}}" aria-current="{{b.cur}}" style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:600;color:{{b.c}}"><span style="width:{{b.w}};height:{{b.w}};border-radius:16px;display:grid;place-items:center;background:{{b.bg}};box-shadow:{{b.sh}};margin-top:{{b.mt}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.i}}"/></svg></span>{{b.l}}</a></sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = { home: 'M3 11l9-7 9 7v9h-6v-6H9v6H3z', inv: 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4', plus: 'M12 5v14M5 12h14', act: 'M4 7h13l-3-3M20 17H7l3 3', me: 'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z' };
+    return {
+      chips: ['Crypto', 'Forex', 'Metals', 'Real estate', 'EV spots'].map((k, i) => ({ k, bg: i ? 'transparent' : '#F4F5F7', fg: i ? '#C9CED8' : '#07080C', bd: i ? 'rgba(255,255,255,.12)' : '#F4F5F7' })),
+      plans: [['Starter', 'Crypto Starter', '1.0%', '6 months', '$100', '#FF4D5E'], ['Growth', 'Crypto Growth', '1.4%', '12 months', '$1,000', '#FF4D5E', true], ['Premier', 'Crypto Premier', '1.8%', '12 months', '$10,000', '#FF4D5E']].map(([tier, n, r, t, min, c, hot]) => ({ tier, n, r, t, min, c, bg: hot ? 'linear-gradient(160deg,#1C1016,#0E1118)' : '#0E1118', bd: hot ? 'rgba(215,38,61,.55)' : 'rgba(255,255,255,.07)', bb: hot ? '0' : '1px solid rgba(255,255,255,.14)', bbg: hot ? '#D7263D' : 'transparent' })),
+      tabs: [['Home', 'MobileDash.dc.html', I.home], ['Plans', 'MobilePlans.dc.html', I.inv, true], ['', 'MobileDeposit.dc.html', I.plus, false, true], ['Activity', 'Transactions.dc.html', I.act], ['Profile', 'Settings.dc.html', I.me]].map(([l, h, i, on, fab]) => ({ l, h, i, cur: on ? 'page' : 'false', c: on || fab ? '#FFFFFF' : '#7E8799', w: fab ? '54px' : '28px', bg: fab ? '#D7263D' : 'transparent', sh: fab ? '0 10px 30px -6px rgba(215,38,61,.8)' : 'none', mt: fab ? '-30px' : '0' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

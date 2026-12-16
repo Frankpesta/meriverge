@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Navigation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<header style="position:sticky;top:0;z-index:50;background:rgba(7,8,12,.74);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07);font-family:Inter,system-ui,sans-serif;color:#F4F5F7">
+<div style="max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px">
+<a href="Main.dc.html" aria-label="Meriverge home" style="display:flex;align-items:center;gap:10px;color:#F4F5F7;text-decoration:none">
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32V11l12 12.5" fill="none" stroke="#D7263D" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 23.5L32 11v21" fill="none" stroke="#F4F5F7" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 3.5l3.4 3.4L20 10.3l-3.4-3.4z" fill="#FF4D5E"/></svg>
+<span style="font-family:Sora,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.035em">Meriverge</span>
+</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:2px 26px;flex:1 1 auto;justify-content:center;font-size:14px;font-weight:500">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="6"><a href="{{l.href}}" style="color:{{l.color}};padding:12px 0;text-decoration:none;border-bottom:2px solid {{l.line}}">{{l.label}}</a></sc-for>
+</nav>
+<div style="display:flex;gap:10px;align-items:center">
+<a href="Auth.dc.html" style="padding:12px 16px;color:#C9CED8;font-size:14px;font-weight:500;text-decoration:none">Sign in</a>
+<a href="Auth.dc.html" class="btn" style="padding:12px 20px;border-radius:12px;background:#D7263D;color:#fff;font-size:14px;font-weight:600;text-decoration:none">Open account</a>
+</div>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","about","services","markets","help","legal"],"default":"home"},"$preview":{"width":1440,"height":80}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'home';
+    const items = [
+      ['home', 'Home', 'Main.dc.html'], ['about', 'About', 'About.dc.html'], ['services', 'Products & services', 'Services.dc.html'],
+      ['markets', 'Markets', 'Markets.dc.html'], ['help', 'Help', 'Help.dc.html'], ['legal', 'Legal', 'Legal.dc.html']
+    ];
+    return { links: items.map(([k, label, href]) => ({ label, href, color: k === a ? '#FFFFFF' : '#9AA3B2', line: k === a ? '#D7263D' : 'transparent' })) };
+  }
+}
+</script>
+</body>
+</html>

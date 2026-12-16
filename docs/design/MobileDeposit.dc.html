@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Mobile deposit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>body{margin:0}*{box-sizing:border-box}a{color:inherit;text-decoration:none}</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif">
+<header style="display:flex;align-items:center;gap:14px;padding:18px 20px 8px"><a href="MobileDash.dc.html" aria-label="Back" style="width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0E1118;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><h1 style="margin:0;font-family:Sora,sans-serif;font-size:20px;font-weight:600">Deposit</h1><span style="margin-left:auto;font-size:12px;color:#7E8799">Step 3 of 4</span></header>
+<div style="display:flex;gap:6px;padding:4px 20px 0"><span style="flex:1;height:4px;border-radius:2px;background:#D7263D"></span><span style="flex:1;height:4px;border-radius:2px;background:#D7263D"></span><span style="flex:1;height:4px;border-radius:2px;background:#D7263D"></span><span style="flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.1)"></span></div>
+<div style="display:flex;gap:8px;overflow:hidden;padding:18px 20px 0"><sc-for list="{{coins}}" as="c" hint-placeholder-count="4"><span style="flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;border:1.5px solid {{c.bd}};background:{{c.bg}};font-size:13px;font-weight:600"><span style="width:22px;height:22px;border-radius:50%;background:{{c.col}};display:grid;place-items:center;color:#07080C;font-size:11px;font-weight:700">{{c.s}}</span>{{c.l}}</span></sc-for></div>
+<section style="margin:18px 20px 0;padding:20px;border-radius:22px;background:#0E1118;border:1px solid rgba(255,255,255,.07);text-align:center">
+<div style="font-size:12px;color:#9AA3B2">Send <b style="color:#F4F5F7">≈ 2,500.00 USDT</b> on <b style="color:#F4F5F7">Tron (TRC20)</b></div>
+<div style="display:inline-block;margin-top:14px;padding:10px;border-radius:16px;background:#fff"><svg width="150" height="150" viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="QR code for deposit address"><path fill="#07080C" fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 1h2v1H8zM11 3h1v2h-1zM9 5h2v1H9zM8 8h1v3H8zM10 9h3v1h-3zM14 8h1v2h-1zM16 9h3v1h-3zM19 11h1v2h-1zM0 9h3v1H0zM3 11h2v2H3zM10 11h1v2h-1zM12 12h2v1h-2zM15 13h2v2h-2zM8 14h2v1H8zM11 15h1v3h-1zM13 17h3v1h-3zM17 16h1v2h-1zM9 18h1v2H9zM14 19h2v1h-2zM19 18h1v3h-1z"/></svg></div>
+<code style="display:block;margin-top:14px;padding:12px;border-radius:12px;background:#0A0C12;border:1px solid rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:12px;overflow-wrap:anywhere">TQ9u…[admin-set address]…mR4z</code>
+<button type="button" style="margin-top:10px;width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#F4F5F7;font:inherit;font-weight:600">Copy address</button>
+<div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(232,184,107,.08);border:1px solid rgba(232,184,107,.3);font-size:12px;color:#F1D29E;text-align:left">⚠ Only send USDT on TRC20. Other networks can’t be recovered.</div>
+</section>
+<section style="margin:16px 20px 0"><label for="mh" style="display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2;margin-bottom:8px">Transaction hash</label><input id="mh" placeholder="Paste TxID after sending" style="width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0A0C12;color:#F4F5F7;font:inherit;font-family:'JetBrains Mono',monospace;font-size:13px"></section>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:16px 20px 28px;background:linear-gradient(180deg,rgba(7,8,12,0),#07080C 30%)"><button type="button" style="width:100%;padding:17px;border:0;border-radius:16px;background:#D7263D;color:#fff;font:inherit;font-size:16px;font-weight:600;box-shadow:0 14px 34px -10px rgba(215,38,61,.8)">I’ve sent the payment</button><div style="text-align:center;font-size:11px;color:#7E8799;margin-top:10px">Shows as Pending until an admin confirms receipt</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { coins: [['₿', 'BTC', '#F7A23B'], ['₮', 'USDT · TRC20', '#3DDC97', true], ['Ξ', 'ETH', '#A9B4FF'], ['S', 'SOL', '#C08BFF']].map(([s, l, col, on]) => ({ s, l, col, bd: on ? '#D7263D' : 'rgba(255,255,255,.1)', bg: on ? 'rgba(215,38,61,.12)' : 'transparent' })) };
+  }
+}
+</script>
+</body>
+</html>

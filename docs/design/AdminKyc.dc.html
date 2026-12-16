@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge Admin — KYC review</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.card{background:#0E1118;border:1px solid rgba(255,255,255,.07);border-radius:20px}
+.in{animation:mvIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.q{cursor:pointer;transition:background .2s,border-color .2s}.q:hover{background:rgba(255,255,255,.03)}
+.doc{transition:transform .3s,border-color .3s;cursor:zoom-in}.doc:hover{transform:scale(1.02);border-color:rgba(215,38,61,.5)!important}
+.btn{transition:transform .2s,box-shadow .3s;cursor:pointer}.btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;min-height:100vh">
+<dc-import name="Sidebar" mode="admin" active="kyc" hint-size="264px,1100px"></dc-import>
+<main style="flex:999 1 560px;min-width:0">
+<dc-import name="Topbar" title="KYC reviews" sub="Approve or reject identity submissions. Approved users get full dashboard access." hint-size="100%,96px"></dc-import>
+<div style="padding:28px 32px 48px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card in" style="flex:1 1 300px;min-width:0;padding:16px" aria-label="Queue">
+<div style="display:flex;gap:6px;padding:4px;border-radius:12px;background:rgba(255,255,255,.04)"><span style="flex:1;text-align:center;padding:8px;border-radius:9px;background:#D7263D;font-size:13px;font-weight:600">Pending · 6</span><span style="flex:1;text-align:center;padding:8px;font-size:13px;color:#9AA3B2;font-weight:600">Approved</span><span style="flex:1;text-align:center;padding:8px;font-size:13px;color:#9AA3B2;font-weight:600">Rejected</span></div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><sc-for list="{{queue}}" as="u" hint-placeholder-count="6"><button type="button" class="q" onClick="{{u.pick}}" aria-pressed="{{u.on}}" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid {{u.bd}};background:{{u.bg}};color:#F4F5F7;font:inherit;text-align:left"><span style="width:38px;height:38px;flex:none;border-radius:50%;background:#1C2230;display:grid;place-items:center;font-size:13px;font-weight:700;color:#FF8A94">{{u.i}}</span><span style="flex:1;min-width:0"><span style="display:block;font-weight:600;font-size:14px">{{u.n}}</span><span style="display:block;font-size:12px;color:#7E8799;margin-top:2px">{{u.doc}}</span></span><span style="font-size:11px;color:#7E8799">{{u.w}}</span></button></sc-for></div>
+</section>
+<section class="card in" style="flex:2.4 1 560px;min-width:0;padding:26px;animation-delay:.05s" aria-label="Submission">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start">
+<div style="display:flex;gap:16px;align-items:center"><span style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#D7263D,#7A1020);display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:600;font-size:19px">{{cur.i}}</span><div><div style="font-family:Sora,sans-serif;font-size:21px;font-weight:600">{{cur.n}}</div><div style="font-size:13px;color:#9AA3B2;margin-top:3px">{{cur.email}} · {{cur.country}} · joined {{cur.joined}}</div></div></div>
+<span style="font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(232,184,107,.14);color:#F1D29E">Pending · submitted {{cur.w}} ago</span>
+</div>
+<dl style="margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px"><sc-for list="{{cur.facts}}" as="f" hint-placeholder-count="4"><div style="padding:14px;border-radius:12px;background:rgba(255,255,255,.03)"><dt style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7E8799">{{f.k}}</dt><dd style="margin:6px 0 0;font-weight:600;font-size:14px">{{f.v}}</dd></div></sc-for></dl>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="3"><figure class="doc" style="margin:0;padding:12px;border-radius:16px;background:#0A0C12;border:1px solid rgba(255,255,255,.08)"><div style="width:100%;aspect-ratio:3 / 2;border-radius:10px;background:{{d.bg}};display:grid;place-items:center;font-size:12px;color:#9AA3B2">{{d.l}}</div><figcaption style="display:flex;justify-content:space-between;margin-top:10px;font-size:13px"><span style="font-weight:600">{{d.l}}</span><span style="color:#FF8A94">Open ↗</span></figcaption></figure></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:22px">
+<fieldset style="flex:1 1 260px;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px 18px;margin:0"><legend style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2;padding:0 6px">Checklist</legend><div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:#C9CED8"><sc-for list="{{checks}}" as="c" hint-placeholder-count="4"><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" style="width:17px;height:17px;accent-color:#3DDC97">{{c}}</label></sc-for></div></fieldset>
+<div style="flex:1 1 260px;display:flex;flex-direction:column;gap:10px"><label for="rr" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2">Rejection reason (sent to user)</label><textarea id="rr" rows="4" placeholder="e.g. Back of ID is blurred — please upload a clearer photo." style="flex:1;resize:vertical;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0A0C12;color:#F4F5F7;font:inherit;font-size:14px"></textarea></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px"><button type="button" class="btn" style="padding:14px 22px;border-radius:12px;border:1px solid rgba(255,107,118,.5);background:transparent;color:#FF9AA2;font:inherit;font-weight:600">Reject with reason</button><button type="button" class="btn" style="padding:14px 24px;border:0;border-radius:12px;background:#3DDC97;color:#04140D;font:inherit;font-weight:700;box-shadow:0 12px 30px -10px rgba(61,220,151,.6)">Approve &amp; unlock dashboard</button></div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 0 }; }
+  renderVals() {
+    const Q = [['CE', 'Chinedu Eze', 'National ID · Utility bill', '3h', 'chinedu.e@example.com', 'Nigeria', '28 Nov', 'National ID (NIN)', 'NIN ••••7781', 'Utility bill', 'Dec 2026'], ['ZM', 'Zainab Musa', 'Passport · Bank statement', '2h', 'zainab.m@example.com', 'Nigeria', '02 Dec', 'International passport', 'A•••••412', 'Bank statement', 'Nov 2026'], ['KO', 'Kwame Owusu', 'Driver’s licence · Tenancy', '1h', 'kwame.o@example.com', 'Ghana', '10 Dec', 'Driver’s licence', 'DL•••••09', 'Tenancy agreement', 'Oct 2026'], ['TB', 'Tolu Bankole', 'Voter’s card · Utility bill', '48m', 'tolu.b@example.com', 'Nigeria', '14 Dec', 'Voter’s card', 'VIN•••••3F', 'Utility bill', 'Dec 2026'], ['SA', 'Sade Akin', 'National ID · Bank statement', '20m', 'sade.a@example.com', 'Nigeria', '15 Dec', 'National ID (NIN)', 'NIN ••••2209', 'Bank statement', 'Dec 2026'], ['JM', 'John Mensah', 'Passport · Utility bill', '6m', 'john.m@example.com', 'Ghana', '16 Dec', 'International passport', 'G•••••881', 'Utility bill', 'Dec 2026']];
+    const s = this.state.s, c = Q[s];
+    return {
+      queue: Q.map((q, i) => ({ i: q[0], n: q[1], doc: q[2], w: q[3], on: i === s ? 'true' : 'false', bd: i === s ? 'rgba(215,38,61,.5)' : 'transparent', bg: i === s ? 'rgba(215,38,61,.08)' : 'transparent', pick: () => this.setState({ s: i }) })),
+      cur: { i: c[0], n: c[1], w: c[3], email: c[4], country: c[5], joined: c[6], facts: [{ k: 'ID type', v: c[7] }, { k: 'ID number', v: c[8] }, { k: 'Address proof', v: c[9] }, { k: 'Document date', v: c[10] }] },
+      docs: [{ l: 'ID — front', bg: 'linear-gradient(135deg,#1B2B25,#10201A)' }, { l: 'ID — back', bg: 'linear-gradient(135deg,#1A2230,#111722)' }, { l: 'Proof of address', bg: 'linear-gradient(135deg,#2A2418,#1A160F)' }],
+      checks: ['Name matches the account', 'Photo and text clearly readable', 'ID not expired', 'Address document within 3 months']
+    };
+  }
+}
+</script>
+</body>
+</html>

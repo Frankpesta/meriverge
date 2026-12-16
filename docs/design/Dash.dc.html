@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.card{background:#0E1118;border:1px solid rgba(255,255,255,.07);border-radius:20px}
+.in{animation:mvIn .7s cubic-bezier(.2,.7,.2,1) both}
+.drt{stroke-dasharray:1;stroke-dashoffset:1;animation:mvDraw 1.4s cubic-bezier(.6,0,.2,1) forwards}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:mvGrow .9s cubic-bezier(.2,.7,.2,1) both}
+.fade{animation:mvFade 1.2s ease both}
+@keyframes mvIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes mvDraw{to{stroke-dashoffset:0}}
+@keyframes mvGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes mvFade{from{opacity:0}to{opacity:1}}
+.lift{transition:transform .3s,border-color .3s}.lift:hover{transform:translateY(-3px);border-color:rgba(215,38,61,.45)}
+.pill{cursor:pointer;transition:background .25s,color .25s}
+.row:hover{background:rgba(255,255,255,.025)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;min-height:100vh">
+<dc-import name="Sidebar" active="dashboard" hint-size="264px,1500px"></dc-import>
+<main style="flex:999 1 560px;min-width:0">
+<dc-import name="Topbar" title="Good morning, Ada" sub="Here’s how your portfolio is doing today." hint-size="100%,96px"></dc-import>
+<div style="padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div class="card in lift" style="padding:22px;animation-delay:{{k.delay}};position:relative;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:#9AA3B2">{{k.label}}</span><span style="width:34px;height:34px;border-radius:10px;background:{{k.tint}};display:grid;place-items:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{k.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{k.icon}}"/></svg></span></div>
+<div style="margin-top:14px;font-family:Sora,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.02em">{{k.value}}</div>
+<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:flex-end"><span style="font-size:12px;color:{{k.noteColor}}">{{k.note}}</span><svg width="84" height="28" viewBox="0 0 84 28" aria-hidden="true"><path class="drt" pathLength="1" d="{{k.spark}}" fill="none" stroke="{{k.color}}" stroke-width="2" stroke-linecap="round"/></svg></div>
+</div>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<section class="card in" style="flex:2 1 560px;min-width:0;padding:24px;animation-delay:.2s" aria-label="Portfolio growth">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px">
+<div><div style="font-size:13px;color:#9AA3B2">Portfolio value</div><div style="display:flex;align-items:baseline;gap:12px;margin-top:6px"><span style="font-family:Sora,sans-serif;font-size:30px;font-weight:600">$48,920.40</span><span style="font-size:13px;color:#3DDC97;font-weight:600">▲ {{growth}}</span></div></div>
+<div style="display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.04)"><sc-for list="{{ranges}}" as="r" hint-placeholder-count="4"><button type="button" class="pill" onClick="{{r.pick}}" style="border:0;padding:8px 13px;border-radius:9px;font:inherit;font-size:13px;font-weight:600;background:{{r.bg}};color:{{r.fg}}">{{r.k}}</button></sc-for></div>
+</div>
+<div style="display:flex;gap:18px;margin-top:14px;font-size:12px;color:#9AA3B2"><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#FF4D5E"></span>Portfolio value</span><span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:0;border-top:2px dashed #E8B86B"></span>Amount invested</span></div>
+<svg viewBox="0 0 720 260" style="width:100%;height:auto;margin-top:8px;display:block" role="img" aria-label="Area chart of portfolio value over time (sample data)">
+<defs><linearGradient id="pv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4D5E" stop-opacity=".38"/><stop offset="1" stop-color="#FF4D5E" stop-opacity="0"/></linearGradient></defs>
+<sc-for list="{{yTicks}}" as="t" hint-placeholder-count="4"><g><line x1="52" x2="712" y1="{{t.y}}" y2="{{t.y}}" stroke="rgba(255,255,255,.06)" stroke-dasharray="4 4"/><text x="44" y="{{t.ty}}" text-anchor="end" font-size="11" fill="#7E8799" font-family="Inter">{{t.l}}</text></g></sc-for>
+<sc-for list="{{xTicks}}" as="t" hint-placeholder-count="6"><text x="{{t.x}}" y="254" text-anchor="middle" font-size="11" fill="#7E8799" font-family="Inter">{{t.l}}</text></sc-for>
+<path class="fade" d="{{area}}" fill="url(#pv)"/>
+<path class="fade" d="{{inv}}" fill="none" stroke="#E8B86B" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path class="drt" pathLength="1" d="{{line}}" fill="none" stroke="#FF4D5E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="{{tip.x}}" x2="{{tip.x}}" y1="20" y2="232" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 3"/>
+<circle cx="{{tip.x}}" cy="{{tip.y}}" r="6" fill="#07080C" stroke="#FF4D5E" stroke-width="3"/>
+<g class="fade"><rect x="{{tip.bx}}" y="{{tip.by}}" width="150" height="58" rx="10" fill="#161A25" stroke="rgba(255,255,255,.1)"/><text x="{{tip.tx}}" y="{{tip.ty1}}" font-size="11" fill="#9AA3B2" font-family="Inter">{{tip.date}}</text><text x="{{tip.tx}}" y="{{tip.ty2}}" font-size="15" fill="#F4F5F7" font-family="Sora" font-weight="600">{{tip.val}}</text></g>
+</svg>
+</section>
+
+<section class="card in" style="flex:1 1 300px;min-width:0;padding:24px;animation-delay:.28s" aria-label="Allocation">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:Sora,sans-serif;font-size:17px;font-weight:600">Allocation</span><span style="font-size:12px;color:#7E8799">By service</span></div>
+<div style="position:relative;width:210px;height:210px;margin:20px auto 0">
+<svg viewBox="0 0 42 42" style="width:100%;height:100%;transform:rotate(-90deg)" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="5"/><sc-for list="{{slices}}" as="s" hint-placeholder-count="5"><circle class="fade" cx="21" cy="21" r="15.9" fill="none" stroke="{{s.c}}" stroke-width="5" stroke-dasharray="{{s.dash}}" stroke-dashoffset="{{s.off}}"/></sc-for></svg>
+<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div style="font-size:12px;color:#9AA3B2">Invested</div><div style="font-family:Sora,sans-serif;font-size:22px;font-weight:600;margin-top:2px">$33,000</div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:11px;margin-top:22px"><sc-for list="{{slices}}" as="s" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:10px;height:10px;border-radius:3px;background:{{s.c}}"></span><span style="flex:1;color:#C9CED8">{{s.n}}</span><span style="font-family:'JetBrains Mono',monospace;color:#9AA3B2">{{s.amt}}</span><span style="width:40px;text-align:right;font-weight:600">{{s.p}}%</span></div></sc-for></div>
+</section>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<section class="card in" style="flex:1 1 420px;min-width:0;padding:24px;animation-delay:.34s" aria-label="Monthly earnings">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-family:Sora,sans-serif;font-size:17px;font-weight:600">Earnings</div><div style="font-size:13px;color:#9AA3B2;margin-top:4px">Credited per month, 2026</div></div><span style="font-family:'JetBrains Mono',monospace;font-size:15px;color:#3DDC97">$3,440.20</span></div>
+<svg viewBox="0 0 520 220" style="width:100%;height:auto;margin-top:16px;display:block" role="img" aria-label="Bar chart of monthly earnings (sample data)">
+<sc-for list="{{bTicks}}" as="t" hint-placeholder-count="4"><g><line x1="36" x2="516" y1="{{t.y}}" y2="{{t.y}}" stroke="rgba(255,255,255,.06)" stroke-dasharray="4 4"/><text x="30" y="{{t.ty}}" text-anchor="end" font-size="11" fill="#7E8799" font-family="Inter">{{t.l}}</text></g></sc-for>
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="12"><g><rect class="bar" style="animation-delay:{{b.d}}" x="{{b.x}}" y="{{b.y}}" width="26" height="{{b.h}}" rx="6" fill="{{b.c}}"/><text x="{{b.tx}}" y="214" text-anchor="middle" font-size="11" fill="#7E8799" font-family="Inter">{{b.m}}</text></g></sc-for>
+</svg>
+</section>
+<section class="card in" style="flex:1 1 420px;min-width:0;padding:24px;animation-delay:.4s" aria-label="Active investments">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:Sora,sans-serif;font-size:17px;font-weight:600">Active investments</span><a href="Plans.dc.html" style="font-size:13px;color:#FF8A94;font-weight:600">New plan →</a></div>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:18px">
+<sc-for list="{{invest}}" as="v" hint-placeholder-count="4">
+<div style="padding:16px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05)">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div style="min-width:0"><div style="font-weight:600;font-size:15px">{{v.n}}</div><div style="font-size:12px;color:#7E8799;margin-top:3px">{{v.meta}}</div></div><div style="text-align:right"><div style="font-family:'JetBrains Mono',monospace;font-size:14px">{{v.amt}}</div><div style="font-size:12px;color:#3DDC97;margin-top:3px">{{v.earn}}</div></div></div>
+<div style="margin-top:12px;height:6px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden"><div style="width:{{v.pct}};height:100%;border-radius:4px;background:{{v.c}}"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:#7E8799"><span>{{v.left}}</span><span>{{v.re}}</span></div>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<section class="card in" style="flex:2 1 560px;min-width:0;padding:24px 0 8px;animation-delay:.46s" aria-label="Recent transactions">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:0 24px"><span style="font-family:Sora,sans-serif;font-size:17px;font-weight:600">Recent transactions</span><a href="Transactions.dc.html" style="font-size:13px;color:#FF8A94;font-weight:600">View all →</a></div>
+<div style="overflow-x:auto;margin-top:12px"><table style="width:100%;min-width:560px;border-collapse:collapse;font-size:14px">
+<tbody><sc-for list="{{tx}}" as="t" hint-placeholder-count="5"><tr class="row" style="border-top:1px solid rgba(255,255,255,.05)"><td style="padding:14px 24px"><span style="display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:11px;background:{{t.tint}};display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.ic}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{t.icon}}"/></svg></span><span><span style="display:block;font-weight:600">{{t.type}}</span><span style="display:block;font-size:12px;color:#7E8799;margin-top:2px">{{t.sub}}</span></span></span></td><td style="padding:14px 12px;color:#9AA3B2;font-size:13px">{{t.date}}</td><td style="padding:14px 12px"><span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:{{t.sbg}};color:{{t.sfg}}">{{t.status}}</span></td><td style="padding:14px 24px;text-align:right;font-family:'JetBrains Mono',monospace;color:{{t.ac}}">{{t.amt}}</td></tr></sc-for></tbody>
+</table></div>
+</section>
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<section class="card in" style="padding:22px;animation-delay:.5s" aria-label="Quick actions"><div style="font-family:Sora,sans-serif;font-size:17px;font-weight:600">Quick actions</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px"><sc-for list="{{actions}}" as="a" hint-placeholder-count="3"><a href="{{a.href}}" class="lift" style="padding:16px 8px;border-radius:14px;background:{{a.bg}};border:1px solid rgba(255,255,255,.06);text-align:center;font-size:13px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 8px" aria-hidden="true"><path d="{{a.icon}}"/></svg>{{a.l}}</a></sc-for></div></section>
+<section class="card in" style="padding:22px;animation-delay:.56s;background:linear-gradient(150deg,#2A0A10,#0E1118);border-color:rgba(215,38,61,.3)" aria-label="Referral"><div style="font-family:Sora,sans-serif;font-size:17px;font-weight:600">Invite &amp; earn</div><p style="margin:8px 0 0;color:#D9B8BC;font-size:13px;line-height:1.6">Earn [X]% of a friend’s first approved deposit.</p><div style="display:flex;gap:8px;margin-top:14px"><span style="flex:1;min-width:0;padding:11px 12px;border-radius:10px;background:rgba(0,0,0,.3);font-family:'JetBrains Mono',monospace;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">meriverge.com/r/ADA24</span><a href="Referrals.dc.html" style="padding:11px 14px;border-radius:10px;background:#D7263D;font-size:13px;font-weight:600">Copy</a></div></section>
+</div>
+</div>
+<div style="font-size:12px;color:#7E8799">Chart and table values are sample data for design review.</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1720}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { r: 1 }; }
+  renderVals() {
+    const r = this.state.r, RK = ['7D', '1M', '3M', '1Y'], N = [7, 30, 13, 12], n = N[r];
+    const start = [46900, 44100, 39800, 30200][r], end = 48920;
+    const vals = [], invs = [];
+    for (let i = 0; i < n; i++) { const t = i / (n - 1); vals.push(start + (end - start) * t + Math.sin(i * 1.9 + r) * (end - start) * 0.06 * (i && i < n - 1 ? 1 : 0)); invs.push(start * 0.9 + (33000 - start * 0.9) * Math.floor(t * 3.999) / 3); }
+    const lo = Math.min(...vals, ...invs) * 0.96, hi = Math.max(...vals) * 1.02;
+    const X = i => 52 + i * (660 / (n - 1)), Y = v => 232 - (v - lo) / (hi - lo) * 205;
+    const line = 'M' + vals.map((v, i) => X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' L');
+    const inv = 'M' + invs.map((v, i) => X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' L');
+    const fmt = v => '$' + (v / 1000).toFixed(v >= 100000 ? 0 : 1) + 'k';
+    const yTicks = [0, 1, 2, 3].map(k => { const v = lo + (hi - lo) * k / 3, y = Y(v); return { y: y.toFixed(1), ty: (y + 4).toFixed(1), l: fmt(v) }; });
+    const lab = [['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], null, null, ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']][r];
+    const step = Math.max(1, Math.round((n - 1) / 5));
+    const xTicks = []; for (let i = 0; i < n; i += step) xTicks.push({ x: X(i).toFixed(1), l: lab ? lab[i] : (r === 1 ? new Date(Date.UTC(2026, 10, 17 + i)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : 'W' + (i + 1)) });
+    const ti = Math.round((n - 1) * 0.72), px = X(ti), py = Y(vals[ti]);
+    const bY = Math.min(170, Math.max(8, py - 29)), bX = px - 172;
+    const tip = { x: px.toFixed(1), y: py.toFixed(1), bx: bX.toFixed(1), by: bY.toFixed(1), tx: (bX + 14).toFixed(1), ty1: (bY + 22).toFixed(1), ty2: (bY + 44).toFixed(1), date: lab ? lab[ti] + ' · value' : 'Selected point', val: '$' + Math.round(vals[ti]).toLocaleString('en-US') };
+    const S = [['Crypto', '#FF4D5E', 13200], ['Metals', '#E8B86B', 8250], ['Forex', '#7AA2FF', 6600], ['Real estate', '#3DDC97', 3300], ['EV spots', '#C08BFF', 1650]];
+    let acc = 0; const slices = S.map(([nm, c, a]) => { const p = a / 33000 * 100, s = { n: nm, c, p: Math.round(p), amt: '$' + a.toLocaleString('en-US'), dash: (p - 1.2).toFixed(2) + ' ' + (100 - p + 1.2).toFixed(2), off: (-acc).toFixed(2) }; acc += p; return s; });
+    const E = [120, 160, 180, 210, 240, 250, 280, 300, 330, 360, 420, 590], M = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+    const bars = E.map((e, i) => { const h = e / 600 * 180; return { x: (46 + i * 39.5).toFixed(1), tx: (59 + i * 39.5).toFixed(1), y: (198 - h).toFixed(1), h: h.toFixed(1), m: M[i], c: i === 10 ? '#FF4D5E' : 'rgba(255,77,94,.38)', d: (i * 0.05).toFixed(2) + 's' }; });
+    const bTicks = [0, 200, 400, 600].map(v => { const y = 198 - v / 600 * 180; return { y: y.toFixed(1), ty: (y + 4).toFixed(1), l: '$' + v }; });
+    const sp = (s) => { let y = 20, p = []; for (let i = 0; i < 12; i++) { y += Math.sin(i * 1.3 + s) * 4 - 1.2; y = Math.max(3, Math.min(25, y)); p.push((i * 7.6).toFixed(1) + ' ' + y.toFixed(1)); } return 'M' + p.join(' L'); };
+    const tint = c => c === '#3DDC97' ? 'rgba(61,220,151,.12)' : c === '#E8B86B' ? 'rgba(232,184,107,.12)' : c === '#7AA2FF' ? 'rgba(122,162,255,.12)' : 'rgba(255,77,94,.12)';
+    const K = [['Total balance', '$48,920.40', '▲ 8.2% this month', '#3DDC97', '#FF4D5E', 'M3 7h18v12H3zM16 13h2'], ['Available', '$12,480.20', 'Ready to invest or withdraw', '#9AA3B2', '#7AA2FF', 'M12 4v16M8 8h6a3 3 0 010 6H8'], ['Invested', '$33,000.00', '4 active plans', '#9AA3B2', '#E8B86B', 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4'], ['Total earnings', '$3,440.20', '▲ $590.10 this month', '#3DDC97', '#3DDC97', 'M3 17l6-6 4 4 8-8M15 7h6v6']];
+    const kpis = K.map(([label, value, note, noteColor, color, icon], i) => ({ label, value, note, noteColor, color, icon, tint: tint(color), spark: sp(i * 2), delay: (i * 0.06).toFixed(2) + 's' }));
+    const inv2 = [['Crypto Growth', 'Crypto · monthly payouts', '$15,000.00', '+$1,204.50', '64%', '#FF4D5E', '34 days left', 'Auto-reinvest on'], ['Gold Reserve', 'Metals · monthly payouts', '$8,000.00', '+$612.00', '40%', '#E8B86B', '108 days left', 'Auto-reinvest off'], ['FX Balanced', 'Forex · weekly payouts', '$6,000.00', '+$388.20', '82%', '#7AA2FF', '11 days left', 'Auto-reinvest on'], ['EV Spot — Lagos 02', 'EV charging · at maturity', '$4,000.00', 'Accruing', '22%', '#C08BFF', '284 days left', 'Auto-reinvest off']].map(([n, meta, amt, earn, pct, c, left, re]) => ({ n, meta, amt, earn, pct, c, left, re }));
+    const st = { Deposited: ['rgba(61,220,151,.12)', '#7DEBB9'], Pending: ['rgba(232,184,107,.14)', '#F1D29E'], Completed: ['rgba(61,220,151,.12)', '#7DEBB9'], Credited: ['rgba(122,162,255,.14)', '#B4C8FF'] };
+    const tx = [['Deposit', 'USDT · TRC20', 'Today, 09:12', 'Pending', '+$2,500.00', '#F1D29E', 'M12 4v12M6 10l6 6 6-6', '#E8B86B'], ['Earnings', 'Crypto Growth', 'Yesterday', 'Credited', '+$86.04', '#3DDC97', 'M3 17l6-6 4 4 8-8', '#3DDC97'], ['Investment', 'Gold Reserve', '12 Dec', 'Completed', '−$8,000.00', '#F4F5F7', 'M3 7l9-4 9 4-9 4z', '#FF4D5E'], ['Withdrawal', 'BTC · Bitcoin', '09 Dec', 'Completed', '−$1,200.00', '#F4F5F7', 'M12 20V8M6 14l6-6 6 6', '#7AA2FF'], ['Deposit', 'BTC · Bitcoin', '02 Dec', 'Deposited', '+$10,000.00', '#3DDC97', 'M12 4v12M6 10l6 6 6-6', '#3DDC97']].map(([type, sub, date, status, amt, ac, icon, ic]) => ({ type, sub, date, status, amt, ac, icon, ic, tint: tint(ic), sbg: st[status][0], sfg: st[status][1] }));
+    return {
+      kpis, line, inv, area: line + ' L712 232 L52 232 Z', yTicks, xTicks, tip, growth: ['4.3%', '10.9%', '22.9%', '62.0%'][r] + ' · ' + RK[r],
+      ranges: RK.map((k, i) => ({ k, bg: i === r ? '#D7263D' : 'transparent', fg: i === r ? '#fff' : '#9AA3B2', pick: () => this.setState({ r: i }) })),
+      slices, bars, bTicks, inv: inv, invest: inv2, tx,
+      actions: [{ l: 'Deposit', href: 'Deposit.dc.html', icon: 'M12 4v12M6 10l6 6 6-6M5 20h14', bg: 'rgba(215,38,61,.16)' }, { l: 'Withdraw', href: 'Withdraw.dc.html', icon: 'M12 20V8M6 14l6-6 6 6M5 4h14', bg: 'rgba(255,255,255,.03)' }, { l: 'Invest', href: 'Plans.dc.html', icon: 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4', bg: 'rgba(255,255,255,.03)' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Transactions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.card{background:#0E1118;border:1px solid rgba(255,255,255,.07);border-radius:22px}
+.in{animation:mvIn .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pill{cursor:pointer;transition:background .25s,color .25s}
+.row{transition:background .2s}.row:hover{background:rgba(255,255,255,.025)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;min-height:100vh">
+<dc-import name="Sidebar" active="transactions" hint-size="264px,1100px"></dc-import>
+<main style="flex:999 1 560px;min-width:0">
+<dc-import name="Topbar" title="Transactions" sub="Every movement on your account, newest first." hint-size="100%,96px"></dc-import>
+<div style="padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+<sc-for list="{{sums}}" as="s" hint-placeholder-count="4"><div class="card in" style="padding:18px 20px;display:flex;align-items:center;gap:14px"><span style="width:40px;height:40px;border-radius:12px;background:{{s.tint}};display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{s.c}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"/></svg></span><span><span style="display:block;font-size:12px;color:#9AA3B2">{{s.l}}</span><span style="display:block;font-family:Sora,sans-serif;font-size:20px;font-weight:600;margin-top:2px">{{s.v}}</span></span></div></sc-for>
+</div>
+<section class="card in" style="padding:20px 0 8px;animation-delay:.08s" aria-label="Transaction list">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:0 22px">
+<div role="tablist" aria-label="Type" style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button type="button" role="tab" class="pill" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="padding:9px 14px;border-radius:10px;border:0;font:inherit;font-size:13px;font-weight:600;background:{{t.bg}};color:{{t.fg}}">{{t.k}}</button></sc-for></div>
+<label style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);font-size:13px;color:#C9CED8"><span>Period</span><select style="background:transparent;border:0;color:#F4F5F7;font:inherit;font-weight:600"><option>Last 30 days</option><option>Last 90 days</option><option>This year</option><option>All time</option></select></label>
+</div>
+<div style="overflow-x:auto;margin-top:14px"><table style="width:100%;min-width:760px;border-collapse:collapse;font-size:14px">
+<thead><tr style="text-align:left;color:#7E8799;font-size:12px;letter-spacing:.1em;text-transform:uppercase"><th style="padding:12px 22px;font-weight:500">Type</th><th style="padding:12px;font-weight:500">Reference</th><th style="padding:12px;font-weight:500">Date</th><th style="padding:12px;font-weight:500">Status</th><th style="padding:12px 22px;font-weight:500;text-align:right">Amount</th></tr></thead>
+<tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="10"><tr class="row" style="border-top:1px solid rgba(255,255,255,.05)"><td style="padding:14px 22px"><span style="display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:11px;background:{{r.tint}};display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{r.ic}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"/></svg></span><span><span style="display:block;font-weight:600">{{r.type}}</span><span style="display:block;font-size:12px;color:#7E8799;margin-top:2px">{{r.sub}}</span></span></span></td><td style="padding:14px 12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#9AA3B2">{{r.ref}}</td><td style="padding:14px 12px;color:#9AA3B2;font-size:13px">{{r.date}}</td><td style="padding:14px 12px"><span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:{{r.sbg}};color:{{r.sfg}}">{{r.status}}</span></td><td style="padding:14px 22px;text-align:right;font-family:'JetBrains Mono',monospace;color:{{r.ac}}">{{r.amt}}</td></tr></sc-for></tbody>
+</table></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px 10px;font-size:13px;color:#9AA3B2"><span>Showing {{count}} of 48</span><span style="display:flex;gap:6px"><span style="padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.1)">← Prev</span><span style="padding:8px 12px;border-radius:9px;background:#D7263D;color:#fff;font-weight:600">1</span><span style="padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.1)">2</span><span style="padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.1)">3</span><span style="padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.1)">Next →</span></span></div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { t: 'All' }; }
+  renderVals() {
+    const T = { Deposit: ['#3DDC97', 'M12 4v12M6 10l6 6 6-6'], Withdrawal: ['#7AA2FF', 'M12 20V8M6 14l6-6 6 6'], Investment: ['#FF4D5E', 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4'], Earnings: ['#3DDC97', 'M3 17l6-6 4 4 8-8'], Referral: ['#E8B86B', 'M16 11a4 4 0 10-8 0 4 4 0 008 0zM3 21c1-4 4-6 9-6s8 2 9 6'], Maturity: ['#C08BFF', 'M12 21a9 9 0 110-18 9 9 0 010 18zM12 7v5l3 3'] };
+    const tint = c => ({ '#3DDC97': 'rgba(61,220,151,.12)', '#7AA2FF': 'rgba(122,162,255,.12)', '#FF4D5E': 'rgba(255,77,94,.12)', '#E8B86B': 'rgba(232,184,107,.12)', '#C08BFF': 'rgba(192,139,255,.12)' })[c];
+    const S = { Pending: ['rgba(232,184,107,.14)', '#F1D29E'], Deposited: ['rgba(61,220,151,.12)', '#7DEBB9'], Completed: ['rgba(61,220,151,.12)', '#7DEBB9'], Credited: ['rgba(122,162,255,.14)', '#B4C8FF'], Rejected: ['rgba(255,107,118,.14)', '#FF9AA2'], Active: ['rgba(255,77,94,.14)', '#FF9AA2'] };
+    const D = [['Deposit', 'USDT · TRC20', 'DEP-20961', 'Today, 09:12', 'Pending', '+$2,500.00'], ['Earnings', 'Crypto Growth · month 8', 'ERN-88412', 'Yesterday', 'Credited', '+$210.00'], ['Investment', 'Gold Reserve', 'INV-30217', '12 Dec 2026', 'Active', '−$8,000.00'], ['Withdrawal', 'BTC · Bitcoin', 'WDR-11903', '09 Dec 2026', 'Completed', '−$1,200.00'], ['Referral', 'First deposit · tunde_a', 'REF-00412', '06 Dec 2026', 'Credited', '+$50.00'], ['Deposit', 'BTC · Bitcoin', 'DEP-20844', '02 Dec 2026', 'Deposited', '+$10,000.00'], ['Earnings', 'FX Balanced · week 22', 'ERN-87106', '01 Dec 2026', 'Credited', '+$12.00'], ['Maturity', 'Crypto Starter · principal released', 'MAT-00921', '28 Nov 2026', 'Credited', '+$900.00'], ['Withdrawal', 'ETH · ERC20', 'WDR-11702', '21 Nov 2026', 'Rejected', '$2,000.00'], ['Deposit', 'USDT · ERC20', 'DEP-20517', '20 Nov 2026', 'Rejected', '$300.00']];
+    const tabs = ['All', 'Deposit', 'Withdrawal', 'Investment', 'Earnings', 'Referral'];
+    const rows = D.filter(d => this.state.t === 'All' || d[0] === this.state.t).map(([type, sub, ref, date, status, amt]) => ({ type, sub, ref, date, status, amt, ic: T[type][0], icon: T[type][1], tint: tint(T[type][0]), sbg: S[status][0], sfg: S[status][1], ac: amt.startsWith('+') ? '#3DDC97' : amt.startsWith('−') ? '#F4F5F7' : '#7E8799' }));
+    return {
+      rows, count: rows.length,
+      tabs: tabs.map(k => ({ k: k === 'All' ? 'All' : k + (k === 'Earnings' ? '' : 's'), on: k === this.state.t ? 'true' : 'false', bg: k === this.state.t ? '#D7263D' : 'rgba(255,255,255,.04)', fg: k === this.state.t ? '#fff' : '#C9CED8', pick: () => this.setState({ t: k }) })),
+      sums: [['Total deposited', '$24,300.00', '#3DDC97', 'M12 4v12M6 10l6 6 6-6'], ['Total withdrawn', '$5,270.00', '#7AA2FF', 'M12 20V8M6 14l6-6 6 6'], ['Earnings credited', '$3,440.20', '#E8B86B', 'M3 17l6-6 4 4 8-8'], ['Pending', '$2,500.00', '#FF4D5E', 'M12 21a9 9 0 110-18 9 9 0 010 18zM12 7v5l3 3']].map(([l, v, c, icon]) => ({ l, v, c, icon, tint: tint(c) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

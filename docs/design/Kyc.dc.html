@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Identity verification</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.card{background:#0E1118;border:1px solid rgba(255,255,255,.07);border-radius:20px}
+.in{animation:mvIn .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes mvSpin{to{transform:rotate(360deg)}}
+.drop{transition:border-color .25s,background .25s;cursor:pointer}.drop:hover{border-color:#FF4D5E!important;background:rgba(215,38,61,.06)!important}
+.fld{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0A0C12;color:#F4F5F7;font:inherit;font-size:15px}.fld:focus{outline:none;border-color:#D7263D;box-shadow:0 0 0 4px rgba(215,38,61,.18)}
+.lbl{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2;margin-bottom:8px}
+.btn{transition:transform .2s,box-shadow .3s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,77,94,.75)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;min-height:100vh">
+<dc-import name="Sidebar" active="kyc" locked="{{true}}" hint-size="264px,1100px"></dc-import>
+<main style="flex:999 1 560px;min-width:0">
+<dc-import name="Topbar" title="Verify your identity" sub="One quick step before your dashboard unlocks." hint-size="100%,96px"></dc-import>
+<div style="padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1120px">
+
+<ol class="in" style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><li style="flex:1 1 180px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:{{s.bg}};border:1px solid {{s.bd}}"><span style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:{{s.dot}};color:{{s.dotFg}}">{{s.mark}}</span><span style="font-size:14px;font-weight:600;color:{{s.fg}}">{{s.t}}</span></li></sc-for>
+</ol>
+
+<sc-if value="{{isPending}}" hint-placeholder-val="{{false}}">
+<section class="card in" style="padding:48px;text-align:center"><div style="width:84px;height:84px;margin:0 auto;border-radius:50%;border:3px solid rgba(232,184,107,.2);border-top-color:#E8B86B;animation:mvSpin 1.4s linear infinite"></div><h2 style="margin:28px 0 0;font-family:Sora,sans-serif;font-size:28px;letter-spacing:-.02em">Documents under review</h2><p style="margin:12px auto 0;max-width:520px;color:#AEB5C2;line-height:1.7">We received your ID and proof of address on 16 Dec, 10:42. Our team is reviewing them now. We’ll email you the moment your account is approved.</p><div style="display:inline-flex;gap:10px;margin-top:24px;padding:10px 16px;border-radius:999px;background:rgba(232,184,107,.12);color:#F1D29E;font-size:13px;font-weight:600">Status · Pending review</div></section>
+</sc-if>
+
+<sc-if value="{{isRejected}}" hint-placeholder-val="{{false}}">
+<section class="card in" style="padding:24px 28px;border-color:rgba(255,107,118,.4);background:rgba(255,77,94,.06);display:flex;gap:18px;align-items:flex-start"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF6B76" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg><div><div style="font-family:Sora,sans-serif;font-weight:600;font-size:17px">Your verification needs another look</div><p style="margin:6px 0 0;color:#E3B5BA;line-height:1.6;font-size:14px"><b>Reason from our team:</b> The back of your ID is blurred and the expiry date can’t be read. Please upload a clearer photo.</p></div></section>
+</sc-if>
+
+<sc-if value="{{showForm}}" hint-placeholder-val="{{true}}">
+<div class="in" style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;animation-delay:.08s">
+<form class="card" style="flex:2 1 520px;min-width:0;padding:28px;display:flex;flex-direction:column;gap:28px">
+<fieldset style="border:0;margin:0;padding:0">
+<legend style="font-family:Sora,sans-serif;font-size:19px;font-weight:600;padding:0">1 · Proof of identity</legend>
+<p style="margin:6px 0 0;color:#9AA3B2;font-size:14px">A valid, government-issued photo ID. Both sides.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px">
+<div style="min-width:0"><label class="lbl" for="dt">Document type</label><select id="dt" class="fld"><option>National ID card (NIN)</option><option>International passport</option><option>Driver’s licence</option><option>Voter’s card</option></select></div>
+<div style="min-width:0"><label class="lbl" for="dn">Document number</label><input id="dn" class="fld" placeholder="e.g. A12345678"></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px">
+<label class="drop" style="display:block;padding:18px;border-radius:16px;border:1.5px dashed rgba(61,220,151,.5);background:rgba(61,220,151,.04)"><input type="file" accept="image/*,.pdf" style="position:absolute;left:-9999px"><div style="height:120px;border-radius:10px;background:linear-gradient(135deg,#1B2B25,#10201A);display:flex;align-items:center;gap:12px;padding:14px"><span style="width:56px;height:68px;border-radius:6px;background:#2A3E36"></span><span style="flex:1;display:flex;flex-direction:column;gap:7px"><span style="height:7px;width:80%;border-radius:4px;background:#2F4A3F"></span><span style="height:7px;width:60%;border-radius:4px;background:#2F4A3F"></span><span style="height:7px;width:70%;border-radius:4px;background:#2F4A3F"></span></span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px"><span style="font-weight:600">Front of ID</span><span style="color:#7DEBB9">✓ id-front.jpg</span></div></label>
+<label class="drop" style="display:block;padding:18px;border-radius:16px;border:1.5px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.015)"><input type="file" accept="image/*,.pdf" style="position:absolute;left:-9999px"><div style="height:120px;border-radius:10px;display:grid;place-items:center;text-align:center"><div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF4D5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><div style="margin-top:8px;font-size:13px;color:#C9CED8">Drop file or <span style="color:#FF8A94;font-weight:600">browse</span></div><div style="font-size:12px;color:#7E8799;margin-top:4px">JPG, PNG or PDF · max 10 MB</div></div></div><div style="margin-top:12px;font-size:13px;font-weight:600">Back of ID</div></label>
+</div>
+</fieldset>
+<fieldset style="border:0;margin:0;padding:0">
+<legend style="font-family:Sora,sans-serif;font-size:19px;font-weight:600;padding:0">2 · Proof of address</legend>
+<p style="margin:6px 0 0;color:#9AA3B2;font-size:14px">Dated within the last 3 months and showing your full name and address.</p>
+<div style="margin-top:16px"><label class="lbl" for="pa">Document type</label><select id="pa" class="fld"><option>Utility bill</option><option>Bank statement</option><option>Tenancy agreement</option><option>Government letter</option></select></div>
+<label class="drop" style="display:flex;align-items:center;gap:16px;margin-top:14px;padding:22px;border-radius:16px;border:1.5px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.015)"><input type="file" accept="image/*,.pdf" style="position:absolute;left:-9999px"><span style="width:52px;height:52px;flex:none;border-radius:14px;background:rgba(215,38,61,.12);display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF4D5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg></span><span><span style="display:block;font-weight:600;font-size:14px">Upload proof of address</span><span style="display:block;font-size:12px;color:#7E8799;margin-top:3px">JPG, PNG or PDF · max 10 MB</span></span></label>
+</fieldset>
+<label style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#AEB5C2;line-height:1.55"><input type="checkbox" style="margin-top:3px;width:18px;height:18px;accent-color:#D7263D">I confirm these documents are genuine and belong to me.</label>
+<button type="button" class="btn" style="align-self:flex-start;padding:16px 28px;border:0;border-radius:14px;background:#D7263D;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer">Submit for review</button>
+</form>
+<aside style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div class="card" style="padding:24px"><div style="font-family:Sora,sans-serif;font-weight:600;font-size:16px">Photo checklist</div><ul style="margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:14px;color:#C9CED8"><sc-for list="{{tips}}" as="t" hint-placeholder-count="4"><li style="display:flex;gap:10px"><span style="color:#3DDC97">✓</span>{{t}}</li></sc-for></ul></div>
+<div class="card" style="padding:24px;background:linear-gradient(150deg,#141822,#0E1118)"><div style="display:flex;gap:12px;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7AA2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z"/></svg><span style="font-family:Sora,sans-serif;font-weight:600">Why we ask</span></div><p style="margin:10px 0 0;color:#9AA3B2;font-size:13px;line-height:1.65">Verification protects your account and keeps Meriverge compliant. Your documents are encrypted and only seen by our compliance team.</p></div>
+</aside>
+</div>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["form","pending","rejected"],"default":"form"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.status ?? 'form';
+    const S = [['Account created', 'done'], ['Email verified', 'done'], ['Identity documents', st === 'pending' ? 'done' : 'now'], ['Admin approval', st === 'pending' ? 'now' : 'todo']];
+    const steps = S.map(([t, s], i) => ({ t, mark: s === 'done' ? '✓' : String(i + 1), bg: s === 'now' ? 'rgba(215,38,61,.1)' : '#0E1118', bd: s === 'now' ? 'rgba(215,38,61,.5)' : 'rgba(255,255,255,.07)', dot: s === 'done' ? '#3DDC97' : s === 'now' ? '#D7263D' : 'rgba(255,255,255,.08)', dotFg: s === 'done' ? '#04140D' : '#fff', fg: s === 'todo' ? '#7E8799' : '#F4F5F7' }));
+    return { steps, isPending: st === 'pending', isRejected: st === 'rejected', showForm: st !== 'pending', tips: ['All four corners visible', 'No glare, blur or fingers', 'Text clearly readable', 'Name matches your account'] };
+  }
+}
+</script>
+</body>
+</html>

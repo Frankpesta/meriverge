@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge Admin — Deposits and withdrawals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.card{background:#0E1118;border:1px solid rgba(255,255,255,.07);border-radius:20px}
+.in{animation:mvIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.row{cursor:pointer;transition:background .2s}.row:hover{background:rgba(255,255,255,.03)}
+.fld{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0A0C12;color:#F4F5F7;font:inherit;font-size:15px}.fld:focus{outline:none;border-color:#D7263D}
+.lbl{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2;margin-bottom:7px}
+.btn{transition:transform .2s;cursor:pointer}.btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;min-height:100vh">
+<dc-import name="Sidebar" mode="admin" active="payments" hint-size="264px,1100px"></dc-import>
+<main style="flex:999 1 560px;min-width:0">
+<dc-import name="Topbar" title="Deposits &amp; withdrawals" sub="Confirm funds arrived before crediting. Send payouts, then record the transaction hash." hint-size="100%,96px"></dc-import>
+<div style="padding:28px 32px 48px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
+<div role="tablist" aria-label="Type" style="display:flex;gap:6px;padding:5px;border-radius:14px;background:#0E1118;border:1px solid rgba(255,255,255,.07)"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="padding:10px 18px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:{{t.bg}};color:{{t.fg}}">{{t.k}} <span style="margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.25);font-size:12px">{{t.n}}</span></button></sc-for></div>
+<div style="display:flex;gap:8px;font-size:13px"><span style="padding:10px 14px;border-radius:10px;background:rgba(232,184,107,.14);color:#F1D29E;font-weight:600">Pending</span><span style="padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.1);color:#9AA3B2">Approved</span><span style="padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.1);color:#9AA3B2">Rejected</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card in" style="flex:2 1 560px;min-width:0;padding:8px 0" aria-label="Queue">
+<div style="overflow-x:auto"><table style="width:100%;min-width:640px;border-collapse:collapse;font-size:14px">
+<thead><tr style="text-align:left;color:#7E8799;font-size:11px;letter-spacing:.12em;text-transform:uppercase"><th style="padding:14px 20px;font-weight:500">User</th><th style="padding:14px 10px;font-weight:500">Coin</th><th style="padding:14px 10px;font-weight:500">{{hashHead}}</th><th style="padding:14px 10px;font-weight:500;text-align:right">Amount</th><th style="padding:14px 20px;font-weight:500;text-align:right">Waiting</th></tr></thead>
+<tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><tr class="row" onClick="{{r.pick}}" style="border-top:1px solid rgba(255,255,255,.05);background:{{r.bg}};box-shadow:{{r.sh}}"><td style="padding:14px 20px"><span style="display:block;font-weight:600">{{r.u}}</span><span style="display:block;font-size:12px;color:#7E8799;margin-top:2px">{{r.ref}}</span></td><td style="padding:14px 10px;color:#C9CED8">{{r.coin}}</td><td style="padding:14px 10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#9AA3B2">{{r.h}}</td><td style="padding:14px 10px;text-align:right;font-family:'JetBrains Mono',monospace">{{r.amt}}</td><td style="padding:14px 20px;text-align:right;color:#F1D29E;font-size:13px">{{r.w}}</td></tr></sc-for></tbody>
+</table></div>
+</section>
+
+<aside class="card in" style="flex:1 1 340px;min-width:0;padding:24px;border-color:rgba(215,38,61,.3);animation-delay:.05s" aria-label="Review">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FF8A94;font-weight:700">{{panelTitle}}</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#7E8799">{{cur.ref}}</span></div>
+<div style="margin-top:8px;font-family:Sora,sans-serif;font-size:20px;font-weight:600">{{cur.u}}</div>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;background:rgba(0,0,0,.25);font-size:13px">
+<sc-for list="{{cur.facts}}" as="f" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#9AA3B2">{{f.k}}</span><span style="font-family:'JetBrains Mono',monospace;text-align:right;overflow-wrap:anywhere">{{f.v}}</span></div></sc-for>
+</div>
+<sc-if value="{{isDep}}" hint-placeholder-val="{{true}}">
+<a href="#explorer" style="display:flex;justify-content:space-between;margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);font-size:13px;font-weight:600"><span>Check hash on block explorer</span><span style="color:#FF8A94">↗</span></a>
+<div style="margin-top:12px;padding:12px;border-radius:12px;border:1px dashed rgba(255,255,255,.14);font-size:13px;color:#9AA3B2">📎 payment-screenshot.png <span style="color:#FF8A94;font-weight:600">View</span></div>
+<div style="margin-top:16px"><label class="lbl" for="cr">USD to credit</label><input id="cr" class="fld" value="2,500.00" style="font-family:'JetBrains Mono',monospace"></div>
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;color:#C9CED8;line-height:1.5"><input type="checkbox" style="margin-top:2px;width:17px;height:17px;accent-color:#3DDC97">I confirmed these funds arrived in the company wallet.</label>
+<div style="display:flex;gap:10px;margin-top:16px"><button type="button" class="btn" style="flex:1;padding:13px;border-radius:12px;border:1px solid rgba(255,107,118,.5);background:transparent;color:#FF9AA2;font:inherit;font-weight:600">Reject</button><button type="button" class="btn" style="flex:2;padding:13px;border:0;border-radius:12px;background:#3DDC97;color:#04140D;font:inherit;font-weight:700">Approve &amp; credit</button></div>
+</sc-if>
+<sc-if value="{{isWd}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(232,184,107,.08);border:1px solid rgba(232,184,107,.3);font-size:12px;color:#F1D29E;line-height:1.5">Send the net amount from the company wallet, then paste the payout hash below.</div>
+<div style="margin-top:14px"><label class="lbl" for="ph">Payout transaction hash</label><input id="ph" class="fld" placeholder="Paste hash after sending" style="font-family:'JetBrains Mono',monospace;font-size:13px"></div>
+<div style="display:flex;gap:10px;margin-top:16px"><button type="button" class="btn" style="flex:1;padding:13px;border-radius:12px;border:1px solid rgba(255,107,118,.5);background:transparent;color:#FF9AA2;font:inherit;font-weight:600">Reject &amp; refund</button><button type="button" class="btn" style="flex:2;padding:13px;border:0;border-radius:12px;background:#D7263D;color:#fff;font:inherit;font-weight:700">Mark as sent</button></div>
+</sc-if>
+<p style="margin:14px 0 0;font-size:12px;color:#7E8799;line-height:1.5">Rejections require a reason, which is emailed to the user.</p>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { t: 'dep', s: 0 }; }
+  renderVals() {
+    const t = this.state.t, s = this.state.s;
+    const DEP = [['Ada Okafor', 'DEP-20961', 'USDT · TRC20', '7f3a…c21e', '$2,500.00', '1h', 'TQ9u…mR4z'], ['Zainab Musa', 'DEP-20960', 'BTC', '9a01…e7b3', '$5,000.00', '25m', 'bc1q…k2v9'], ['Kwame Owusu', 'DEP-20958', 'ETH · ERC20', '0x5d…19ab', '$3,200.00', '2h', '0x7a…91cE'], ['Tolu Bankole', 'DEP-20957', 'USDT · ERC20', '0xe2…44d0', '$1,500.00', '3h', '0x4b…0aF2'], ['Femi Bello', 'DEP-20955', 'SOL', '4Kq…pZ81', '$800.00', '4h', '7xKp…Qw3h'], ['Ibrahim Lawal', 'DEP-20953', 'BNB · BSC', '0x1f…8c2e', '$5,450.00', '5h', '0x9c…7d10']];
+    const WD = [['Femi Bello', 'WDR-11910', 'BTC', 'bc1q…9xk2', '$1,800.00', '40m', '[fee]'], ['Chioma Obi', 'WDR-11909', 'USDT · TRC20', 'TKx2…aa71', '$1,320.00', '2h', '[fee]']];
+    const L = t === 'dep' ? DEP : WD, c = L[Math.min(s, L.length - 1)];
+    return {
+      isDep: t === 'dep', isWd: t === 'wd', hashHead: t === 'dep' ? 'User’s tx hash' : 'Destination',
+      panelTitle: t === 'dep' ? 'Confirm deposit' : 'Send withdrawal',
+      tabs: [['dep', 'Deposits', DEP.length], ['wd', 'Withdrawals', WD.length]].map(([k, l, n]) => ({ k: l, n, on: k === t ? 'true' : 'false', bg: k === t ? '#D7263D' : 'transparent', fg: k === t ? '#fff' : '#9AA3B2', pick: () => this.setState({ t: k, s: 0 }) })),
+      rows: L.map((r, i) => ({ u: r[0], ref: r[1], coin: r[2], h: r[3], amt: r[4], w: r[5], bg: i === Math.min(s, L.length - 1) ? 'rgba(215,38,61,.08)' : 'transparent', sh: i === Math.min(s, L.length - 1) ? 'inset 3px 0 0 #FF4D5E' : 'none', pick: () => this.setState({ s: i }) })),
+      cur: { u: c[0], ref: c[1], facts: t === 'dep' ? [{ k: 'Coin & network', v: c[2] }, { k: 'Amount claimed', v: c[4] }, { k: 'User’s tx hash', v: c[3] }, { k: 'Sent to wallet', v: c[6] }] : [{ k: 'Coin & network', v: c[2] }, { k: 'Requested', v: c[4] }, { k: 'Fee', v: '$' + c[6] }, { k: 'Send to', v: c[3] }] }
+    };
+  }
+}
+</script>
+</body>
+</html>

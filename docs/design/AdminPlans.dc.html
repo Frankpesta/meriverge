@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge Admin — Plans</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.card{background:#0E1118;border:1px solid rgba(255,255,255,.07);border-radius:20px}
+.in{animation:mvIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.row{cursor:pointer;transition:background .2s}.row:hover{background:rgba(255,255,255,.03)}
+.fld{width:100%;padding:12px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:#0A0C12;color:#F4F5F7;font:inherit;font-size:14px}.fld:focus{outline:none;border-color:#D7263D}
+.lbl{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2;margin-bottom:7px}
+.btn{transition:transform .2s;cursor:pointer}.btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;min-height:100vh">
+<dc-import name="Sidebar" mode="admin" active="plans" hint-size="264px,1200px"></dc-import>
+<main style="flex:999 1 560px;min-width:0">
+<dc-import name="Topbar" title="Plans" sub="Create, edit and retire plans. Existing investments keep the terms they were bought on." hint-size="100%,96px"></dc-import>
+<div style="padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px">
+<section class="card in" style="padding:8px 0" aria-label="All plans">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px 8px"><span style="font-family:Sora,sans-serif;font-size:17px;font-weight:600">All plans</span><button type="button" class="btn" style="padding:10px 16px;border:0;border-radius:10px;background:#D7263D;color:#fff;font:inherit;font-size:13px;font-weight:600">+ New plan</button></div>
+<div style="overflow-x:auto"><table style="width:100%;min-width:760px;border-collapse:collapse;font-size:14px">
+<thead><tr style="text-align:left;color:#7E8799;font-size:11px;letter-spacing:.12em;text-transform:uppercase"><th style="padding:12px 20px;font-weight:500">Plan</th><th style="padding:12px 10px;font-weight:500">Service</th><th style="padding:12px 10px;font-weight:500">Rate</th><th style="padding:12px 10px;font-weight:500">Term</th><th style="padding:12px 10px;font-weight:500">Payouts</th><th style="padding:12px 10px;font-weight:500;text-align:right">Active investments</th><th style="padding:12px 20px;font-weight:500">Status</th></tr></thead>
+<tbody><sc-for list="{{plans}}" as="p" hint-placeholder-count="7"><tr class="row" onClick="{{p.pick}}" style="border-top:1px solid rgba(255,255,255,.05);background:{{p.bg}};box-shadow:{{p.sh}}"><td style="padding:12px 20px;font-weight:600">{{p.n}}</td><td style="padding:12px 10px"><span style="display:inline-flex;align-items:center;gap:8px;color:#C9CED8"><span style="width:8px;height:8px;border-radius:50%;background:{{p.c}}"></span>{{p.svc}}</span></td><td style="padding:12px 10px;font-family:'JetBrains Mono',monospace">{{p.r}}</td><td style="padding:12px 10px;color:#9AA3B2">{{p.t}}</td><td style="padding:12px 10px;color:#9AA3B2">{{p.pay}}</td><td style="padding:12px 10px;text-align:right;font-family:'JetBrains Mono',monospace">{{p.cnt}}</td><td style="padding:12px 20px"><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:{{p.sbg}};color:{{p.sfg}}">{{p.st}}</span></td></tr></sc-for></tbody>
+</table></div>
+</section>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<form class="card in" style="flex:2 1 560px;min-width:0;padding:24px;animation-delay:.05s" aria-label="Plan editor">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:Sora,sans-serif;font-size:17px;font-weight:600">Edit plan</span><span style="font-size:12px;color:#7E8799">Version 3 · changes apply to new investments only</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px">
+<div><label class="lbl" for="ps">Service</label><select id="ps" class="fld"><option>{{cur.svc}}</option><option>Forex</option><option>Metals</option><option>Energy</option><option>Real estate</option><option>EV charging spots</option><option>Retirement</option></select></div>
+<div><label class="lbl" for="pt">Tier label</label><input id="pt" class="fld" value="{{cur.tier}}"></div>
+<div><label class="lbl" for="pn">Plan name</label><input id="pn" class="fld" value="{{cur.n}}"></div>
+<div><label class="lbl" for="pr">Fixed rate (%)</label><input id="pr" class="fld" value="{{cur.rate}}" style="font-family:'JetBrains Mono',monospace"></div>
+<div><label class="lbl" for="pp">Rate period</label><select id="pp" class="fld"><option>Per month</option><option>Per week</option><option>Per day</option><option>Per term</option></select></div>
+<div><label class="lbl" for="pd">Term</label><input id="pd" class="fld" value="{{cur.t}}"></div>
+<div><label class="lbl" for="pmin">Minimum (USD)</label><input id="pmin" class="fld" value="{{cur.min}}" style="font-family:'JetBrains Mono',monospace"></div>
+<div><label class="lbl" for="pmax">Maximum (USD)</label><input id="pmax" class="fld" value="{{cur.max}}" style="font-family:'JetBrains Mono',monospace"></div>
+<div><label class="lbl" for="pay">Earnings credited</label><select id="pay" class="fld"><option>{{cur.pay}}</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>At maturity</option></select></div>
+</div>
+<div style="margin-top:14px"><label class="lbl" for="pdesc">Short description</label><textarea id="pdesc" rows="2" class="fld" style="resize:vertical">Diversified digital-asset plan for steady monthly earnings.</textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:14px;color:#C9CED8"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked style="width:17px;height:17px;accent-color:#D7263D">Show “Popular” badge</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked style="width:17px;height:17px;accent-color:#D7263D">Allow auto-reinvest</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked style="width:17px;height:17px;accent-color:#D7263D">Active (visible to users)</label></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px"><button type="button" class="btn" style="padding:12px 18px;border-radius:12px;border:1px solid rgba(255,107,118,.45);background:transparent;color:#FF9AA2;font:inherit;font-weight:600">Retire plan</button><button type="button" class="btn" style="padding:12px 22px;border:0;border-radius:12px;background:#D7263D;color:#fff;font:inherit;font-weight:600">Save changes</button></div>
+</form>
+<aside class="in" style="flex:1 1 300px;min-width:0;animation-delay:.1s" aria-label="Card preview">
+<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7E8799;font-weight:600;margin-bottom:10px">Live card preview</div>
+<article style="position:relative;overflow:hidden;padding:24px;border-radius:22px;background:linear-gradient(170deg,#1C1016,#0E1118);border:1px solid rgba(215,38,61,.6);box-shadow:0 30px 60px -28px rgba(215,38,61,.55)">
+<div style="position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#D7263D,#FF4D5E)"></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:{{cur.c}}">{{cur.tier}}</span><span style="font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#D7263D;color:#fff">Popular</span></div>
+<div style="margin-top:8px;font-family:Sora,sans-serif;font-size:19px;font-weight:600">{{cur.n}}</div>
+<div style="display:flex;align-items:baseline;gap:6px;margin-top:18px"><span style="font-family:Sora,sans-serif;font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1">{{cur.rate}}%</span><span style="font-size:14px;color:#9AA3B2">per month</span></div>
+<dl style="margin:20px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 12px;font-size:13px"><dt style="color:#7E8799">Term</dt><dd style="margin:0;text-align:right;font-weight:600">{{cur.t}}</dd><dt style="color:#7E8799">Amount</dt><dd style="margin:0;text-align:right;font-weight:600">${{cur.min}} – ${{cur.max}}</dd><dt style="color:#7E8799">Payouts</dt><dd style="margin:0;text-align:right;font-weight:600">{{cur.pay}}</dd></dl>
+<div style="margin-top:22px;padding:13px;border-radius:12px;background:#D7263D;text-align:center;font-weight:600;font-size:14px">Invest now</div>
+</article>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 1 }; }
+  renderVals() {
+    const C = { Crypto: '#FF4D5E', Metals: '#E8B86B', Forex: '#7AA2FF', 'EV charging spots': '#3DDC97', 'Real estate': '#C08BFF' };
+    const P = [['Crypto Starter', 'Crypto', 'Starter', '1.0', '6 months', 'Monthly', '100', '999', 142, 'Active'], ['Crypto Growth', 'Crypto', 'Growth', '1.4', '12 months', 'Monthly', '1,000', '9,999', 318, 'Active'], ['Crypto Premier', 'Crypto', 'Premier', '1.8', '12 months', 'Monthly', '10,000', '100,000', 41, 'Active'], ['Gold Reserve', 'Metals', 'Gold', '1.0', '12 months', 'Monthly', '5,000', '50,000', 87, 'Active'], ['FX Balanced', 'Forex', 'Core', '0.2', '26 weeks', 'Weekly', '250', '9,999', 96, 'Active'], ['EV Spot — Lagos 02', 'EV charging spots', 'Spot', '9.0', '12 months', 'At maturity', '1,000', '20,000', 23, 'Active'], ['Legacy Silver', 'Metals', 'Silver', '0.8', '6 months', 'Monthly', '500', '4,999', 12, 'Retired']];
+    const s = this.state.s, c = P[s];
+    return {
+      plans: P.map((p, i) => ({ n: p[0], svc: p[1], c: C[p[1]], r: p[3] + '% / ' + (p[4].includes('week') ? 'wk' : 'mo'), t: p[4], pay: p[5], cnt: p[8], st: p[9], sbg: p[9] === 'Active' ? 'rgba(61,220,151,.12)' : 'rgba(255,255,255,.06)', sfg: p[9] === 'Active' ? '#7DEBB9' : '#9AA3B2', bg: i === s ? 'rgba(215,38,61,.08)' : 'transparent', sh: i === s ? 'inset 3px 0 0 #FF4D5E' : 'none', pick: () => this.setState({ s: i }) })),
+      cur: { n: c[0], svc: c[1], tier: c[2], rate: c[3], t: c[4], pay: c[5], min: c[6], max: c[7], c: C[c[1]] }
+    };
+  }
+}
+</script>
+</body>
+</html>

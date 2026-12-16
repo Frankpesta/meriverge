@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Markets</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.rv{animation:mvRise linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+.rvs{animation:mvScale linear both;animation-timeline:view();animation-range:entry 5% cover 32%}
+.in{animation:mvIn .9s cubic-bezier(.2,.7,.2,1) both}
+.drt{stroke-dasharray:1;stroke-dashoffset:1;animation:mvDraw 1.6s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes mvRise{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+@keyframes mvScale{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes mvDraw{to{stroke-dashoffset:0}}
+@keyframes mvIn{from{opacity:0;transform:translateY(20px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes mvBlink{50%{opacity:.25}}
+.row{transition:background .25s}.row:hover{background:rgba(255,255,255,.03)}
+.tile{transition:transform .3s,filter .3s}.tile:hover{transform:scale(1.03);filter:brightness(1.15)}
+.btn{transition:transform .2s,box-shadow .3s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,77,94,.75)}
+.pill{cursor:pointer;transition:background .25s,color .25s}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}.ul:hover{background-size:100% 1px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+<dc-import name="Nav" active="markets" hint-size="100%,72px"></dc-import>
+
+<section style="padding:96px 24px 56px"><div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px">
+<div><div class="in" style="font-size:13px;color:#7E8799"><a href="Main.dc.html" class="ul">Home</a> &#160;/&#160; <span style="color:#C9CED8">Markets</span></div>
+<h1 class="in" style="animation-delay:.1s;margin:28px 0 0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(48px,7vw,100px);line-height:.96;letter-spacing:-.045em">Markets, <span style="color:#FF4D5E">live.</span></h1></div>
+<p class="in" style="animation-delay:.2s;margin:0;max-width:440px;color:#AEB5C2;font-size:17px;line-height:1.65">Professional charting and research across every market we trade. Prices stream in real time from our data partners.</p>
+</div></section>
+
+<section style="padding:0 24px 32px"><div class="rvs" style="max-width:1240px;margin:0 auto;border-radius:28px;background:#0D1017;border:1px solid rgba(255,255,255,.08);padding:28px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center">
+<div style="display:flex;align-items:center;gap:16px"><span style="width:48px;height:48px;border-radius:50%;background:#F7A23B;display:grid;place-items:center;color:#07080C;font-weight:700;font-size:20px">₿</span><div><div style="font-family:Sora,sans-serif;font-size:22px;font-weight:600">Bitcoin <span style="color:#7E8799;font-size:15px;font-weight:500">BTC/USD</span></div><div style="display:flex;align-items:baseline;gap:12px;margin-top:4px"><span style="font-family:'JetBrains Mono',monospace;font-size:28px">98,412.50</span><span style="color:#3DDC97;font-family:'JetBrains Mono',monospace">+1,205.10 (+1.24%)</span></div></div></div>
+<div style="display:flex;gap:6px;padding:5px;border-radius:12px;background:rgba(255,255,255,.04)"><sc-for list="{{ranges}}" as="r" hint-placeholder-count="5"><button type="button" class="pill" onClick="{{r.pick}}" style="border:0;padding:9px 14px;border-radius:9px;font:inherit;font-size:13px;font-weight:600;background:{{r.bg}};color:{{r.fg}}">{{r.k}}</button></sc-for></div>
+</div>
+<svg viewBox="0 0 1180 340" style="width:100%;height:340px;margin-top:20px" aria-label="Sample price chart" role="img"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DDC97" stop-opacity=".28"/><stop offset="1" stop-color="#3DDC97" stop-opacity="0"/></linearGradient></defs><g stroke="rgba(255,255,255,.05)"><path d="M0 70H1180M0 150H1180M0 230H1180M0 310H1180"/></g><path d="{{area}}" fill="url(#ga)"/><path class="drt" pathLength="1" d="{{line}}" fill="none" stroke="#3DDC97" stroke-width="2.4" stroke-linejoin="round"/><circle cx="1180" cy="{{endY}}" r="5" fill="#3DDC97" style="animation:mvBlink 1.4s infinite"/></svg>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#7E8799;margin-top:8px"><span>Sample data · TradingView widget in production</span><span>Range: {{rangeLabel}}</span></div>
+</div></section>
+
+<section style="padding:0 24px 32px"><div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+<sc-for list="{{heat}}" as="h" hint-placeholder-count="8"><div class="rv tile" style="border-radius:18px;padding:20px;background:{{h.bg}};min-height:110px;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:Sora,sans-serif;font-weight:600">{{h.s}}</span><span style="font-family:'JetBrains Mono',monospace;font-size:18px">{{h.d}}</span></div></sc-for>
+</div></section>
+
+<section style="padding:48px 24px 120px"><div class="rv" style="max-width:1240px;margin:0 auto">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px"><h2 style="margin:0;font-family:Sora,sans-serif;font-size:clamp(32px,3.6vw,48px);letter-spacing:-.03em">Market overview</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px" role="tablist" aria-label="Market category"><sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" role="tab" class="pill" onClick="{{c.pick}}" aria-selected="{{c.on}}" style="padding:11px 18px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;border:1px solid {{c.bd}};background:{{c.bg}};color:{{c.fg}}">{{c.k}}</button></sc-for></div></div>
+<div style="margin-top:28px;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:#0D1017;overflow-x:auto">
+<table style="width:100%;min-width:780px;border-collapse:collapse;font-size:15px">
+<thead><tr style="text-align:left;color:#7E8799;font-size:12px;letter-spacing:.12em;text-transform:uppercase"><th style="padding:20px 28px;font-weight:500">Instrument</th><th style="padding:20px;font-weight:500;text-align:right">Price</th><th style="padding:20px;font-weight:500;text-align:right">24h change</th><th style="padding:20px;font-weight:500;text-align:right">24h range</th><th style="padding:20px;font-weight:500;text-align:center">7d trend</th><th style="padding:20px 28px;font-weight:500;text-align:right">Signal</th></tr></thead>
+<tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><tr class="row" style="border-top:1px solid rgba(255,255,255,.06)"><td style="padding:18px 28px"><span style="font-weight:600">{{r.s}}</span> <span style="color:#7E8799;font-size:13px;margin-left:6px">{{r.n}}</span></td><td style="padding:18px 20px;text-align:right;font-family:'JetBrains Mono',monospace">{{r.p}}</td><td style="padding:18px 20px;text-align:right;font-family:'JetBrains Mono',monospace;color:{{r.c}}">{{r.d}}</td><td style="padding:18px 20px;text-align:right;font-family:'JetBrains Mono',monospace;color:#9AA3B2;font-size:13px">{{r.rg}}</td><td style="padding:10px 20px;text-align:center"><svg width="110" height="32" viewBox="0 0 110 32" aria-hidden="true"><path d="{{r.sp}}" fill="none" stroke="{{r.c}}" stroke-width="1.8"/></svg></td><td style="padding:18px 28px;text-align:right"><span style="font-size:12px;padding:6px 12px;border-radius:999px;background:{{r.sbg}};color:{{r.sfg}};font-weight:600">{{r.sig}}</span></td></tr></sc-for></tbody>
+</table></div>
+<div style="font-size:12px;color:#7E8799;margin-top:12px">Signals are informational, not advice. Sample values shown.</div>
+</div></section>
+
+<section style="background:#F4F1EC;color:#0B0D13;padding:110px 24px;border-radius:40px 40px 0 0"><div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div class="rv" style="flex:1 1 420px"><div style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#B0182C;font-weight:600">Buy / sell digital currency</div><h2 style="margin:18px 0 0;font-family:Sora,sans-serif;font-size:clamp(34px,4.2vw,58px);letter-spacing:-.04em;line-height:1.04">Get crypto from any major exchange.</h2><p style="margin:20px 0 0;color:#525A68;font-size:17px;line-height:1.7">Buy on the exchange you already trust, then send it to the deposit address shown in your Meriverge dashboard. Always copy the address from your dashboard — never from a chat or email.</p></div>
+<div style="flex:1 1 440px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"><sc-for list="{{venues}}" as="v" hint-placeholder-count="6"><div class="rv tile" style="border-radius:18px;background:#fff;border:1px solid rgba(11,13,19,.08);height:96px;display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:600;font-size:18px;color:#2B303B">{{v}}</div></sc-for></div>
+</div></section>
+<div style="background:#F4F1EC;height:80px"></div>
+
+<dc-import name="Footer" hint-size="100%,980px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { r: 2, c: 0 }; }
+  spark(seed, n, w, h) { let y = h / 2, pts = []; for (let i = 0; i < n; i++) { y += Math.sin(seed * 7.1 + i * 1.7) * h * 0.18 + (seed % 2 ? -0.4 : 0.6) * h / n; y = Math.max(4, Math.min(h - 4, y)); pts.push((i * w / (n - 1)).toFixed(1) + ' ' + y.toFixed(1)); } return 'M' + pts.join(' L'); }
+  renderVals() {
+    const up = '#3DDC97', dn = '#FF6B76';
+    const R = ['1D', '1W', '1M', '1Y', 'ALL'], L = ['1 day', '1 week', '1 month', '1 year', 'All time'];
+    const line = this.spark(this.state.r + 3, 40, 1180, 300).replace(/ ([\d.]+)(?= L|$)/g, (m, y) => ' ' + (Number(y) + 20).toFixed(1));
+    const endY = line.split(' ').pop();
+    const D = {
+      Crypto: [['BTC/USD', 'Bitcoin', '98,412.50', '+1.24%', '96.8K – 98.9K', 'Buy'], ['ETH/USD', 'Ethereum', '3,618.20', '+0.86%', '3.55K – 3.66K', 'Buy'], ['SOL/USD', 'Solana', '214.36', '+2.10%', '205 – 216', 'Strong buy'], ['XRP/USD', 'XRP', '2.31', '−0.42%', '2.28 – 2.37', 'Neutral'], ['BNB/USD', 'BNB', '712.40', '+0.33%', '701 – 718', 'Buy'], ['USDT/USD', 'Tether', '1.0001', '+0.01%', '0.9998 – 1.0003', 'Neutral']],
+      Forex: [['EUR/USD', 'Euro', '1.0745', '−0.15%', '1.0731 – 1.0768', 'Sell'], ['GBP/USD', 'Pound', '1.2690', '+0.08%', '1.2662 – 1.2705', 'Neutral'], ['USD/JPY', 'Yen', '151.82', '+0.27%', '151.2 – 152.1', 'Buy'], ['AUD/USD', 'Aussie', '0.6512', '−0.21%', '0.6498 – 0.6530', 'Sell'], ['USD/CHF', 'Franc', '0.8834', '+0.05%', '0.8817 – 0.8849', 'Neutral'], ['USD/CAD', 'Loonie', '1.3922', '+0.12%', '1.3895 – 1.3940', 'Buy']],
+      Metals: [['XAU/USD', 'Gold', '2,654.10', '+0.31%', '2,641 – 2,660', 'Buy'], ['XAG/USD', 'Silver', '31.05', '+0.44%', '30.81 – 31.20', 'Buy'], ['XPT/USD', 'Platinum', '962.30', '−0.38%', '955 – 970', 'Neutral'], ['XPD/USD', 'Palladium', '1,021.80', '−1.02%', '1,012 – 1,040', 'Sell']],
+      Energy: [['WTI', 'Crude oil', '71.42', '−0.62%', '70.95 – 72.10', 'Sell'], ['BRENT', 'Brent crude', '75.18', '−0.48%', '74.80 – 75.90', 'Neutral'], ['NG', 'Natural gas', '3.214', '+1.85%', '3.120 – 3.240', 'Buy']]
+    };
+    const K = Object.keys(D), cat = K[this.state.c];
+    const sigC = { 'Strong buy': ['rgba(61,220,151,.18)', '#7DEBB9'], Buy: ['rgba(61,220,151,.1)', '#7DEBB9'], Neutral: ['rgba(255,255,255,.06)', '#C9CED8'], Sell: ['rgba(255,107,118,.12)', '#FF9AA2'] };
+    return {
+      line, area: line + ' L1180 340 L0 340 Z', endY, rangeLabel: L[this.state.r],
+      ranges: R.map((k, i) => ({ k, bg: i === this.state.r ? '#D7263D' : 'transparent', fg: i === this.state.r ? '#fff' : '#9AA3B2', pick: () => this.setState({ r: i }) })),
+      cats: K.map((k, i) => ({ k, on: i === this.state.c ? 'true' : 'false', bg: i === this.state.c ? '#F4F5F7' : 'transparent', fg: i === this.state.c ? '#07080C' : '#C9CED8', bd: i === this.state.c ? '#F4F5F7' : 'rgba(255,255,255,.14)', pick: () => this.setState({ c: i }) })),
+      rows: D[cat].map((r, i) => { const neg = r[3].startsWith('−'); return { s: r[0], n: r[1], p: r[2], d: r[3], rg: r[4], sig: r[5], c: neg ? dn : up, sbg: sigC[r[5]][0], sfg: sigC[r[5]][1], sp: this.spark(i + (neg ? 1 : 2) * 3, 14, 110, 32) }; }),
+      heat: [['BTC', '+1.24%', .5], ['ETH', '+0.86%', .35], ['SOL', '+2.10%', .7], ['XAU', '+0.31%', .2], ['EUR', '−0.15%', -.15], ['WTI', '−0.62%', -.4], ['XRP', '−0.42%', -.3], ['NG', '+1.85%', .6]].map(([s, d, v]) => ({ s, d, bg: v >= 0 ? 'rgba(61,220,151,' + (0.1 + v * 0.35).toFixed(2) + ')' : 'rgba(255,77,94,' + (0.1 - v * 0.45).toFixed(2) + ')' })),
+      venues: ['Binance', 'Coinbase', 'Kraken', 'Bybit', 'OKX', 'Crypto.com']
+    };
+  }
+}
+</script>
+</body>
+</html>

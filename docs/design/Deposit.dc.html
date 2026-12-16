@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Deposit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.card{background:#0E1118;border:1px solid rgba(255,255,255,.07);border-radius:22px}
+.in{animation:mvIn .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.coin{cursor:pointer;transition:border-color .25s,background .25s,transform .25s}.coin:hover{transform:translateY(-2px);border-color:rgba(215,38,61,.5)!important}
+.fld{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0A0C12;color:#F4F5F7;font:inherit;font-size:15px}.fld:focus{outline:none;border-color:#D7263D;box-shadow:0 0 0 4px rgba(215,38,61,.18)}
+.lbl{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2;margin-bottom:8px}
+.btn{transition:transform .2s,box-shadow .3s;cursor:pointer}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,77,94,.7)}
+.step{font-size:12px;font-weight:700;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:#D7263D;color:#fff;flex:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;min-height:100vh">
+<dc-import name="Sidebar" active="deposit" hint-size="264px,1200px"></dc-import>
+<main style="flex:999 1 560px;min-width:0">
+<dc-import name="Topbar" title="Deposit funds" sub="Send crypto to a Meriverge wallet, then submit your transaction hash for confirmation." hint-size="100%,96px"></dc-import>
+<div style="padding:28px 32px 48px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+<section class="card in" style="padding:26px" aria-label="Choose asset">
+<div style="display:flex;align-items:center;gap:12px"><span class="step">1</span><h2 style="margin:0;font-family:Sora,sans-serif;font-size:18px;font-weight:600">Choose a coin &amp; network</h2></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px">
+<sc-for list="{{coins}}" as="c" hint-placeholder-count="6"><button type="button" class="coin" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1.5px solid {{c.bd}};background:{{c.bg}};color:#F4F5F7;font:inherit;text-align:left"><span style="width:36px;height:36px;flex:none;border-radius:50%;background:{{c.col}};display:grid;place-items:center;color:#07080C;font-weight:700;font-size:14px">{{c.sym}}</span><span style="min-width:0"><span style="display:block;font-weight:600;font-size:14px">{{c.code}}</span><span style="display:block;font-size:12px;color:#7E8799">{{c.net}}</span></span></button></sc-for>
+</div>
+</section>
+
+<section class="card in" style="padding:26px;animation-delay:.06s" aria-label="Amount">
+<div style="display:flex;align-items:center;gap:12px"><span class="step">2</span><h2 style="margin:0;font-family:Sora,sans-serif;font-size:18px;font-weight:600">Amount</h2></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px">
+<div style="min-width:0"><label class="lbl" for="usd">Amount in USD</label><input id="usd" class="fld" value="2,500.00" style="font-family:'JetBrains Mono',monospace;font-size:18px"></div>
+<div style="min-width:0"><span class="lbl">You’ll send approx.</span><div style="padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-family:'JetBrains Mono',monospace;font-size:18px">{{approx}}</div></div>
+</div>
+<div style="margin-top:10px;font-size:12px;color:#7E8799">Minimum deposit: {{cur.min}}. The final USD credited is confirmed by our team when the funds arrive.</div>
+</section>
+
+<section class="card in" style="padding:26px;animation-delay:.12s" aria-label="Send">
+<div style="display:flex;align-items:center;gap:12px"><span class="step">3</span><h2 style="margin:0;font-family:Sora,sans-serif;font-size:18px;font-weight:600">Send to this address</h2></div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:18px;align-items:center">
+<div style="flex:none;padding:12px;border-radius:16px;background:#fff"><svg width="156" height="156" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code for deposit address"><path d="{{qr}}" fill="#07080C" fill-rule="evenodd"/></svg></div>
+<div style="flex:1 1 300px;min-width:0">
+<div style="font-size:13px;color:#9AA3B2">{{cur.code}} · <b style="color:#F4F5F7">{{cur.net}}</b> network only</div>
+<div style="display:flex;gap:8px;margin-top:10px"><code style="flex:1;min-width:0;padding:14px 16px;border-radius:12px;background:#0A0C12;border:1px solid rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:13px;overflow-wrap:anywhere;color:#F4F5F7">{{cur.addr}}</code><button type="button" aria-label="Copy address" style="flex:none;width:48px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#F4F5F7;cursor:pointer;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button></div>
+<div style="margin-top:14px;display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(232,184,107,.08);border:1px solid rgba(232,184,107,.3);font-size:13px;color:#F1D29E;line-height:1.5"><span aria-hidden="true">⚠</span><span>Only send {{cur.code}} on {{cur.net}}. Funds sent on another network can’t be recovered.</span></div>
+</div>
+</div>
+</section>
+
+<section class="card in" style="padding:26px;animation-delay:.18s" aria-label="Confirm">
+<div style="display:flex;align-items:center;gap:12px"><span class="step">4</span><h2 style="margin:0;font-family:Sora,sans-serif;font-size:18px;font-weight:600">Submit your transaction hash</h2></div>
+<div style="margin-top:18px"><label class="lbl" for="hash">Transaction hash (TxID)</label><input id="hash" class="fld" placeholder="Paste the hash from your wallet or exchange" style="font-family:'JetBrains Mono',monospace;font-size:14px"></div>
+<label style="display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.16);cursor:pointer"><input type="file" accept="image/*" style="position:absolute;left:-9999px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9AA3B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5M4 4h16v16H4zM15 9h.01"/></svg><span style="font-size:14px;color:#C9CED8">Payment screenshot <span style="color:#7E8799">(optional)</span></span></label>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:20px"><span style="font-size:13px;color:#7E8799">Status will show as <b style="color:#F1D29E">Pending</b> until an admin confirms receipt.</span><button type="button" class="btn" style="padding:15px 26px;border:0;border-radius:14px;background:#D7263D;color:#fff;font:inherit;font-size:15px;font-weight:600">I’ve sent the payment</button></div>
+</section>
+</div>
+
+<aside style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<section class="card in" style="padding:24px;animation-delay:.1s" aria-label="How deposits work"><div style="font-family:Sora,sans-serif;font-weight:600;font-size:16px">How deposits are confirmed</div>
+<ol style="margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0">
+<sc-for list="{{flow}}" as="f" hint-placeholder-count="3"><li style="display:flex;gap:14px;position:relative;padding-bottom:18px"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:{{f.bg}};border:2px solid {{f.c}};display:grid;place-items:center;font-size:12px;font-weight:700;color:{{f.c}}">{{f.n}}</span><span><span style="display:block;font-weight:600;font-size:14px">{{f.t}}</span><span style="display:block;font-size:13px;color:#9AA3B2;margin-top:3px;line-height:1.5">{{f.d}}</span></span></li></sc-for>
+</ol></section>
+<section class="card in" style="padding:24px 0 10px;animation-delay:.16s" aria-label="Recent deposits"><div style="font-family:Sora,sans-serif;font-weight:600;font-size:16px;padding:0 24px">Your recent deposits</div>
+<div style="margin-top:10px"><sc-for list="{{recent}}" as="r" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid rgba(255,255,255,.05)"><span style="min-width:0"><span style="display:block;font-weight:600;font-size:14px">{{r.a}}</span><span style="display:block;font-size:12px;color:#7E8799;margin-top:2px">{{r.d}}</span></span><span style="text-align:right"><span style="display:block;font-family:'JetBrains Mono',monospace;font-size:14px">{{r.amt}}</span><span style="display:inline-block;margin-top:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:{{r.bg}};color:{{r.fg}}">{{r.s}}</span></span></div></sc-for></div></section>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { c: 2 }; }
+  qr(seed) {
+    let d = '', s = seed * 9301 + 49297;
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    const finder = (x, y) => { d += `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`; };
+    for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) { const inF = (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20); if (!inF && rnd() > 0.52) d += `M${x} ${y}h1v1h-1z`; }
+    finder(0, 0); finder(22, 0); finder(0, 22);
+    return d;
+  }
+  renderVals() {
+    const C = [['₿', 'BTC', 'Bitcoin', '#F7A23B', 'bc1q8m4x…[admin-set address]…k2v9', 98412, '$50'], ['Ξ', 'ETH', 'Ethereum (ERC20)', '#A9B4FF', '0x7a3F…[admin-set address]…91cE', 3618, '$50'], ['₮', 'USDT', 'Tron (TRC20)', '#3DDC97', 'TQ9u…[admin-set address]…mR4z', 1, '$20'], ['₮', 'USDT', 'Ethereum (ERC20)', '#3DDC97', '0x4b1D…[admin-set address]…0aF2', 1, '$50'], ['B', 'BNB', 'BNB Smart Chain', '#F3C94B', '0x9c22…[admin-set address]…7d10', 712, '$20'], ['S', 'SOL', 'Solana', '#C08BFF', '7xKp…[admin-set address]…Qw3h', 214, '$20']];
+    const i = this.state.c, c = C[i];
+    const amt = 2500 / c[5];
+    const st = { Pending: ['rgba(232,184,107,.14)', '#F1D29E'], Deposited: ['rgba(61,220,151,.12)', '#7DEBB9'], Rejected: ['rgba(255,107,118,.14)', '#FF9AA2'] };
+    return {
+      coins: C.map((x, k) => ({ sym: x[0], code: x[1], net: x[2], col: x[3], on: k === i ? 'true' : 'false', bd: k === i ? '#D7263D' : 'rgba(255,255,255,.08)', bg: k === i ? 'rgba(215,38,61,.1)' : 'rgba(255,255,255,.02)', pick: () => this.setState({ c: k }) })),
+      cur: { code: c[1], net: c[2], addr: c[4], min: c[6] },
+      approx: (c[5] === 1 ? amt.toFixed(2) : amt.toFixed(c[5] > 1000 ? 6 : 4)) + ' ' + c[1],
+      qr: this.qr(i + 3),
+      flow: [{ n: '1', t: 'You send & submit', d: 'Send crypto, then paste the transaction hash here.', c: '#FF4D5E', bg: 'rgba(215,38,61,.12)' }, { n: '2', t: 'Pending review', d: 'An admin checks the funds arrived in the company wallet.', c: '#E8B86B', bg: 'rgba(232,184,107,.12)' }, { n: '3', t: 'Deposited', d: 'The USD amount is credited to your available balance and you get an email.', c: '#3DDC97', bg: 'rgba(61,220,151,.12)' }],
+      recent: [['USDT · TRC20', 'Today, 09:12', '$2,500.00', 'Pending'], ['BTC · Bitcoin', '02 Dec 2026', '$10,000.00', 'Deposited'], ['ETH · ERC20', '24 Nov 2026', '$4,000.00', 'Deposited'], ['USDT · ERC20', '20 Nov 2026', '$300.00', 'Rejected']].map(([a, d, amt, s]) => ({ a, d, amt, s, bg: st[s][0], fg: st[s][1] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge — Withdraw</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.card{background:#0E1118;border:1px solid rgba(255,255,255,.07);border-radius:22px}
+.in{animation:mvIn .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fld{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0A0C12;color:#F4F5F7;font:inherit;font-size:15px}.fld:focus{outline:none;border-color:#D7263D;box-shadow:0 0 0 4px rgba(215,38,61,.18)}
+.lbl{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2;margin-bottom:8px}
+.btn{transition:transform .2s,box-shadow .3s;cursor:pointer}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,77,94,.7)}
+.otp{width:48px;height:56px;text-align:center;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#0A0C12;color:#F4F5F7;font:inherit;font-family:'JetBrains Mono',monospace;font-size:22px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;min-height:100vh">
+<dc-import name="Sidebar" active="withdraw" hint-size="264px,1100px"></dc-import>
+<main style="flex:999 1 560px;min-width:0">
+<dc-import name="Topbar" title="Withdraw" sub="Withdraw your available balance and credited earnings to your own wallet." hint-size="100%,96px"></dc-import>
+<div style="padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<div class="card in" style="padding:22px;background:linear-gradient(150deg,#0F2A20,#0E1118);border-color:rgba(61,220,151,.3)"><div style="font-size:13px;color:#9DD9BE">Withdrawable now</div><div style="margin-top:8px;font-family:Sora,sans-serif;font-size:30px;font-weight:600">$12,480.20</div><div style="font-size:12px;color:#7FA192;margin-top:6px">Available balance + credited earnings</div></div>
+<div class="card in" style="padding:22px;animation-delay:.05s"><div style="display:flex;justify-content:space-between"><span style="font-size:13px;color:#9AA3B2">Locked principal</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8B86B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z"/></svg></div><div style="margin-top:8px;font-family:Sora,sans-serif;font-size:30px;font-weight:600">$33,000.00</div><div style="font-size:12px;color:#7E8799;margin-top:6px">Released as each plan matures · next on 19 Jan</div></div>
+<div class="card in" style="padding:22px;animation-delay:.1s"><div style="font-size:13px;color:#9AA3B2">Pending withdrawals</div><div style="margin-top:8px;font-family:Sora,sans-serif;font-size:30px;font-weight:600">$0.00</div><div style="font-size:12px;color:#7E8799;margin-top:6px">Reviewed and sent by our team</div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<form class="card in" style="flex:2 1 520px;min-width:0;padding:28px;display:flex;flex-direction:column;gap:18px;animation-delay:.12s">
+<h2 style="margin:0;font-family:Sora,sans-serif;font-size:19px;font-weight:600">New withdrawal</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<div style="min-width:0"><label class="lbl" for="wc">Coin &amp; network</label><select id="wc" class="fld"><option>USDT · Tron (TRC20)</option><option>BTC · Bitcoin</option><option>ETH · Ethereum (ERC20)</option><option>USDT · Ethereum (ERC20)</option></select></div>
+<div style="min-width:0"><label class="lbl" for="wa">Amount (USD)</label><input id="wa" class="fld" value="1,000.00" style="font-family:'JetBrains Mono',monospace"></div>
+</div>
+<div><label class="lbl" for="wd">Your wallet address</label><input id="wd" class="fld" placeholder="Paste a TRC20 address you control" style="font-family:'JetBrains Mono',monospace;font-size:14px"></div>
+<div style="padding:18px;border-radius:16px;background:rgba(0,0,0,.25);display:flex;flex-direction:column;gap:12px;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="color:#9AA3B2">Network fee (set by Meriverge)</span><span style="font-family:'JetBrains Mono',monospace">$[fee]</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#9AA3B2">Minimum withdrawal</span><span style="font-family:'JetBrains Mono',monospace">$[minimum]</span></div>
+<div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)"><span style="font-weight:600">You’ll receive</span><span style="font-family:'JetBrains Mono',monospace;font-weight:600;color:#3DDC97">≈ 1,000.00 − fee USDT</span></div>
+</div>
+<div><span class="lbl">2FA code</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{otp}}" as="o" hint-placeholder-count="6"><input class="otp" maxlength="1" aria-label="{{o}}" inputmode="numeric"></sc-for></div></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px"><span style="font-size:13px;color:#7E8799;max-width:360px;line-height:1.5">Your request goes to <b style="color:#F1D29E">Pending</b>. Once an admin sends the funds, you’ll see the transaction hash here and by email.</span><button type="button" class="btn" style="padding:15px 26px;border:0;border-radius:14px;background:#D7263D;color:#fff;font:inherit;font-size:15px;font-weight:600">Request withdrawal</button></div>
+</form>
+<section class="card in" style="flex:1 1 320px;min-width:0;padding:24px 0 10px;animation-delay:.18s" aria-label="Withdrawal history"><div style="font-family:Sora,sans-serif;font-weight:600;font-size:16px;padding:0 24px">Withdrawal history</div>
+<div style="margin-top:10px"><sc-for list="{{hist}}" as="h" hint-placeholder-count="4"><div style="padding:14px 24px;border-top:1px solid rgba(255,255,255,.05)"><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-weight:600;font-size:14px">{{h.a}}</span><span style="font-family:'JetBrains Mono',monospace;font-size:14px">{{h.amt}}</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px"><span style="font-size:12px;color:#7E8799;font-family:'JetBrains Mono',monospace">{{h.d}}</span><span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:{{h.bg}};color:{{h.fg}}">{{h.s}}</span></div></div></sc-for></div></section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":950}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = { Pending: ['rgba(232,184,107,.14)', '#F1D29E'], Completed: ['rgba(61,220,151,.12)', '#7DEBB9'], Rejected: ['rgba(255,107,118,.14)', '#FF9AA2'] };
+    return {
+      otp: ['Digit 1', 'Digit 2', 'Digit 3', 'Digit 4', 'Digit 5', 'Digit 6'],
+      hist: [['BTC · Bitcoin', '$1,200.00', 'tx 9f2c…a81d · 09 Dec', 'Completed'], ['USDT · TRC20', '$650.00', 'tx 4be1…77c0 · 28 Nov', 'Completed'], ['ETH · ERC20', '$2,000.00', 'Reason: address mismatch · 21 Nov', 'Rejected'], ['USDT · TRC20', '$420.00', 'tx 0d93…1f4a · 14 Nov', 'Completed']].map(([a, amt, d, s]) => ({ a, amt, d, s, bg: st[s][0], fg: st[s][1] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

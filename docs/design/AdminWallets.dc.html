@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meriverge Admin — Wallets and fees</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#07080C}*{box-sizing:border-box}a{color:inherit;text-decoration:none}
+.card{background:#0E1118;border:1px solid rgba(255,255,255,.07);border-radius:20px}
+.in{animation:mvIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lift{transition:transform .3s,border-color .3s}.lift:hover{transform:translateY(-3px);border-color:rgba(215,38,61,.45)}
+.fld{width:100%;padding:12px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:#0A0C12;color:#F4F5F7;font:inherit;font-size:14px}.fld:focus{outline:none;border-color:#D7263D}
+.lbl{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2;margin-bottom:7px}
+.btn{transition:transform .2s;cursor:pointer}.btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;background:#07080C;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;min-height:100vh">
+<dc-import name="Sidebar" mode="admin" active="wallets" hint-size="264px,1100px"></dc-import>
+<main style="flex:999 1 560px;min-width:0">
+<dc-import name="Topbar" title="Wallets &amp; fees" sub="Company deposit wallets users pay into, plus withdrawal fees, minimums and the referral rate." hint-size="100%,96px"></dc-import>
+<div style="padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section style="flex:2 1 560px;min-width:0" aria-label="Deposit wallets">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-family:Sora,sans-serif;font-size:18px;font-weight:600">Deposit wallets</h2><span style="font-size:13px;color:#7E8799">{{activeCount}} active · shown to users on the deposit page</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px">
+<sc-for list="{{wallets}}" as="w" hint-placeholder-count="6"><article class="card in lift" style="padding:18px;opacity:{{w.op}}"><div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:50%;background:{{w.col}};display:grid;place-items:center;color:#07080C;font-weight:700">{{w.s}}</span><span style="flex:1;min-width:0"><span style="display:block;font-weight:600">{{w.code}}</span><span style="display:block;font-size:12px;color:#7E8799">{{w.net}}</span></span><button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" aria-label="Active" style="width:44px;height:24px;border-radius:999px;border:0;background:{{w.tbg}};position:relative;cursor:pointer;transition:background .25s"><span style="position:absolute;top:3px;left:{{w.tx}};width:18px;height:18px;border-radius:50%;background:#fff;transition:left .25s"></span></button></div>
+<code style="display:block;margin-top:14px;padding:10px 12px;border-radius:10px;background:#0A0C12;font-family:'JetBrains Mono',monospace;font-size:12px;color:#C9CED8;overflow-wrap:anywhere">{{w.addr}}</code>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:#7E8799"><span>{{w.stat}}</span><span style="display:flex;gap:12px;font-weight:600"><span style="color:#C9CED8">Edit</span><span style="color:#FF9AA2">Delete</span></span></div></article></sc-for>
+</div>
+</section>
+<form class="card in" style="flex:1 1 300px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:14px;border-color:rgba(215,38,61,.3);animation-delay:.05s" aria-label="Add wallet">
+<div style="font-family:Sora,sans-serif;font-size:17px;font-weight:600">Add a wallet</div>
+<div><label class="lbl" for="ac">Coin</label><select id="ac" class="fld"><option>USDT</option><option>BTC</option><option>ETH</option><option>BNB</option><option>SOL</option></select></div>
+<div><label class="lbl" for="an">Network</label><select id="an" class="fld"><option>Tron (TRC20)</option><option>Ethereum (ERC20)</option><option>BNB Smart Chain (BEP20)</option></select></div>
+<div><label class="lbl" for="aa">Wallet address</label><input id="aa" class="fld" placeholder="Company wallet address" style="font-family:'JetBrains Mono',monospace;font-size:13px"></div>
+<div><label class="lbl" for="al">Label (internal)</label><input id="al" class="fld" placeholder="e.g. Treasury hot wallet 2"></div>
+<p style="margin:0;font-size:12px;color:#7E8799;line-height:1.5">The QR code is generated from the address automatically. Double-check the network before saving.</p>
+<button type="button" class="btn" style="padding:13px;border:0;border-radius:12px;background:#D7263D;color:#fff;font:inherit;font-weight:600">Save wallet</button>
+</form>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card in" style="flex:2 1 560px;min-width:0;padding:8px 0" aria-label="Fees and minimums"><div style="font-family:Sora,sans-serif;font-size:17px;font-weight:600;padding:16px 22px 6px">Fees &amp; minimums</div>
+<div style="overflow-x:auto"><table style="width:100%;min-width:600px;border-collapse:collapse;font-size:14px"><thead><tr style="text-align:left;color:#7E8799;font-size:11px;letter-spacing:.12em;text-transform:uppercase"><th style="padding:12px 22px;font-weight:500">Coin &amp; network</th><th style="padding:12px 10px;font-weight:500">Min deposit</th><th style="padding:12px 10px;font-weight:500">Min withdrawal</th><th style="padding:12px 22px;font-weight:500">Withdrawal fee</th></tr></thead>
+<tbody><sc-for list="{{fees}}" as="f" hint-placeholder-count="5"><tr style="border-top:1px solid rgba(255,255,255,.05)"><td style="padding:12px 22px;font-weight:600">{{f.n}}</td><td style="padding:10px"><input class="fld" value="{{f.a}}" aria-label="Minimum deposit" style="max-width:120px;font-family:'JetBrains Mono',monospace"></td><td style="padding:10px"><input class="fld" value="{{f.b}}" aria-label="Minimum withdrawal" style="max-width:120px;font-family:'JetBrains Mono',monospace"></td><td style="padding:10px 22px"><input class="fld" value="{{f.c}}" aria-label="Withdrawal fee" style="max-width:120px;font-family:'JetBrains Mono',monospace"></td></tr></sc-for></tbody></table></div></section>
+<section class="card in" style="flex:1 1 300px;min-width:0;padding:22px" aria-label="Referral rate"><div style="font-family:Sora,sans-serif;font-size:17px;font-weight:600">Referral reward</div><p style="margin:6px 0 0;font-size:13px;color:#9AA3B2;line-height:1.5">Percentage of a referred user’s first approved deposit, credited to the referrer.</p><div style="display:flex;align-items:center;gap:10px;margin-top:16px"><input class="fld" value="5" aria-label="Referral percentage" style="max-width:100px;font-family:'JetBrains Mono',monospace;font-size:20px"><span style="font-size:20px;color:#9AA3B2">%</span></div><button type="button" class="btn" style="margin-top:16px;width:100%;padding:13px;border:0;border-radius:12px;background:#D7263D;color:#fff;font:inherit;font-weight:600">Save settings</button><p style="margin:12px 0 0;font-size:12px;color:#7E8799">Changes are logged with your admin ID.</p></section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { off: { 5: true } }; }
+  renderVals() {
+    const W = [['₿', 'BTC', 'Bitcoin', '#F7A23B', 'bc1q8m4x…[address]…k2v9', '41 deposits'], ['Ξ', 'ETH', 'Ethereum (ERC20)', '#A9B4FF', '0x7a3F…[address]…91cE', '28 deposits'], ['₮', 'USDT', 'Tron (TRC20)', '#3DDC97', 'TQ9u…[address]…mR4z', '96 deposits'], ['₮', 'USDT', 'Ethereum (ERC20)', '#3DDC97', '0x4b1D…[address]…0aF2', '33 deposits'], ['B', 'BNB', 'BNB Smart Chain', '#F3C94B', '0x9c22…[address]…7d10', '12 deposits'], ['S', 'SOL', 'Solana', '#C08BFF', '7xKp…[address]…Qw3h', 'Inactive · 4 deposits']];
+    const off = this.state.off;
+    const wallets = W.map(([s, code, net, col, addr, stat], i) => { const on = !off[i]; return { s, code, net, col, addr, stat, on: on ? 'true' : 'false', op: on ? '1' : '.55', tbg: on ? '#3DDC97' : 'rgba(255,255,255,.15)', tx: on ? '23px' : '3px', toggle: () => this.setState({ off: { ...off, [i]: on } }) }; });
+    return {
+      wallets, activeCount: wallets.filter(w => w.on === 'true').length,
+      fees: [['BTC · Bitcoin', '$50', '$100', '$[fee]'], ['ETH · ERC20', '$50', '$100', '$[fee]'], ['USDT · TRC20', '$20', '$50', '$[fee]'], ['USDT · ERC20', '$50', '$100', '$[fee]'], ['BNB · BSC', '$20', '$50', '$[fee]']].map(([n, a, b, c]) => ({ n, a, b, c }))
+    };
+  }
+}
+</script>
+</body>
+</html>
