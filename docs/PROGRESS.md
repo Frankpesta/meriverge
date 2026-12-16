@@ -46,3 +46,8 @@
 - Tests: 69 unit/convex-test (hash single-use incl. case + cancelled edge, minimums, KYC + maintenance gates, max 5 pending, owner-only cancel, approve-once exact cents, reject no effect, referral once + rounding + suspended referrer + rate setting, wallet address/fee/pending guards, label privacy, ledger invariants) + 14 Playwright (new: admin adds wallet → referral link → referred user deposits via wizard → admin approves → live balance + referrer reward; desktop and mobile).
 
 **Next:** Phase 5 (plans & investments) — or Phase 6 (withdrawals) / Phase 1 (marketing).
+
+## 2026-12-17 — Phase 5: Plans & investments (in progress)
+- Done: admin plans (versioning, editor with live preview + projection, history drawer, retire/hide/show, up/down reorder), user plans page + bottom-sheet invest panel, plan detail, investments list/detail with earnings chart, earnings engine (payOne idempotent, maturities with release/auto-reinvest/fallback), crons every 15 min, admin investments (filters, summary, cancel, run due payout), investment emails.
+- Tests: 83 unit/convex-test incl. time-travel for daily/weekly/monthly/at-maturity (exact totals), reinvest into latest version, retired-plan fallback, plan edits don't affect investments, admin cancel.
+- **Remaining:** run `tests/e2e/invest.spec.ts` (written; first run failed on a test-helper bug, now fixed but not re-run), screenshot review of plans pages, decision notes D38+.

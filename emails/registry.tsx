@@ -4,6 +4,7 @@ import AccountWelcome from "./templates/AccountWelcome";
 import AdminAlert from "./templates/AdminAlert";
 import KycStatus, { kycSubjects, type KycStatusKind } from "./templates/KycStatus";
 import AuthCode from "./templates/AuthCode";
+import InvestmentEmail, { investmentSubject, type InvestmentKind } from "./templates/InvestmentEmail";
 import DepositStatus, { depositSubjects, type DepositKind } from "./templates/DepositStatus";
 import ReferralReward from "./templates/ReferralReward";
 import SecurityEvent, { securitySubject, type SecurityEventKind } from "./templates/SecurityEvent";
@@ -64,6 +65,38 @@ const deposit = (kind: DepositKind): Entry => ({
   ),
 });
 
+const RATE_PERIOD: Record<string, string> = { day: "per day", week: "per week", month: "per month", term: "per term" };
+const PAYOUT: Record<string, string> = { daily: "Daily", weekly: "Weekly", monthly: "Monthly", at_maturity: "At maturity" };
+const dateUtc = (ms: number) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+const investment = (kind: InvestmentKind): Entry => ({
+  subject: (p) => investmentSubject({ kind, planName: str(p, "planName"), amountCents: optNum(p, "amountCents"), outcome: str(p, "outcome") }),
+  render: (brand, p) => (
+    <InvestmentEmail
+      brand={brand}
+      kind={kind}
+      firstName={str(p, "firstName")}
+      planName={str(p, "planName")}
+      reference={str(p, "ref")}
+      investmentId={str(p, "investmentId")}
+      principalCents={optNum(p, "principalCents")}
+      amountCents={optNum(p, "amountCents")}
+      earnedCents={optNum(p, "earnedCents")}
+      totalEarningsCents={optNum(p, "totalEarningsCents")}
+      rateLabel={optNum(p, "rateBps") !== undefined ? `${(num(p, "rateBps") / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })}% ${RATE_PERIOD[str(p, "ratePeriod")] ?? ""}` : undefined}
+      termLabel={optNum(p, "termValue") !== undefined ? `${num(p, "termValue")} ${str(p, "termUnit")}` : undefined}
+      payoutLabel={PAYOUT[str(p, "payoutFrequency")]}
+      payoutsTotal={optNum(p, "payoutsTotal") ?? optNum(p, "total")}
+      index={optNum(p, "index")}
+      maturesOn={optNum(p, "endAt") !== undefined ? dateUtc(num(p, "endAt")) : undefined}
+      autoReinvest={p.autoReinvest === true}
+      outcome={str(p, "outcome") === "reinvested" ? "reinvested" : "released"}
+      newRef={str(p, "newRef")}
+      reason={str(p, "reason")}
+    />
+  ),
+});
+
 const security = (kind: SecurityEventKind): Entry => ({
   subject: () => securitySubject(kind),
   render: (brand, p) => <SecurityEvent brand={brand} kind={kind} firstName={str(p, "firstName")} when={when(p)} />,
@@ -96,6 +129,10 @@ export const templates = {
       <ReferralReward brand={brand} firstName={str(p, "firstName")} referredFirstName={str(p, "referredFirstName")} amountCents={num(p, "amountCents")} />
     ),
   },
+  "investment.confirmed": investment("confirmed"),
+  "investment.earning": investment("earning"),
+  "investment.matured": investment("matured"),
+  "investment.cancelled": investment("cancelled"),
   "admin.kyc_new": adminAlert,
   "admin.deposit_new": adminAlert,
   "admin.withdrawal_new": adminAlert,

@@ -130,7 +130,8 @@ export default defineSchema({
     .index("by_user_type_time", ["userId", "type", "createdAt"])
     .index("by_ref", ["ref"])
     .index("by_type_time", ["type", "createdAt"])
-    .index("by_time", ["createdAt"]),
+    .index("by_time", ["createdAt"])
+    .index("by_investment", ["investmentId", "createdAt"]),
 
   kycSubmissions: defineTable({
     userId: v.id("users"),
@@ -277,6 +278,7 @@ export default defineSchema({
     createdAt: v.number(),
   })
     .index("by_user_status", ["userId", "status", "createdAt"])
+    .index("by_user_time", ["userId", "createdAt"])
     .index("by_status_nextPayout", ["status", "nextPayoutAt"])
     .index("by_status_end", ["status", "endAt"])
     .index("by_plan", ["planFamilyId", "status"])

@@ -1,5 +1,6 @@
 import { v } from "convex/values";
 import { env, internalMutation, internalQuery } from "./_generated/server";
+import { postLedgerEntry } from "./lib/ledger";
 
 // E2E-only helpers. Every function is internal and refuses to run unless env.E2E === "true".
 // Playwright reads codes with `npx convex run testing:latestOtp '{"email":"..."}'`.
@@ -95,5 +96,40 @@ export const retireWallets = internalMutation({
       retired++;
     }
     return retired;
+  },
+});
+
+/** E2E only: credit a test user's available balance through the ledger. */
+export const creditBalance = internalMutation({
+  args: { email: v.string(), cents: v.number() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    if (env.E2E !== "true") return null;
+    const user = await ctx.db
+      .query("users")
+      .withIndex("email", (q) => q.eq("email", args.email.toLowerCase()))
+      .unique();
+    if (!user) return null;
+    await postLedgerEntry(ctx, { userId: user._id, type: "deposit", ref: "DEP-E2E", description: "E2E test funding", dAvailable: args.cents, lifetime: { deposited: args.cents } });
+    return null;
+  },
+});
+
+/** E2E only: retire every plan whose name starts with "E2E ". */
+export const retireE2EPlans = internalMutation({
+  args: {},
+  returns: v.number(),
+  handler: async (ctx) => {
+    if (env.E2E !== "true") return 0;
+    let n = 0;
+    for (const status of ["active", "hidden"] as const) {
+      const rows = await ctx.db.query("plans").withIndex("by_latest_status", (q) => q.eq("isLatest", true).eq("status", status)).take(500);
+      for (const p of rows) {
+        if (!p.name.startsWith("E2E ")) continue;
+        await ctx.db.patch("plans", p._id, { status: "retired" });
+        n++;
+      }
+    }
+    return n;
   },
 });

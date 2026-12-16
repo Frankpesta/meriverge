@@ -9,8 +9,10 @@
  */
 
 import type * as account from "../account.js";
+import type * as admin_investments from "../admin/investments.js";
 import type * as admin_kyc from "../admin/kyc.js";
 import type * as admin_payments from "../admin/payments.js";
+import type * as admin_plans from "../admin/plans.js";
 import type * as admin_settings from "../admin/settings.js";
 import type * as admin_wallets from "../admin/wallets.js";
 import type * as auth from "../auth.js";
@@ -20,9 +22,11 @@ import type * as emails_data from "../emails/data.js";
 import type * as emails_send from "../emails/send.js";
 import type * as files from "../files.js";
 import type * as http from "../http.js";
+import type * as investments from "../investments.js";
 import type * as kyc from "../kyc.js";
 import type * as lib_audit from "../lib/audit.js";
 import type * as lib_auth from "../lib/auth.js";
+import type * as lib_engine from "../lib/engine.js";
 import type * as lib_errors from "../lib/errors.js";
 import type * as lib_explorers from "../lib/explorers.js";
 import type * as lib_files from "../lib/files.js";
@@ -31,6 +35,7 @@ import type * as lib_ledger from "../lib/ledger.js";
 import type * as lib_money from "../lib/money.js";
 import type * as lib_notify from "../lib/notify.js";
 import type * as lib_password from "../lib/password.js";
+import type * as lib_plans from "../lib/plans.js";
 import type * as lib_rateLimit from "../lib/rateLimit.js";
 import type * as lib_referrals from "../lib/referrals.js";
 import type * as lib_refs from "../lib/refs.js";
@@ -41,6 +46,7 @@ import type * as lib_turnstile from "../lib/turnstile.js";
 import type * as lib_users from "../lib/users.js";
 import type * as lib_validators from "../lib/validators.js";
 import type * as notifications from "../notifications.js";
+import type * as plans from "../plans.js";
 import type * as referrals from "../referrals.js";
 import type * as sessions from "../sessions.js";
 import type * as shell from "../shell.js";
@@ -58,8 +64,10 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   account: typeof account;
+  "admin/investments": typeof admin_investments;
   "admin/kyc": typeof admin_kyc;
   "admin/payments": typeof admin_payments;
+  "admin/plans": typeof admin_plans;
   "admin/settings": typeof admin_settings;
   "admin/wallets": typeof admin_wallets;
   auth: typeof auth;
@@ -69,9 +77,11 @@ declare const fullApi: ApiFromModules<{
   "emails/send": typeof emails_send;
   files: typeof files;
   http: typeof http;
+  investments: typeof investments;
   kyc: typeof kyc;
   "lib/audit": typeof lib_audit;
   "lib/auth": typeof lib_auth;
+  "lib/engine": typeof lib_engine;
   "lib/errors": typeof lib_errors;
   "lib/explorers": typeof lib_explorers;
   "lib/files": typeof lib_files;
@@ -80,6 +90,7 @@ declare const fullApi: ApiFromModules<{
   "lib/money": typeof lib_money;
   "lib/notify": typeof lib_notify;
   "lib/password": typeof lib_password;
+  "lib/plans": typeof lib_plans;
   "lib/rateLimit": typeof lib_rateLimit;
   "lib/referrals": typeof lib_referrals;
   "lib/refs": typeof lib_refs;
@@ -90,6 +101,7 @@ declare const fullApi: ApiFromModules<{
   "lib/users": typeof lib_users;
   "lib/validators": typeof lib_validators;
   notifications: typeof notifications;
+  plans: typeof plans;
   referrals: typeof referrals;
   sessions: typeof sessions;
   shell: typeof shell;
