@@ -1,0 +1,35 @@
+"use client";
+
+import { useAuthActions } from "@convex-dev/auth/react";
+import { useQuery } from "convex/react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, type ReactNode } from "react";
+import { api } from "@/convex/_generated/api";
+import { adminGate, dashboardGate } from "@/lib/gate";
+
+/**
+ * Reactive twin of the proxy.ts gate: when `users.me` changes (KYC approved, suspended, 2FA reset…)
+ * the user is moved immediately without a reload. The server still enforces everything independently.
+ */
+export function ClientGate({ area, children }: { area: "dashboard" | "admin"; children: ReactNode }) {
+  const me = useQuery(api.users.me);
+  const pathname = usePathname();
+  const router = useRouter();
+  const { signOut } = useAuthActions();
+
+  const result = me === undefined ? null : area === "admin" ? adminGate(me, pathname) : dashboardGate(me, pathname);
+
+  useEffect(() => {
+    if (result === null || result.kind === "ok") return;
+    if (result.kind === "signOut") {
+      void signOut().then(() => router.replace(`${result.to}&expired=1`));
+    } else if (result.kind === "notFound") {
+      router.replace("/");
+    } else {
+      router.replace(result.to);
+    }
+  }, [result, router, signOut]);
+
+  if (result === null || result.kind !== "ok") return null;
+  return <>{children}</>;
+}

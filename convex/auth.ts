@@ -94,6 +94,8 @@ export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
       if (args.existingUserId !== null) {
         const userId = args.existingUserId as Id<"users">;
         if (profile.emailVerified === true) await onEmailVerified(ctx, userId);
+        // The reset provider only reaches here after a valid reset code (password is set right after).
+        if (args.provider.id === "reset-otp") await onPasswordReset(ctx, userId);
         return userId;
       }
 
@@ -106,7 +108,7 @@ export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
   },
 });
 
-async function createMeriUser(ctx: MutationCtx, profile: Record<string, unknown>): Promise<Id<"users">> {
+export async function createMeriUser(ctx: MutationCtx, profile: Record<string, unknown>): Promise<Id<"users">> {
   const email = normaliseEmail(profile.email);
   const firstName = String(profile.firstName ?? "");
   const lastName = String(profile.lastName ?? "");
@@ -165,6 +167,27 @@ async function createMeriUser(ctx: MutationCtx, profile: Record<string, unknown>
     });
   }
   return userId;
+}
+
+async function onPasswordReset(ctx: MutationCtx, userId: Id<"users">): Promise<void> {
+  const user = await ctx.db.get("users", userId);
+  if (user === null) return;
+  await writeAudit(ctx, {
+    actorId: userId,
+    actorRole: user.role === "admin" ? "admin" : "user",
+    action: "user.password_reset",
+    targetTable: "users",
+    targetId: userId,
+    subjectUserId: userId,
+  });
+  if (user.email) {
+    await ctx.scheduler.runAfter(0, internal.emails.send.sendTemplate, {
+      to: user.email,
+      userId,
+      template: "security.password_changed",
+      props: { firstName: user.firstName ?? "", whenMs: Date.now() },
+    });
+  }
 }
 
 /** First verification: stamp the time and send account.welcome once. */

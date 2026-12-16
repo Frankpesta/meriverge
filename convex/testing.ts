@@ -29,3 +29,18 @@ export const latestOtp = internalQuery({
     return rows[0] ? String(rows[0].value).padStart(6, "0") : null;
   },
 });
+
+/** E2E only: promote a test account to admin without touching ADMIN_EMAILS. */
+export const makeAdmin = internalMutation({
+  args: { email: v.string() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    if (env.E2E !== "true") return null;
+    const user = await ctx.db
+      .query("users")
+      .withIndex("email", (q) => q.eq("email", args.email.toLowerCase()))
+      .unique();
+    if (user) await ctx.db.patch("users", user._id, { role: "admin" });
+    return null;
+  },
+});

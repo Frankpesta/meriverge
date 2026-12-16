@@ -12,3 +12,16 @@
 - `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` green.
 
 **Waiting on owner:** `RESEND_API_KEY` and `ADMIN_EMAILS` on the Convex deployment; Resend domain verification for merivergesolutions.com; Turnstile site + secret keys for production.
+
+## 2026-12-16 — Phase 2: Auth & onboarding ✅ (built before Phase 1, D21)
+- Split auth layout + animated converging-lines panel (Auth.dc.html), mobile collapses to a header.
+- Pages: `/sign-up` (strength meter, country, phone, referral from `?ref`/`mv_ref` cookie, terms), `/sign-in` (keep me signed in, phishing notice), `/verify-email` (6-box OTP, 60 s resend), `/two-factor` (TOTP or recovery code), `/forgot-password`, `/reset-password`.
+- Cloudflare Turnstile on sign-up, sign-in and forgot-password, verified server-side in Convex Auth's `authorize` (D17).
+- `/r/[code]` → 30-day `mv_ref` cookie → `/sign-up`.
+- Server: `users.me`, `sessions.start/expire` (D10), 2FA backend (`twoFactor.ts` + `twoFactorNode.ts`: AES-GCM secrets, QR setup, 8 hashed single-use recovery codes, replay protection D23, 5 tries/15 min), OTP send limit 5/h, password-reset audit + `security.password_changed` email.
+- Gating: `lib/gate.ts` used by `proxy.ts` (server) and `ClientGate` (reactive); placeholder `/dashboard`, `/dashboard/verification`, `/admin`, `/admin/account` until Phases 3/7/8.
+- Emails: `security.2fa_enabled`, `security.2fa_disabled`, `security.password_changed`.
+- Fixed along the way: OTP boxes truncated pasted/autofilled codes; country names caused a hydration mismatch; forms now wait for the Turnstile token.
+- Tests: 42 unit/convex-test (guards matrix, account creation, referrals, admin seeding, 24 h session expiry, 2FA challenge, gates) + 8 Playwright (desktop 1440 + mobile 360): sign-up → OTP → `/dashboard/verification`, KYC redirect, protected-route redirects, generic wrong-password error, user gets 404 on `/admin`, admin → `/admin/account`.
+
+**Next:** Phase 1 (marketing) or Phase 3 (dashboard shell, KYC, settings/2FA UI, admin KYC review).

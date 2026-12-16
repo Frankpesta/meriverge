@@ -23,10 +23,15 @@ import type * as lib_rateLimit from "../lib/rateLimit.js";
 import type * as lib_refs from "../lib/refs.js";
 import type * as lib_schedule from "../lib/schedule.js";
 import type * as lib_settings from "../lib/settings.js";
+import type * as lib_totp from "../lib/totp.js";
 import type * as lib_turnstile from "../lib/turnstile.js";
 import type * as lib_users from "../lib/users.js";
 import type * as lib_validators from "../lib/validators.js";
+import type * as sessions from "../sessions.js";
 import type * as testing from "../testing.js";
+import type * as twoFactor from "../twoFactor.js";
+import type * as twoFactorNode from "../twoFactorNode.js";
+import type * as users from "../users.js";
 
 import type {
   ApiFromModules,
@@ -50,10 +55,15 @@ declare const fullApi: ApiFromModules<{
   "lib/refs": typeof lib_refs;
   "lib/schedule": typeof lib_schedule;
   "lib/settings": typeof lib_settings;
+  "lib/totp": typeof lib_totp;
   "lib/turnstile": typeof lib_turnstile;
   "lib/users": typeof lib_users;
   "lib/validators": typeof lib_validators;
+  sessions: typeof sessions;
   testing: typeof testing;
+  twoFactor: typeof twoFactor;
+  twoFactorNode: typeof twoFactorNode;
+  users: typeof users;
 }>;
 
 /**

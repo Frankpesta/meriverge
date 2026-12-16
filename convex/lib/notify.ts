@@ -39,7 +39,7 @@ export async function notify(ctx: MutationCtx, userId: Id<"users">, input: Notif
     to: user.email,
     userId,
     template: input.email.template,
-    props: { firstName: user.firstName ?? "", ...input.email.props },
+    props: { firstName: user.firstName ?? "", whenMs: Date.now(), ...input.email.props },
   });
 }
 

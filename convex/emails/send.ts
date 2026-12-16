@@ -7,6 +7,8 @@ import { isTemplateKey, templates } from "../../emails/registry";
 import type { EmailBrand } from "../../emails/components/theme";
 import { internal } from "../_generated/api";
 import { env, internalAction, type ActionCtx } from "../_generated/server";
+import { fail } from "../lib/errors";
+import { rateLimiter } from "../lib/rateLimit";
 
 // docs/09-emails.md §1: render React Email → Resend, always with a plain-text part, one emailDeliveries row per send.
 
@@ -83,6 +85,9 @@ export const sendAuthCode = internalAction({
   args: { to: v.string(), code: v.string(), purpose: v.union(v.literal("verify"), v.literal("reset")) },
   returns: v.null(),
   handler: async (ctx, args) => {
+    // OTP send: 5 / hour per address (docs/10 §5). Fails closed with a friendly error.
+    const { ok } = await rateLimiter.limit(ctx, "otpSend", { key: args.to.toLowerCase() });
+    if (!ok) fail("RATE_LIMITED", "Too many codes requested. Please wait a while and try again.");
     const key = args.purpose === "verify" ? "auth.verify" : "auth.reset";
     const entry = templates[key];
     const element = entry.render(await loadBrand(ctx), { code: args.code });

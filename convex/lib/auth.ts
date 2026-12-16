@@ -33,11 +33,13 @@ export async function requireUser(ctx: QueryCtx, opts: GuardOptions = {}): Promi
     fail("EMAIL_NOT_VERIFIED", "Please verify your email address first.");
   }
 
-  const flags = await getSessionFlags(ctx);
-  // D10: sessions without "keep me signed in" end after 24 h.
-  if (flags?.expiresAt !== undefined && flags.expiresAt <= Date.now()) {
-    fail("SESSION_EXPIRED", "Your session has expired. Please sign in again.");
+  // The Convex Auth session must still exist: signed-out, revoked and expired sessions (D10: deleted at
+  // 24 h when "keep me signed in" is off) are rejected even while their access token is still valid.
+  const sessionId = await getAuthSessionId(ctx);
+  if (sessionId === null || (await ctx.db.get("authSessions", sessionId)) === null) {
+    fail("SESSION_EXPIRED", "Your session has ended. Please sign in again.");
   }
+  const flags = await getSessionFlags(ctx);
   if (user.twoFactorEnabled === true && flags?.twoFactorVerifiedAt === undefined && !opts.allowPendingTwoFactor) {
     fail("TWO_FACTOR_REQUIRED", "Enter your two-factor code to continue.");
   }

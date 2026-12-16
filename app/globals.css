@@ -223,6 +223,48 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* Motion primitives from docs/design (*.dc.html <helmet>): mvDraw, mvIn, mvPulse. */
+@keyframes mv-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes mv-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes mv-pulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.mv-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mv-draw 2s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+.mv-in {
+  animation: mv-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.mv-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mv-pulse 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
 /* Rule 9: respect prefers-reduced-motion globally; motion components also check it. */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -232,5 +274,8 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .mv-draw {
+    stroke-dashoffset: 0;
   }
 }

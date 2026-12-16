@@ -56,6 +56,7 @@ export default defineSchema({
     twoFactorSecretEnc: v.optional(v.string()), // never returned to clients
     twoFactorPendingSecretEnc: v.optional(v.string()),
     twoFactorRecoveryHashes: v.optional(v.array(v.string())),
+    twoFactorLastTimeStep: v.optional(v.number()), // TOTP replay protection (D23)
     emailPrefs: v.optional(v.object({ earnings: v.boolean(), announcements: v.boolean() })),
     lastSeenAt: v.optional(v.number()),
     publicRef: v.optional(v.string()), // "MV-104233"
