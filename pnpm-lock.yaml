@@ -235,9 +235,6 @@ importers:
       next:
         specifier: 16.5.2
         version: 16.5.2(@babel/core@7.29.20)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      next-themes:
-        specifier: ^0.4.6
-        version: 0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       otplib:
         specifier: ^13.6.0
         version: 13.6.0
@@ -326,6 +323,9 @@ importers:
       typescript:
         specifier: ^5
         version: 5.9.3
+      vite:
+        specifier: ^8.4.4
+        version: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@edge-runtime/vm@5.0.0)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))
@@ -4877,12 +4877,6 @@ packages:
   negotiator@0.6.5:
     resolution: {integrity: sha512-vW9jHoEh5h9LhFq1ty5UHkTKj41A4KXFxNhGt9NjLgftg+90zM0JztED16gRa9p+b/8R36ACwBTomlsQVgXnFQ==}
     engines: {node: '>= 0.6'}
-
-  next-themes@0.4.6:
-    resolution: {integrity: sha512-pZvgD5L0IEvX5/9GWyHMf3m8BKiVQwsCMHfoFosXtXBMnaS0ZnIJ9ST4b4NqLVKDEm8QBxoNNGNaBv2JNF6XNA==}
-    peerDependencies:
-      react: ^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc
-      react-dom: ^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc
 
   next@16.5.2:
     resolution: {integrity: sha512-FyzA37Qy2PyYXfu8otcZVJc/qnKlzfruypVegdfeSUmA34QQOQHDZ1iYcKLlLMOCDa7i72FE9M3FfhyZblYuYw==}
@@ -10714,11 +10708,6 @@ snapshots:
   natural-compare@1.4.0: {}
 
   negotiator@0.6.5: {}
-
-  next-themes@0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   next@16.5.2(@babel/core@7.29.20)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:

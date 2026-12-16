@@ -8,13 +8,53 @@
  * @module
  */
 
+import type * as auth from "../auth.js";
+import type * as emails_data from "../emails/data.js";
+import type * as emails_send from "../emails/send.js";
+import type * as http from "../http.js";
+import type * as lib_audit from "../lib/audit.js";
+import type * as lib_auth from "../lib/auth.js";
+import type * as lib_errors from "../lib/errors.js";
+import type * as lib_ledger from "../lib/ledger.js";
+import type * as lib_money from "../lib/money.js";
+import type * as lib_notify from "../lib/notify.js";
+import type * as lib_password from "../lib/password.js";
+import type * as lib_rateLimit from "../lib/rateLimit.js";
+import type * as lib_refs from "../lib/refs.js";
+import type * as lib_schedule from "../lib/schedule.js";
+import type * as lib_settings from "../lib/settings.js";
+import type * as lib_turnstile from "../lib/turnstile.js";
+import type * as lib_users from "../lib/users.js";
+import type * as lib_validators from "../lib/validators.js";
+import type * as testing from "../testing.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  auth: typeof auth;
+  "emails/data": typeof emails_data;
+  "emails/send": typeof emails_send;
+  http: typeof http;
+  "lib/audit": typeof lib_audit;
+  "lib/auth": typeof lib_auth;
+  "lib/errors": typeof lib_errors;
+  "lib/ledger": typeof lib_ledger;
+  "lib/money": typeof lib_money;
+  "lib/notify": typeof lib_notify;
+  "lib/password": typeof lib_password;
+  "lib/rateLimit": typeof lib_rateLimit;
+  "lib/refs": typeof lib_refs;
+  "lib/schedule": typeof lib_schedule;
+  "lib/settings": typeof lib_settings;
+  "lib/turnstile": typeof lib_turnstile;
+  "lib/users": typeof lib_users;
+  "lib/validators": typeof lib_validators;
+  testing: typeof testing;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.
@@ -42,4 +82,6 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  rateLimiter: import("@convex-dev/rate-limiter/_generated/component.js").ComponentApi<"rateLimiter">;
+};

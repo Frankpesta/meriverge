@@ -30,6 +30,17 @@ import type { DataModel } from "./dataModel.js";
 type Env = {
   readonly CONVEX_CLOUD_URL: string;
   readonly CONVEX_SITE_URL: string;
+  readonly ADMIN_EMAILS: string | undefined;
+  readonly AUTH_RESEND_KEY: string | undefined;
+  readonly COINGECKO_API_KEY: string | undefined;
+  readonly E2E: "true" | undefined;
+  readonly EMAIL_FROM: string;
+  readonly EMAIL_REPLY_TO: string;
+  readonly EMAIL_UNSUB_SECRET: string;
+  readonly RESEND_API_KEY: string | undefined;
+  readonly SITE_URL: string;
+  readonly TOTP_ENCRYPTION_KEY: string;
+  readonly TURNSTILE_SECRET_KEY: string;
 };
 
 /**
