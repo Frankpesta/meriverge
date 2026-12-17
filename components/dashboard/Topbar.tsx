@@ -14,8 +14,8 @@ export function Topbar({
   mode = "user",
   actions,
 }: {
-  title: string;
-  subtitle?: string;
+  title: ReactNode;
+  subtitle?: ReactNode;
   mode?: "user" | "admin";
   actions?: ReactNode;
 }) {

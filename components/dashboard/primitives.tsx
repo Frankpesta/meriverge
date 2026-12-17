@@ -18,6 +18,7 @@ const PILL = {
   danger: "bg-mv-danger/14 text-mv-pill-danger",
   info: "bg-mv-blue/14 text-mv-pill-info",
   neutral: "bg-white/6 text-mv-pill-neutral",
+  active: "bg-mv-ember/14 text-mv-pill-danger",
 } as const;
 export type PillTone = keyof typeof PILL;
 

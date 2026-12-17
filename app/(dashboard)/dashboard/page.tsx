@@ -1,15 +1,19 @@
-import { Card, PageBody } from "@/components/dashboard/primitives";
+import type { Metadata } from "next";
+import { PageBody } from "@/components/dashboard/primitives";
 import { Topbar } from "@/components/dashboard/Topbar";
+import { DashboardHome } from "@/components/home/DashboardHome";
+import { HomeGreeting } from "@/components/home/HomeGreeting";
 import { VerifiedToast } from "@/components/kyc/KycPage";
 
-// Placeholder — the real home (docs/05 §2, Dash.dc.html) is built in Phase 7.
-export default function DashboardHome() {
+export const metadata: Metadata = { title: "Dashboard" };
+
+export default function DashboardPage() {
   return (
     <>
       <VerifiedToast />
-      <Topbar title="Dashboard" subtitle="Welcome back" />
+      <Topbar title={<HomeGreeting />} subtitle="Here's how your portfolio is doing today." />
       <PageBody>
-        <Card className="p-6 text-mv-muted">Your account is verified. Portfolio, charts and activity arrive in a later build phase.</Card>
+        <DashboardHome siteUrl={process.env.NEXT_PUBLIC_SITE_URL ?? "https://merivergesolutions.com"} />
       </PageBody>
     </>
   );

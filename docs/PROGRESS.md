@@ -64,3 +64,12 @@
 - Tests: 92 unit/convex-test (+8 withdrawal: split, minimum/fee/address/balance/pending cap, 2FA required by user or setting, setup-required, KYC + maintenance gates, complete/reject/cancel balances, owner-only, quote) + Playwright: user enables 2FA via UI → withdraws with a fresh TOTP → admin marks sent with hash → user sees Completed live (desktop + mobile).
 
 **Next:** Phase 7 (dashboard home, transactions, charts).
+
+## 2026-12-17 — Phase 7: Dashboard home, transactions, charts ✅
+- `/dashboard` per Dash.dc.html (≥ 1024px): greeting, 4 KPI cards with 30-day sparklines (total with month change, available, invested + active plans, lifetime earnings + this month), portfolio area chart with 7D/1M/3M/1Y/ALL and dashed "invested" line, allocation donut with legend list (D47), monthly earnings bars (current month highlighted), active investments with progress, recent transactions, quick actions, invite card. Below 1024px per MobileDash.dc.html: balance hero with mini chart and buckets, 4 round actions, swipeable active plans, recent activity, then the charts.
+- `/dashboard/transactions` per Transactions.dc.html: summary cards (deposited / withdrawn / earnings / pending), type tabs, period select, reference search (`?q=`, also fed by the top-bar search), desktop table / mobile list, numbered pages (D48). `/dashboard/transactions/[entryId]`: signed amount, status, reference, description (user-facing note only for adjustments), balance effect before → change → after per bucket, links to the deposit / withdrawal / investment, "Report a problem".
+- Backend: `convex/lib/feed.ts` (merged ledger + uncredited deposits, one row per withdrawal), `transactions.feed/get`, `dashboard.home` (balances, daily series from $0 — D49, allocation, monthly earnings, top 4 active, recent, referral).
+- Charts: `PortfolioAreaChart`, `AllocationDonut`, `EarningsBars`, `Sparkline` (custom tooltip card, reduced-motion aware).
+- Tests: 95 unit/convex-test (+3: home balances / series / allocation / monthly earnings; feed merge, filters, period, search, summary; entry before → after and owner-only) + Playwright home + transactions + entry detail, with a 360px no-horizontal-scroll check (desktop + mobile).
+
+**Next:** Phase 8 (admin users, ledger, overview, settings).
