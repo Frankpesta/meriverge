@@ -115,17 +115,17 @@ export const creditBalance = internalMutation({
   },
 });
 
-/** E2E only: retire every plan whose name starts with "E2E ". */
+/** E2E only: retire plans named exactly `name` (must start with "E2E "). */
 export const retireE2EPlans = internalMutation({
-  args: {},
+  args: { name: v.string() },
   returns: v.number(),
-  handler: async (ctx) => {
+  handler: async (ctx, args) => {
     if (env.E2E !== "true") return 0;
     let n = 0;
     for (const status of ["active", "hidden"] as const) {
       const rows = await ctx.db.query("plans").withIndex("by_latest_status", (q) => q.eq("isLatest", true).eq("status", status)).take(500);
       for (const p of rows) {
-        if (!p.name.startsWith("E2E ")) continue;
+        if (!p.name.startsWith("E2E ") || p.name !== args.name) continue;
         await ctx.db.patch("plans", p._id, { status: "retired" });
         n++;
       }

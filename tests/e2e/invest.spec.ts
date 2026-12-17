@@ -1,15 +1,18 @@
 import { expect, test } from "@playwright/test";
+import { randomBytes } from "node:crypto";
 import { adminWith2fa, signUpAndVerify } from "./flows";
 import { convexRun } from "./helpers";
 
 // Phase 5 acceptance (UI side; the time-travel maths is covered by convex/investments.test.ts).
+// Each run uses a unique plan name and retires only that plan (projects run in parallel).
+let planName = "";
 test.afterEach(() => {
-  convexRun("testing:retireE2EPlans", {});
+  if (planName) convexRun("testing:retireE2EPlans", { name: planName });
 });
 
 test("admin creates a plan → user invests → editing the plan doesn't change the investment", async ({ page, browser }) => {
   test.setTimeout(420_000);
-  const planName = `E2E Growth ${Date.now().toString().slice(-6)}`;
+  planName = `E2E Growth ${randomBytes(4).toString("hex")}`;
   const admin = await adminWith2fa(browser);
 
   // Admin: create an active plan with the editor (live preview + projection).
@@ -35,7 +38,9 @@ test("admin creates a plan → user invests → editing the plan doesn't change 
   convexRun("testing:creditBalance", { email, cents: 2_000_00 });
   await page.goto("/dashboard/plans");
   await page.getByRole("button", { name: `Invest in ${planName}` }).click();
-  const panel = page.getByRole("complementary", { name: "Invest" }).filter({ visible: true });
+  // Desktop: the panel sits beside the cards. Below 1024px it opens in a bottom sheet (MobilePlans.dc.html).
+  const sheet = (page.viewportSize()?.width ?? 1440) < 1024;
+  const panel = sheet ? page.getByRole("dialog") : page.getByRole("complementary", { name: "Invest" }).filter({ visible: true });
   await panel.getByLabel("Amount (USD)").fill("1000");
   await expect(panel.getByText("+$168.00")).toBeVisible(); // 1.4% × 12 on $1,000
   await panel.getByRole("button", { name: "Confirm investment" }).click();

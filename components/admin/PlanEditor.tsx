@@ -249,7 +249,7 @@ function Editor({ planId, initial, version, status, activeInvestments }: { planI
           ) : null}
           {termsChanged ? (
             <p role="status" className="mt-4 rounded-xl border border-mv-gold/35 bg-mv-gold/8 px-4 py-3 text-sm text-mv-pill-pending">
-              Saving creates version {(version ?? 1) + 1}. {activeInvestments ?? 0} active investment{activeInvestments === 1 ? "" : "s"} keep version {version}.
+              Saving creates version {(version ?? 1) + 1}. {activeInvestments ?? 0} active investment{activeInvestments === 1 ? " keeps" : "s keep"} version {version}.
             </p>
           ) : null}
           <FieldError id="pl-error" message={error ?? (problems.length && f.rate ? problems.join(" ") : undefined)} />

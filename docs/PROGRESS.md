@@ -47,7 +47,12 @@
 
 **Next:** Phase 5 (plans & investments) — or Phase 6 (withdrawals) / Phase 1 (marketing).
 
-## 2026-12-17 — Phase 5: Plans & investments (in progress)
-- Done: admin plans (versioning, editor with live preview + projection, history drawer, retire/hide/show, up/down reorder), user plans page + bottom-sheet invest panel, plan detail, investments list/detail with earnings chart, earnings engine (payOne idempotent, maturities with release/auto-reinvest/fallback), crons every 15 min, admin investments (filters, summary, cancel, run due payout), investment emails.
-- Tests: 83 unit/convex-test incl. time-travel for daily/weekly/monthly/at-maturity (exact totals), reinvest into latest version, retired-plan fallback, plan edits don't affect investments, admin cancel.
-- **Remaining:** run `tests/e2e/invest.spec.ts` (written; first run failed on a test-helper bug, now fixed but not re-run), screenshot review of plans pages, decision notes D38+.
+## 2026-12-17 — Phase 5: Plans & investments ✅
+- Admin: `/admin/plans` (service/status filters, active-investment counts, up/down reorder D39), `/admin/plans/new` + `/admin/plans/[id]` editor with live card preview, $1,000 projection, "creates version N+1" notice, version history drawer, retire/hide/show (D38).
+- User: `/dashboard/plans` (service tabs, plan cards, invest panel; bottom sheet below 1024px), `/dashboard/plans/[id]` (terms, example payout timeline, risk note), `/dashboard/investments` (tabs, summary, cards/table), `/dashboard/investments/[id]` (stats, cumulative earnings chart, schedule, auto-reinvest switch with 24 h lock, terms snapshot, related ledger, reinvest links).
+- Engine (`convex/lib/engine.ts`, D40–D41): idempotent `payOne`, self-batching crons every 15 min, maturity release / auto-reinvest into latest version / fallback with reason. Admin `/admin/investments` (+ detail): filters, AUM / 7-day payouts / 30-day maturities, cancel with reason, run overdue payout (D42).
+- Emails: `investment.confirmed/earning/matured/cancelled`.
+- Bugs found by E2E and fixed: money field appended on focus instead of replacing (D43); duplicate input ids between the desktop panel and the mobile sheet; "1 active investment keep" grammar.
+- Tests: 84 unit/convex-test (time travel for every payout frequency with exact totals, idempotent crons, reinvest into latest version, retired-plan fallback, plan edits don't change investments, admin cancel, versioning rules) + Playwright invest flow passing on desktop and mobile (full E2E suite re-run pending; stopped by low system memory).
+
+**Next:** Phase 6 (withdrawals).

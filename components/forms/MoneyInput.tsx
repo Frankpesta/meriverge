@@ -36,7 +36,9 @@ export const MoneyInput = forwardRef<
         aria-invalid={invalid || undefined}
         value={shown}
         onFocus={() => {
-          setText(valueCents === null ? "" : (valueCents / 100).toFixed(2).replace(/\.00$/, ""));
+          // Keep the exact text that's on screen: changing it here would drop the browser's select-all,
+          // so typing would append ("100.00" → "100.00100") instead of replacing.
+          setText(display(valueCents));
           setFocused(true);
         }}
         onChange={(e) => {

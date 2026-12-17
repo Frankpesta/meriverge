@@ -4,7 +4,7 @@ import { useMutation } from "convex/react";
 import { format } from "date-fns";
 import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { FieldError } from "@/components/forms/fields";
 import { MoneyInput } from "@/components/forms/MoneyInput";
@@ -21,6 +21,8 @@ import { PAYOUT_LABEL, PER, rangeText, rateText, termText, type PlanView } from 
 // docs/05 §3 invest panel. Numbers come from lib/schedule.ts — the exact function the server uses.
 export function InvestPanel({ plan, withdrawableCents, className }: { plan: PlanView | null; withdrawableCents: number; className?: string }) {
   const create = useMutation(api.investments.create);
+  // Unique per instance: the plans page renders a desktop panel and a mobile-sheet panel for the same plan.
+  const uid = useId();
   const [amount, setAmount] = useState<number | null>(null);
   const [auto, setAuto] = useState(true);
   const [confirm, setConfirm] = useState(false);
@@ -93,11 +95,11 @@ export function InvestPanel({ plan, withdrawableCents, className }: { plan: Plan
         {rateText(plan.rateBps)} {PER[plan.ratePeriod]} · {termText(plan.termValue, plan.termUnit)} · {PAYOUT_LABEL[plan.payoutFrequency]}
       </p>
 
-      <label htmlFor={`amt-${plan.id}`} className="mt-[22px] block text-xs uppercase tracking-[0.12em] text-mv-muted">
+      <label htmlFor={`amt-${uid}`} className="mt-[22px] block text-xs uppercase tracking-[0.12em] text-mv-muted">
         Amount (USD)
       </label>
       <div className="mt-2">
-        <MoneyInput id={`amt-${plan.id}`} valueCents={amount} onChangeCents={(c) => { setAmount(c); setError(undefined); }} invalid={!!problem} className="text-xl" />
+        <MoneyInput id={`amt-${uid}`} valueCents={amount} onChangeCents={(c) => { setAmount(c); setError(undefined); }} invalid={!!problem} className="text-xl" />
       </div>
       <div className="mt-2 flex justify-between gap-2 text-xs text-mv-dim">
         <span>Available: {formatUsd(withdrawableCents)}</span>
@@ -116,7 +118,7 @@ export function InvestPanel({ plan, withdrawableCents, className }: { plan: Plan
           </button>
         ))}
       </div>
-      <FieldError id={`amt-err-${plan.id}`} message={problem ?? error} />
+      <FieldError id={`amt-err-${uid}`} message={problem ?? error} />
 
       <dl className="mt-[22px] flex flex-col gap-3 rounded-2xl bg-black/25 p-[18px] text-sm" aria-live="polite">
         <div className="flex justify-between gap-3">
