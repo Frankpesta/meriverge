@@ -1,6 +1,7 @@
 "use client";
 
 import { useAuthActions } from "@convex-dev/auth/react";
+import { useClearSession } from "@/hooks/useSession";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
@@ -21,6 +22,7 @@ export function SignUpForm({
   countries: Array<{ code: string; name: string }>;
 }) {
   const { signIn } = useAuthActions();
+  const clearSession = useClearSession();
   const router = useRouter();
   const turnstile = useRef<TurnstileHandle>(null);
   const [password, setPassword] = useState("");
@@ -52,6 +54,7 @@ export function SignUpForm({
     }
     try {
       const email = get("email").toLowerCase();
+      await clearSession(); // D63: never overlap a previous account's session
       await signIn("password", {
         flow: "signUp",
         email,

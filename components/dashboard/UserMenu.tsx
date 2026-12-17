@@ -1,10 +1,9 @@
 "use client";
 
-import { useAuthActions } from "@convex-dev/auth/react";
+import { useSignOut } from "@/hooks/useSession";
 import { useQuery } from "convex/react";
 import { LogOut, ShieldCheck, UserRound } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,8 +16,7 @@ import { api } from "@/convex/_generated/api";
 
 export function UserMenu({ mode }: { mode: "user" | "admin" }) {
   const me = useQuery(api.users.me);
-  const { signOut } = useAuthActions();
-  const router = useRouter();
+  const signOutAndLeave = useSignOut();
   const initials = me ? ((me.firstName[0] ?? "") + (me.lastName[0] ?? "") || me.email[0] || "?").toUpperCase() : "";
   return (
     <DropdownMenu>
@@ -55,7 +53,7 @@ export function UserMenu({ mode }: { mode: "user" | "admin" }) {
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => void signOut().then(() => router.replace("/sign-in"))}>
+        <DropdownMenuItem onSelect={() => void signOutAndLeave()}>
           <LogOut aria-hidden="true" /> Sign out
         </DropdownMenuItem>
       </DropdownMenuContent>

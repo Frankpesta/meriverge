@@ -9,21 +9,22 @@ import { AuthHeading } from "@/components/auth/AuthTabs";
 import { CheckboxField, FieldError, FieldLabel, SubmitButton, TextInput } from "@/components/forms/fields";
 import { captchaToken, Turnstile, type TurnstileHandle } from "@/components/forms/Turnstile";
 import { useFinishSignIn } from "@/hooks/useFinishSignIn";
-import { errorInfo } from "@/lib/errors";
+import { useClearSession } from "@/hooks/useSession";
+import { authErrorMessage } from "@/lib/authErrors";
 
 export function SignInForm({ next, expired, siteHost }: { next: string | null; expired: boolean; siteHost: string }) {
-  const { signIn, signOut } = useAuthActions();
+  const { signIn } = useAuthActions();
+  const clearSession = useClearSession();
   const finish = useFinishSignIn();
   const router = useRouter();
   const turnstile = useRef<TurnstileHandle>(null);
   const [error, setError] = useState<string | undefined>();
   const [loading, setLoading] = useState(false);
 
-  // D10: a 24 h session ended — clear the stale tokens once.
+  // D10: a 24 h session ended. The stale session itself is cleared right before the next sign-in (D63).
   useEffect(() => {
-    if (!expired) return;
-    void signOut().then(() => toast.info("Your session expired. Please sign in again."));
-  }, [expired, signOut]);
+    if (expired) toast.info("Your session expired. Please sign in again.");
+  }, [expired]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,6 +42,9 @@ export function SignInForm({ next, expired, siteHost }: { next: string | null; e
       return;
     }
     try {
+      // D63: start from a clean slate — a previous account's session (or a sign-out still in flight) must never
+      // overlap the new one.
+      await clearSession();
       const result = await signIn("password", { flow: "signIn", email, password, turnstileToken: token });
       if (!result.signingIn) {
         // Email not verified yet: Convex Auth just sent a fresh code.
@@ -49,9 +53,7 @@ export function SignInForm({ next, expired, siteHost }: { next: string | null; e
       }
       await finish({ keepSignedIn, next });
     } catch (err) {
-      const info = errorInfo(err);
-      // Unknown auth failures are almost always wrong credentials; don't reveal which part was wrong.
-      setError(info.code ? info.message : "Incorrect email or password.");
+      setError(authErrorMessage(err));
       turnstile.current?.reset();
       setLoading(false);
     }

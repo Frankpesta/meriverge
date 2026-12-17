@@ -1,6 +1,7 @@
 "use client";
 
 import { useAuthActions } from "@convex-dev/auth/react";
+import { useClearSession } from "@/hooks/useSession";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
@@ -11,6 +12,7 @@ import { errorInfo } from "@/lib/errors";
 
 export function ForgotPasswordForm() {
   const { signIn } = useAuthActions();
+  const clearSession = useClearSession();
   const router = useRouter();
   const turnstile = useRef<TurnstileHandle>(null);
   const [error, setError] = useState<string | undefined>();
@@ -29,6 +31,7 @@ export function ForgotPasswordForm() {
       return;
     }
     try {
+      await clearSession(); // D63: never overlap a previous account's session
       await signIn("password", { flow: "reset", email, turnstileToken: token });
     } catch (err) {
       const info = errorInfo(err);

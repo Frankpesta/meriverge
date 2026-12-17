@@ -1,10 +1,10 @@
 "use client";
 
-import { useAuthActions } from "@convex-dev/auth/react";
+import { useSignOut } from "@/hooks/useSession";
 import { useQuery } from "convex/react";
 import { Lock, LogOut } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { LogoMark } from "@/components/brand/LogoMark";
 import { api } from "@/convex/_generated/api";
 import { formatUsd } from "@/lib/format";
@@ -55,8 +55,7 @@ function NavLink({
 
 export function Sidebar({ mode, onNavigate }: { mode: "user" | "admin"; onNavigate?: () => void }) {
   const pathname = usePathname();
-  const router = useRouter();
-  const { signOut } = useAuthActions();
+  const signOutAndLeave = useSignOut();
   const me = useQuery(api.users.me);
   const chrome = useQuery(api.shell.userChrome, mode === "user" ? {} : "skip");
   const badges = useQuery(api.shell.adminBadges, mode === "admin" && me?.twoFactorEnabled ? {} : "skip");
@@ -135,7 +134,7 @@ export function Sidebar({ mode, onNavigate }: { mode: "user" | "admin"; onNaviga
           <button
             type="button"
             aria-label="Sign out"
-            onClick={() => void signOut().then(() => router.replace("/sign-in"))}
+            onClick={() => void signOutAndLeave()}
             className="grid size-9 place-items-center rounded-lg text-mv-dim hover:bg-white/5 hover:text-mv-text"
           >
             <LogOut className="size-[18px]" aria-hidden="true" />

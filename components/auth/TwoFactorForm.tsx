@@ -1,8 +1,7 @@
 "use client";
 
-import { useAuthActions } from "@convex-dev/auth/react";
+import { useSignOut } from "@/hooks/useSession";
 import { useAction } from "convex/react";
-import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { AuthHeading } from "@/components/auth/AuthTabs";
@@ -14,8 +13,7 @@ import { safeNext } from "@/hooks/useFinishSignIn";
 
 export function TwoFactorForm({ next }: { next: string | null }) {
   const verify = useAction(api.twoFactorNode.verifySession);
-  const { signOut } = useAuthActions();
-  const router = useRouter();
+  const signOutAndLeave = useSignOut();
   const [mode, setMode] = useState<"totp" | "recovery">("totp");
   const [code, setCode] = useState("");
   const [recovery, setRecovery] = useState("");
@@ -87,7 +85,7 @@ export function TwoFactorForm({ next }: { next: string | null }) {
         <button
           type="button"
           className="text-mv-muted hover:text-mv-text"
-          onClick={() => void signOut().then(() => router.replace("/sign-in"))}
+          onClick={() => void signOutAndLeave()}
         >
           Sign out
         </button>
