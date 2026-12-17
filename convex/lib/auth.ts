@@ -82,3 +82,10 @@ export async function assertNotMaintenance(ctx: QueryCtx): Promise<void> {
     fail("MAINTENANCE", settings.maintenanceMessage || "Meriverge is under maintenance. Please try again shortly.");
   }
 }
+
+/**
+ * Marks a function as intentionally public (marketing site: settings, activity feed, contact, newsletter).
+ * Rule 4 still holds: every public function starts with a guard — this one documents that no sign-in is
+ * required and that the handler only returns/accepts data that is safe for anonymous visitors.
+ */
+export function requirePublic(): void {}

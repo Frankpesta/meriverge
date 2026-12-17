@@ -39,6 +39,26 @@
   --mv-danger: #ff6b76;
   --mv-coin-eth: #a9b4ff; /* design: ETH badge */
   --mv-coin-bnb: #f3c94b; /* design: BNB badge */
+  /* Marketing site (docs/design Main/About/Services/Markets/Help/Legal/Footer) */
+  --mv-ivory-2: #ebe4da; /* big numerals on light sections */
+  --mv-ivory-3: #ede7de; /* picture slots on light sections */
+  --mv-rose-wash: #fbe4e6; /* icon discs on light sections */
+  --mv-crimson-ink: #9e1622; /* text on white CTA buttons */
+  --mv-blush: #ffe1e4; /* body copy on the crimson CTA card */
+  --mv-wine: #2a0a10; /* crimson-tinted card gradient start */
+  --mv-wine-2: #120609; /* crimson-tinted card gradient end */
+  --mv-rose-text: #d9b8bc; /* body copy on wine cards */
+  --mv-gold-text: #c9b897; /* body copy on the gold security notice */
+  --mv-text-4: #8c94a4; /* hero trust row, floating card captions */
+  --mv-slate: #2b303b; /* text on white tiles in light sections */
+  --mv-slate-2: #3a4152; /* exchanges marquee wordmarks */
+  --mv-surface-4: #151a24; /* EV charger illustration */
+  --mv-surface-hi: #121621; /* market card gradient start */
+  --mv-surface-lo: #0d1018; /* market card gradient end */
+  --mv-ev-ink: #06120d; /* EV band background */
+  --mv-ev-text: #9db8ac; /* EV band body copy */
+  --mv-ev-dim: #7fa192; /* EV band footnote */
+  --mv-signal-ink: #04140d; /* text on signal-green buttons */
   /* Status pill text tints (§2) */
   --mv-pill-success: #7debb9;
   --mv-pill-pending: #f1d29e;
@@ -120,6 +140,25 @@
   --color-mv-danger: var(--mv-danger);
   --color-mv-coin-eth: var(--mv-coin-eth);
   --color-mv-coin-bnb: var(--mv-coin-bnb);
+  --color-mv-ivory-2: var(--mv-ivory-2);
+  --color-mv-ivory-3: var(--mv-ivory-3);
+  --color-mv-rose-wash: var(--mv-rose-wash);
+  --color-mv-crimson-ink: var(--mv-crimson-ink);
+  --color-mv-blush: var(--mv-blush);
+  --color-mv-wine: var(--mv-wine);
+  --color-mv-wine-2: var(--mv-wine-2);
+  --color-mv-rose-text: var(--mv-rose-text);
+  --color-mv-gold-text: var(--mv-gold-text);
+  --color-mv-text-4: var(--mv-text-4);
+  --color-mv-slate: var(--mv-slate);
+  --color-mv-slate-2: var(--mv-slate-2);
+  --color-mv-surface-4: var(--mv-surface-4);
+  --color-mv-surface-hi: var(--mv-surface-hi);
+  --color-mv-surface-lo: var(--mv-surface-lo);
+  --color-mv-ev-ink: var(--mv-ev-ink);
+  --color-mv-ev-text: var(--mv-ev-text);
+  --color-mv-ev-dim: var(--mv-ev-dim);
+  --color-mv-signal-ink: var(--mv-signal-ink);
   --color-mv-pill-success: var(--mv-pill-success);
   --color-mv-pill-pending: var(--mv-pill-pending);
   --color-mv-pill-danger: var(--mv-pill-danger);
@@ -316,4 +355,96 @@
   border: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   margin: 1rem 0;
+}
+
+/* ── Marketing motion (docs/07 §3). Scroll reveals use CSS scroll timelines where supported; elsewhere
+   components/motion/RevealObserver adds .mv-seen via IntersectionObserver (only after it set html.mv-io, so
+   content is never hidden without JS). ─────────────────────────────────────────────────────────────── */
+@keyframes mv-rise {
+  from { opacity: 0; transform: translateY(56px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mv-scale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mv-left {
+  from { opacity: 0; transform: translateX(-70px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mv-hero-in {
+  from { opacity: 0; transform: translateY(28px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes mv-marq {
+  to { transform: translateX(-50%); }
+}
+@keyframes mv-float {
+  50% { transform: translateY(-16px); }
+}
+@keyframes mv-blink {
+  50% { opacity: 0.35; }
+}
+.mv-hero-in { animation: mv-hero-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.mv-drt { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mv-draw 1.8s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
+.mv-marq { animation: mv-marq 48s linear infinite; }
+.mv-marq:hover { animation-play-state: paused; }
+.mv-float { animation: mv-float 6s ease-in-out infinite; }
+.mv-ring { animation: mv-pulse 2.4s ease-out infinite; }
+.mv-blink { animation: mv-blink 1.4s infinite; }
+.mv-gridbg {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 60% 35%, #000 20%, transparent 70%);
+}
+.mv-fade-x { mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+.mv-btn { transition: transform 0.2s, box-shadow 0.3s, background-color 0.3s; }
+.mv-ul { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s; }
+.mv-ul:hover { background-size: 100% 1px; }
+.mv-lift { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.4s, box-shadow 0.4s; }
+@media (hover: hover) {
+  .mv-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px -10px rgba(255, 77, 94, 0.75); }
+  .mv-lift:hover { transform: translateY(-8px); border-color: rgba(215, 38, 61, 0.6) !important; box-shadow: var(--mv-glow); }
+}
+.mv-drw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+@supports (animation-timeline: view()) {
+  .mv-rv { animation: mv-rise linear both; animation-timeline: view(); animation-range: entry 5% cover 28%; }
+  .mv-rvs { animation: mv-scale linear both; animation-timeline: view(); animation-range: entry 5% cover 32%; }
+  .mv-rvl { animation: mv-left linear both; animation-timeline: view(); animation-range: entry 5% cover 30%; }
+  .mv-drw { animation: mv-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+}
+@supports not (animation-timeline: view()) {
+  .mv-drw { stroke-dashoffset: 0; }
+  html.mv-io .mv-rv, html.mv-io .mv-rvs, html.mv-io .mv-rvl { transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  html.mv-io .mv-rv:not(.mv-seen) { opacity: 0; transform: translateY(56px); }
+  html.mv-io .mv-rvs:not(.mv-seen) { opacity: 0; transform: scale(0.9); }
+  html.mv-io .mv-rvl:not(.mv-seen) { opacity: 0; transform: translateX(-70px); }
+  html.mv-io .mv-drw { transition: stroke-dashoffset 1.4s cubic-bezier(0.6, 0, 0.2, 1); }
+  html.mv-io .mv-drw:not(.mv-seen) { stroke-dashoffset: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mv-rv, .mv-rvs, .mv-rvl, .mv-drw, .mv-drt, .mv-hero-in, .mv-marq, .mv-float, .mv-ring, .mv-blink {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .mv-drw, .mv-drt { stroke-dashoffset: 0 !important; }
+}
+
+/* Legal documents (content/legal/*.mdx). */
+.mv-legal h2 { margin: 2rem 0 0.75rem; font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; color: var(--mv-text); }
+.mv-legal h2:first-child { margin-top: 0; }
+.mv-legal p, .mv-legal li { color: var(--mv-text-2); font-size: 15px; line-height: 1.75; }
+.mv-legal p { margin: 0 0 1rem; }
+.mv-legal ul { list-style: disc; padding-left: 1.3rem; margin: 0 0 1rem; }
+.mv-legal ol { list-style: decimal; padding-left: 1.3rem; margin: 0 0 1rem; }
+.mv-legal li { margin: 0 0 0.4rem; }
+.mv-legal strong { color: var(--mv-text); }
+.mv-legal a { color: var(--mv-rose); text-decoration: underline; }
+@media print {
+  .mv-legal h2, .mv-legal p, .mv-legal li, .mv-legal strong { color: #000; }
+  .mv-legal a { color: #000; }
 }

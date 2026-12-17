@@ -13,6 +13,9 @@ const LIMITS = {
   ticketCreate: { kind: "fixed window", rate: 10, period: 24 * HOUR },
   contactForm: { kind: "fixed window", rate: 5, period: HOUR },
   newsletter: { kind: "fixed window", rate: 5, period: HOUR },
+  // D58: Convex never sees the visitor's IP, so public forms are limited per email and site-wide.
+  contactGlobal: { kind: "fixed window", rate: 60, period: HOUR },
+  newsletterGlobal: { kind: "fixed window", rate: 120, period: HOUR },
 } as const;
 
 export const rateLimiter = new RateLimiter(components.rateLimiter, LIMITS);

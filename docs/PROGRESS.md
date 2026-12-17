@@ -94,3 +94,14 @@
 - Tests: 112 unit/convex-test (+7: ticket round trip with notification + email, reopen, owner-only, suspended users, priority/status audits, attachment rules; direct email notification + always delivered; broadcast skips opted-out users with matching counters and one broadcast at a time; https CTA and schedule ≥ 5 min + cron; HMAC valid/tampered via the HTTP endpoint) + gate test for suspended support access + Playwright support/email round trip on desktop and mobile with 360px overflow checks.
 
 **Next:** Phase 1 (marketing site, incl. Turnstile on contact/newsletter), then Phase 10 (hardening).
+
+## 2026-12-17 — Phase 1: Marketing site ✅
+- Pages per Main/About/Services/Markets/Help/Legal.dc.html: `/` (hero with converging lines, floating cards and live BTC price, live crypto ticker, security notice, about + contact card, five markets, services, EV band, three steps, trust grid, exchanges marquee, support/FAQ cards; activity feed and testimonials only when real), `/about`, `/services` (market tabs with illustrative trend), `/markets` (TradingView chart with symbol switch, 24h heat tiles, quotes per category, exchanges), `/help` (FAQ search + accordion, contact channels from settings, contact form), `/legal` (company register from settings, document reader) and `/legal/[doc]` (printable). Shared nav (mobile sheet) and footer (CTA card, newsletter, company block from settings). Copy in `content/*.ts`; legal text in `content/legal/*.mdx`.
+- Motion (`components/motion` + globals.css): Reveal (CSS scroll timelines + IntersectionObserver fallback), DrawPath classes, Marquee, Float, Pulse, LiftCard, MagneticButton, CountUp, hero intro; all off under reduced motion (D60).
+- Backend: `public.settings`, `public.activityFeed` (anonymised, off by default), `public.submitContact` and `public.subscribeNewsletter` (Turnstile + rate limits, admin email alert) (D58). Tawk.to loads only when `NEXT_PUBLIC_TAWK_PROPERTY_ID` is set.
+- SEO: per-page metadata + canonicals, generated OG image, `sitemap.xml`, `robots.txt` (disallow /dashboard, /admin, /api/). Production build: marketing pages are static (5-minute ISR).
+- New colour tokens for the light sections, EV band and CTA card (globals.css).
+- Owner before launch: legal text review (D61), confirm business claims in `content/*.ts`, add certificates/register URL, Tawk property ID, About milestone dates, settings (contact + company register).
+- Tests: 115 unit/convex-test (+3: public settings fields, activity feed off → masked/rounded, contact validation + per-email limit + admin alert, newsletter idempotent) + Playwright marketing suite on desktop and mobile (all 7 pages render with footer and no horizontal scroll at 360px, FAQ search, contact form via Turnstile, newsletter, mobile menu, reduced motion).
+
+**Next:** Phase 10 (hardening & launch).

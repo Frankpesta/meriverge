@@ -12,7 +12,7 @@ export default async function Unsubscribe({ searchParams }: PageProps<"/unsubscr
   const t = typeof sp.t === "string" ? sp.t : "";
   const status = typeof sp.status === "string" ? sp.status : "";
   return (
-    <main className="grid min-h-dvh place-items-center bg-mv-ink px-5 py-12 text-mv-text">
+    <div className="grid min-h-[70dvh] place-items-center px-5 py-16 text-mv-text">
       <div className="w-full max-w-[460px] rounded-[22px] border border-white/7 bg-mv-surface p-7 sm:p-9">
         <Logo size={28} />
         {status === "done" ? (
@@ -45,6 +45,6 @@ export default async function Unsubscribe({ searchParams }: PageProps<"/unsubscr
           Manage email preferences
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

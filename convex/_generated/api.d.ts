@@ -59,6 +59,7 @@ import type * as lib_users from "../lib/users.js";
 import type * as lib_validators from "../lib/validators.js";
 import type * as notifications from "../notifications.js";
 import type * as plans from "../plans.js";
+import type * as public_ from "../public.js";
 import type * as referrals from "../referrals.js";
 import type * as sessions from "../sessions.js";
 import type * as shell from "../shell.js";
@@ -130,6 +131,7 @@ declare const fullApi: ApiFromModules<{
   "lib/validators": typeof lib_validators;
   notifications: typeof notifications;
   plans: typeof plans;
+  public: typeof public_;
   referrals: typeof referrals;
   sessions: typeof sessions;
   shell: typeof shell;
