@@ -31,7 +31,7 @@ export function FeaturedChart() {
           script="embed-widget-advanced-chart.js"
           title={`${FEATURED[sel].label} price chart`}
           height={460}
-          config={{ symbol: FEATURED[sel].symbol, interval: "D", timezone: "Etc/UTC", style: "3", allow_symbol_change: false, hide_side_toolbar: true, hide_volume: true, save_image: false, calendar: false, support_host: "https://www.tradingview.com" }}
+          config={{ symbol: FEATURED[sel].symbol, interval: "D", timezone: "Etc/UTC", style: "3", backgroundColor: "rgba(13, 16, 23, 1)", gridColor: "rgba(255, 255, 255, 0.06)", allow_symbol_change: false, hide_side_toolbar: true, hide_volume: true, save_image: false, calendar: false, support_host: "https://www.tradingview.com" }}
         />
       </div>
       <p className="mt-3 text-xs text-mv-dim">Charts by TradingView. Prices are indicative and not an offer to trade.</p>
@@ -86,8 +86,8 @@ export function MarketOverview() {
         <TradingViewWidget
           script="embed-widget-market-quotes.js"
           title={`${cat} quotes`}
-          height={CATS[cat].length * 62 + 80}
-          config={{ showSymbolLogo: true, symbolsGroups: [{ name: cat, symbols: CATS[cat].map(([name, displayName]) => ({ name, displayName })) }] }}
+          height={CATS[cat].length * 36 + 72}
+          config={{ isTransparent: false, backgroundColor: "#0d1017", showSymbolLogo: true, symbolsGroups: [{ name: cat, symbols: CATS[cat].map(([name, displayName]) => ({ name, displayName })) }] }}
         />
       </div>
       <p className="mt-3 text-xs text-mv-dim">Quotes by TradingView. Informational only — not investment advice.</p>
