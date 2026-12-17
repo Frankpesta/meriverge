@@ -55,6 +55,8 @@ import type * as twoFactor from "../twoFactor.js";
 import type * as twoFactorNode from "../twoFactorNode.js";
 import type * as users from "../users.js";
 import type * as wallets from "../wallets.js";
+import type * as withdrawals from "../withdrawals.js";
+import type * as withdrawalsNode from "../withdrawalsNode.js";
 
 import type {
   ApiFromModules,
@@ -110,6 +112,8 @@ declare const fullApi: ApiFromModules<{
   twoFactorNode: typeof twoFactorNode;
   users: typeof users;
   wallets: typeof wallets;
+  withdrawals: typeof withdrawals;
+  withdrawalsNode: typeof withdrawalsNode;
 }>;
 
 /**

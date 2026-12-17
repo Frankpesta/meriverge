@@ -10,9 +10,11 @@ import { postLedgerEntry } from "../lib/ledger";
 import { assertCents, MAX_SINGLE_AMOUNT_CENTS } from "../lib/money";
 import { notify } from "../lib/notify";
 import { maybeRewardReferral } from "../lib/referrals";
-import { vDepositStatus } from "../lib/validators";
+import { vDepositStatus, vWithdrawalStatus } from "../lib/validators";
+import { getBalanceRow } from "../lib/ledger";
+import { isValidTxHash, normaliseTxHash } from "../lib/explorers";
 
-// docs/04 §6, docs/06 §6–7 — admin side of deposits. Withdrawals join this module in Phase 6.
+// docs/04 §6–7, docs/06 §6–7 — admin side of deposits and withdrawals.
 
 const vUser = v.object({
   id: v.id("users"),
@@ -282,6 +284,232 @@ export const setDepositNote = mutation({
       before: { adminNote: d.adminNote },
       after: { adminNote: note },
     });
+    return null;
+  },
+});
+
+// ── Withdrawals (docs/04 §7, docs/06 §6–7) ────────────────────────────────────────────────────────────
+
+const vAdminWithdrawal = v.object({
+  id: v.id("withdrawals"),
+  ref: v.string(),
+  status: vWithdrawalStatus,
+  coin: v.string(),
+  network: v.string(),
+  networkKey: v.string(),
+  destinationAddress: v.string(),
+  amountCents: v.number(),
+  feeCents: v.number(),
+  netCents: v.number(),
+  fromEarningsCents: v.number(),
+  fromAvailableCents: v.number(),
+  payoutTxHash: v.optional(v.string()),
+  rejectionReason: v.optional(v.string()),
+  adminNote: v.optional(v.string()),
+  processedBy: v.optional(v.string()),
+  processedAt: v.optional(v.number()),
+  createdAt: v.number(),
+  user: vUser,
+});
+
+async function adminWithdrawal(ctx: QueryCtx, w: Doc<"withdrawals">) {
+  const user = await ctx.db.get("users", w.userId);
+  if (user === null) throw new Error("withdrawal without user");
+  const by = w.processedBy ? await ctx.db.get("users", w.processedBy) : null;
+  return {
+    id: w._id,
+    ref: w.ref,
+    status: w.status,
+    coin: w.coin,
+    network: w.network,
+    networkKey: w.networkKey,
+    destinationAddress: w.destinationAddress,
+    amountCents: w.amountCents,
+    feeCents: w.feeCents,
+    netCents: w.netCents,
+    fromEarningsCents: w.fromEarningsCents,
+    fromAvailableCents: w.fromAvailableCents,
+    payoutTxHash: w.payoutTxHash,
+    rejectionReason: w.rejectionReason,
+    adminNote: w.adminNote,
+    processedBy: by ? displayName(by) : undefined,
+    processedAt: w.processedAt,
+    createdAt: w.createdAt,
+    user: userCard(user),
+  };
+}
+
+export const listWithdrawals = query({
+  args: { status: vWithdrawalStatus, search: v.optional(v.string()), paginationOpts: paginationOptsValidator },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx);
+    const term = args.search?.trim();
+    if (term) {
+      let rows: Doc<"withdrawals">[] = [];
+      if (/^WDR-\d+$/i.test(term)) {
+        rows = await ctx.db.query("withdrawals").withIndex("by_ref", (q) => q.eq("ref", term.toUpperCase())).take(5);
+      } else if (term.includes("@")) {
+        const u = await ctx.db.query("users").withIndex("email", (q) => q.eq("email", term.toLowerCase())).unique();
+        rows = u ? await ctx.db.query("withdrawals").withIndex("by_user_time", (q) => q.eq("userId", u._id)).order("desc").take(50) : [];
+      }
+      return { page: await Promise.all(rows.map((w) => adminWithdrawal(ctx, w))), isDone: true, continueCursor: "" };
+    }
+    const result = await ctx.db
+      .query("withdrawals")
+      .withIndex("by_status_time", (q) => q.eq("status", args.status))
+      .order(args.status === "pending" ? "asc" : "desc")
+      .paginate(args.paginationOpts);
+    return { ...result, page: await Promise.all(result.page.map((w) => adminWithdrawal(ctx, w))) };
+  },
+});
+
+export const getWithdrawal = query({
+  args: { withdrawalId: v.id("withdrawals") },
+  returns: v.union(
+    v.null(),
+    v.object({
+      withdrawal: vAdminWithdrawal,
+      hints: v.object({
+        accountAgeDays: v.number(),
+        firstToThisAddress: v.boolean(),
+        completedBefore: v.number(),
+        withdrawableCents: v.number(),
+        lifetimeDepositedCents: v.number(),
+      }),
+      ledger: v.array(v.object({ id: v.id("ledgerEntries"), type: v.string(), description: v.string(), dAvailable: v.number(), dEarnings: v.number(), dPendingWithdrawal: v.number(), createdAt: v.number() })),
+    }),
+  ),
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx);
+    const w = await ctx.db.get("withdrawals", args.withdrawalId);
+    if (w === null) return null;
+    const user = await ctx.db.get("users", w.userId);
+    const history = await ctx.db.query("withdrawals").withIndex("by_user_time", (q) => q.eq("userId", w.userId)).take(500);
+    const completed = history.filter((h) => h.status === "completed" && h._id !== w._id);
+    const balance = await getBalanceRow(ctx, w.userId);
+    const ledger = await ctx.db.query("ledgerEntries").withIndex("by_ref", (q) => q.eq("ref", w.ref)).take(10);
+    return {
+      withdrawal: await adminWithdrawal(ctx, w),
+      hints: {
+        accountAgeDays: Math.floor((w.createdAt - (user?._creationTime ?? w.createdAt)) / 86_400_000),
+        firstToThisAddress: !completed.some((h) => h.destinationAddress === w.destinationAddress),
+        completedBefore: completed.length,
+        withdrawableCents: balance ? balance.availableCents + balance.earningsCents : 0,
+        lifetimeDepositedCents: balance?.lifetimeDepositedCents ?? 0,
+      },
+      ledger: ledger.map((e) => ({ id: e._id, type: e.type, description: e.description, dAvailable: e.dAvailable, dEarnings: e.dEarnings, dPendingWithdrawal: e.dPendingWithdrawal, createdAt: e.createdAt })),
+    };
+  },
+});
+
+async function loadPendingWithdrawal(ctx: QueryCtx, withdrawalId: Id<"withdrawals">) {
+  const w = await ctx.db.get("withdrawals", withdrawalId);
+  if (w === null) fail("NOT_FOUND", "Withdrawal not found.");
+  if (w.status !== "pending") fail("INVALID_STATE", `This withdrawal was already ${w.status}.`);
+  return w;
+}
+
+export const completeWithdrawal = mutation({
+  args: { withdrawalId: v.id("withdrawals"), payoutTxHash: v.string(), adminNote: v.optional(v.string()) },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const admin = await requireAdmin(ctx);
+    const w = await loadPendingWithdrawal(ctx, args.withdrawalId);
+    const hash = normaliseTxHash(w.networkKey, args.payoutTxHash);
+    if (!isValidTxHash(w.networkKey, hash)) fail("VALIDATION", `That isn't a valid ${w.network} transaction hash.`);
+    const now = Date.now();
+    await ctx.db.patch("withdrawals", w._id, { status: "completed", payoutTxHash: hash, processedBy: admin._id, processedAt: now, adminNote: args.adminNote?.trim() || w.adminNote });
+    const entry = await postLedgerEntry(ctx, {
+      userId: w.userId,
+      type: "withdrawal_complete",
+      ref: w.ref,
+      description: `Withdrawal sent · ${w.coin} (${w.network})`,
+      dPendingWithdrawal: -w.amountCents,
+      lifetime: { withdrawn: w.amountCents },
+      links: { withdrawalId: w._id },
+      createdBy: admin._id,
+    });
+    await writeAudit(ctx, {
+      actorId: admin._id,
+      actorRole: "admin",
+      action: "withdrawal.complete",
+      targetTable: "withdrawals",
+      targetId: w._id,
+      subjectUserId: w.userId,
+      before: { status: "pending" },
+      after: { status: "completed", payoutTxHash: hash, netCents: w.netCents, balanceAfter: entry.after },
+    });
+    await notify(ctx, w.userId, {
+      kind: "withdrawal.completed",
+      title: `Withdrawal ${w.ref} sent`,
+      body: `${w.coin} worth $${(w.netCents / 100).toFixed(2)} was sent to your wallet.`,
+      href: `/dashboard/withdrawals/${w._id}`,
+      email: {
+        template: "withdrawal.completed",
+        props: { ref: w.ref, withdrawalId: w._id, coin: w.coin, network: w.network, networkKey: w.networkKey, amountCents: w.amountCents, feeCents: w.feeCents, netCents: w.netCents, address: w.destinationAddress, txHash: hash },
+        category: "critical",
+      },
+    });
+    return null;
+  },
+});
+
+export const rejectWithdrawal = mutation({
+  args: { withdrawalId: v.id("withdrawals"), reason: v.string() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const admin = await requireAdmin(ctx);
+    const reason = args.reason.trim();
+    if (reason.length < 10) fail("VALIDATION", "Give the user a reason of at least 10 characters.");
+    if (reason.length > 1000) fail("VALIDATION", "Keep the reason under 1,000 characters.");
+    const w = await loadPendingWithdrawal(ctx, args.withdrawalId);
+    await ctx.db.patch("withdrawals", w._id, { status: "rejected", rejectionReason: reason, processedBy: admin._id, processedAt: Date.now() });
+    const entry = await postLedgerEntry(ctx, {
+      userId: w.userId,
+      type: "withdrawal_release",
+      ref: w.ref,
+      description: `Withdrawal rejected · funds returned`,
+      dPendingWithdrawal: -w.amountCents,
+      dAvailable: w.amountCents,
+      links: { withdrawalId: w._id },
+      createdBy: admin._id,
+    });
+    await writeAudit(ctx, {
+      actorId: admin._id,
+      actorRole: "admin",
+      action: "withdrawal.reject",
+      targetTable: "withdrawals",
+      targetId: w._id,
+      subjectUserId: w.userId,
+      reason,
+      before: { status: "pending" },
+      after: { status: "rejected", balanceAfter: entry.after },
+    });
+    await notify(ctx, w.userId, {
+      kind: "withdrawal.rejected",
+      title: `Withdrawal ${w.ref} not sent`,
+      body: `${reason} The $${(w.amountCents / 100).toFixed(2)} was returned to your available balance.`,
+      href: `/dashboard/withdrawals/${w._id}`,
+      email: {
+        template: "withdrawal.rejected",
+        props: { ref: w.ref, withdrawalId: w._id, coin: w.coin, network: w.network, amountCents: w.amountCents, feeCents: w.feeCents, netCents: w.netCents, address: w.destinationAddress, reason },
+        category: "critical",
+      },
+    });
+    return null;
+  },
+});
+
+export const setWithdrawalNote = mutation({
+  args: { withdrawalId: v.id("withdrawals"), note: v.string() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const admin = await requireAdmin(ctx);
+    const w = await ctx.db.get("withdrawals", args.withdrawalId);
+    if (w === null) fail("NOT_FOUND", "Withdrawal not found.");
+    const note = args.note.trim().slice(0, 2000) || undefined;
+    await ctx.db.patch("withdrawals", w._id, { adminNote: note });
+    await writeAudit(ctx, { actorId: admin._id, actorRole: "admin", action: "withdrawal.note", targetTable: "withdrawals", targetId: w._id, subjectUserId: w.userId, before: { adminNote: w.adminNote }, after: { adminNote: note } });
     return null;
   },
 });

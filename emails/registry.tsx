@@ -4,6 +4,7 @@ import AccountWelcome from "./templates/AccountWelcome";
 import AdminAlert from "./templates/AdminAlert";
 import KycStatus, { kycSubjects, type KycStatusKind } from "./templates/KycStatus";
 import AuthCode from "./templates/AuthCode";
+import WithdrawalStatus, { withdrawalSubjects, type WithdrawalKind } from "./templates/WithdrawalStatus";
 import InvestmentEmail, { investmentSubject, type InvestmentKind } from "./templates/InvestmentEmail";
 import DepositStatus, { depositSubjects, type DepositKind } from "./templates/DepositStatus";
 import ReferralReward from "./templates/ReferralReward";
@@ -97,6 +98,28 @@ const investment = (kind: InvestmentKind): Entry => ({
   ),
 });
 
+const withdrawal = (kind: WithdrawalKind): Entry => ({
+  subject: (p) => withdrawalSubjects[kind](str(p, "ref")),
+  render: (brand, p) => (
+    <WithdrawalStatus
+      brand={brand}
+      kind={kind}
+      firstName={str(p, "firstName")}
+      reference={str(p, "ref")}
+      withdrawalId={str(p, "withdrawalId")}
+      coin={str(p, "coin")}
+      network={str(p, "network")}
+      networkKey={str(p, "networkKey")}
+      amountCents={num(p, "amountCents")}
+      feeCents={num(p, "feeCents")}
+      netCents={num(p, "netCents")}
+      address={str(p, "address")}
+      txHash={str(p, "txHash")}
+      reason={str(p, "reason")}
+    />
+  ),
+});
+
 const security = (kind: SecurityEventKind): Entry => ({
   subject: () => securitySubject(kind),
   render: (brand, p) => <SecurityEvent brand={brand} kind={kind} firstName={str(p, "firstName")} when={when(p)} />,
@@ -133,6 +156,10 @@ export const templates = {
   "investment.earning": investment("earning"),
   "investment.matured": investment("matured"),
   "investment.cancelled": investment("cancelled"),
+  "withdrawal.requested": withdrawal("requested"),
+  "withdrawal.completed": withdrawal("completed"),
+  "withdrawal.rejected": withdrawal("rejected"),
+  "withdrawal.cancelled": withdrawal("cancelled"),
   "admin.kyc_new": adminAlert,
   "admin.deposit_new": adminAlert,
   "admin.withdrawal_new": adminAlert,

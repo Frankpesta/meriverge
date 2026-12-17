@@ -56,3 +56,11 @@
 - Tests: 84 unit/convex-test (time travel for every payout frequency with exact totals, idempotent crons, reinvest into latest version, retired-plan fallback, plan edits don't change investments, admin cancel, versioning rules) + Playwright invest flow passing on desktop and mobile (full E2E suite re-run pending; stopped by low system memory).
 
 **Next:** Phase 6 (withdrawals).
+
+## 2026-12-17 — Phase 6: Withdrawals ✅
+- User: `/dashboard/withdraw` per Withdraw.dc.html (withdrawable / locked principal with next release / pending cards, coin & network, amount with Max, `AddressInput` with paste + network check, live fee / minimum / you'll-receive quote, 6-box 2FA code when required, "Set up 2FA" card when the admin requires it, confirm dialog with emphasised address ends, history aside); `/dashboard/withdrawals/[id]` (status hero, timeline, details, payout hash + explorer, cancel, contact support).
+- Admin: Withdrawals tab in `/admin/payments` (status filters, WDR-/email search, desktop review panel) and `/admin/withdrawals/[id]` — net to send with copy, emphasised destination with copy, first-time-address and account-age hints, payout-hash check per network, Reject & refund / Mark as sent with confirm dialogs, internal note, hold split, ledger entries.
+- Money (D44–D46): hold earnings first then available; complete reduces pending only and adds lifetime withdrawn; reject/cancel return the full amount to available; max 3 pending; 5 requests/hour; maintenance + KYC gates. Emails: `withdrawal.requested/completed/rejected/cancelled`, `admin.withdrawal_new`.
+- Tests: 92 unit/convex-test (+8 withdrawal: split, minimum/fee/address/balance/pending cap, 2FA required by user or setting, setup-required, KYC + maintenance gates, complete/reject/cancel balances, owner-only, quote) + Playwright: user enables 2FA via UI → withdraws with a fresh TOTP → admin marks sent with hash → user sees Completed live (desktop + mobile).
+
+**Next:** Phase 7 (dashboard home, transactions, charts).
