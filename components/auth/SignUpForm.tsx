@@ -109,7 +109,7 @@ export function SignUpForm({
         </div>
         <div className="min-w-0">
           <FieldLabel htmlFor="phone">Phone</FieldLabel>
-          <TextInput id="phone" name="phone" type="tel" autoComplete="tel" placeholder="+234 …" invalid={!!errors.phone} aria-describedby={err("phone")} />
+          <TextInput id="phone" name="phone" type="tel" autoComplete="tel" placeholder="+1 …" invalid={!!errors.phone} aria-describedby={err("phone")} />
           <FieldError id="phone-error" message={errors.phone} />
         </div>
         <div className="sm:col-span-2">

@@ -89,6 +89,11 @@ export const sendAuthCode = internalAction({
     const { ok } = await rateLimiter.limit(ctx, "otpSend", { key: args.to.toLowerCase() });
     if (!ok) fail("RATE_LIMITED", "Too many codes requested. Please wait a while and try again.");
     const key = args.purpose === "verify" ? "auth.verify" : "auth.reset";
+    // Temporary (owner request): until Resend is configured, print the code to the Convex logs so accounts can
+    // still be verified. Stops automatically once RESEND_API_KEY (or AUTH_RESEND_KEY) is set.
+    if (!(env.RESEND_API_KEY ?? env.AUTH_RESEND_KEY)) {
+      console.log(`[email:dev] ${args.purpose === "verify" ? "Verification" : "Password reset"} code for ${args.to}: ${args.code}`);
+    }
     const entry = templates[key];
     const element = entry.render(await loadBrand(ctx), { code: args.code });
     const [html, text] = await Promise.all([render(element), render(element, { plainText: true })]);

@@ -61,11 +61,12 @@ export const vLedgerType = v.union(
   v.literal("admin_debit"),
   v.literal("investment_cancel"),
 );
+// Internationally accepted photo ID (D62). Passport is single-sided; the others need front + back.
 export const vIdDocType = v.union(
-  v.literal("national_id"),
   v.literal("passport"),
+  v.literal("national_id"),
   v.literal("drivers_licence"),
-  v.literal("voters_card"),
+  v.literal("residence_permit"),
 );
 export const vAddressDocType = v.union(
   v.literal("utility_bill"),

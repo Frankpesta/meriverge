@@ -110,7 +110,7 @@ export default defineSchema({
 
   kycSubmissions: defineTable({
     userId: v.id("users"),
-    idDocType: v.union(v.literal("national_id"), v.literal("passport"), v.literal("drivers_licence"), v.literal("voters_card")),
+    idDocType: v.union(v.literal("passport"), v.literal("national_id"), v.literal("drivers_licence"), v.literal("residence_permit")), // D62
     idDocNumber: v.string(),
     idFrontId: v.id("_storage"),
     idBackId: v.optional(v.id("_storage")),

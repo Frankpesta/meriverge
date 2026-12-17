@@ -71,7 +71,7 @@ export function ContactForm() {
         <label htmlFor={`${id}-p`} className={lbl}>
           Phone (optional)
         </label>
-        <input id={`${id}-p`} type="tel" autoComplete="tel" className={fld} value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} placeholder="+234 …" />
+        <input id={`${id}-p`} type="tel" autoComplete="tel" className={fld} value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} placeholder="+1 …" />
       </div>
       <div className="sm:col-span-2">
         <label htmlFor={`${id}-e`} className={lbl}>

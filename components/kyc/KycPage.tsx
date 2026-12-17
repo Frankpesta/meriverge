@@ -87,7 +87,7 @@ function Aside() {
 
 function KycForm({ defaults }: { defaults?: { idDocType: IdType; idDocNumber: string; addressDocType: AddressType } }) {
   const submit = useMutation(api.kyc.submit);
-  const [idType, setIdType] = useState<IdType>(defaults?.idDocType ?? "national_id");
+  const [idType, setIdType] = useState<IdType>(defaults?.idDocType ?? "passport");
   const [idNumber, setIdNumber] = useState(defaults?.idDocNumber ?? "");
   const [addressType, setAddressType] = useState<AddressType>(defaults?.addressDocType ?? "utility_bill");
   const [front, setFront] = useState<Id<"_storage"> | null>(null);

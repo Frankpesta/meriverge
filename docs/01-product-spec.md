@@ -34,7 +34,7 @@ account.status: active | suspended
 ## 4. KYC (manual, no tiers)
 
 User submits, in one form:
-- **Proof of identity**: document type (National ID / NIN, International passport, Driver's licence, Voter's card), document number, **front image**, **back image** (back optional only for passport).
+- **Proof of identity**: document type (Passport, National identity card, Driver's licence, Residence permit — internationally accepted, D62), document number, **front image**, **back image** (not needed for a passport).
 - **Proof of address**: document type (Utility bill, Bank statement, Tenancy agreement, Government letter), **one file** (image or PDF).
 - Confirmation checkbox.
 

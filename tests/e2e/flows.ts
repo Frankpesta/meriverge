@@ -28,6 +28,8 @@ export const PNG = Buffer.from(
 );
 
 export async function submitKyc(page: Page) {
+  // Two-sided document, so both upload tiles are exercised (passport is the default and has no back).
+  await page.locator("#idType").selectOption("national_id");
   await page.getByLabel("Document number").fill("A12345678");
   await page.getByLabel("Upload Front of ID").setInputFiles({ name: "front.png", mimeType: "image/png", buffer: PNG });
   await expect(page.getByText("✓ front.png")).toBeVisible({ timeout: 20_000 });

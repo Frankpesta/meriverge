@@ -61,6 +61,7 @@ import type * as notifications from "../notifications.js";
 import type * as plans from "../plans.js";
 import type * as public_ from "../public.js";
 import type * as referrals from "../referrals.js";
+import type * as seed from "../seed.js";
 import type * as sessions from "../sessions.js";
 import type * as shell from "../shell.js";
 import type * as support from "../support.js";
@@ -133,6 +134,7 @@ declare const fullApi: ApiFromModules<{
   plans: typeof plans;
   public: typeof public_;
   referrals: typeof referrals;
+  seed: typeof seed;
   sessions: typeof sessions;
   shell: typeof shell;
   support: typeof support;

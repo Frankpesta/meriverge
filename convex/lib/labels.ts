@@ -1,18 +1,19 @@
 import type { Doc } from "../_generated/dataModel";
 
 // Display labels (docs/03-data-model.md §2). Shared by server (emails, notifications) and client.
+// Order = dropdown order. Internationally accepted KYC documents (D62).
 export const ID_DOC_LABEL = {
-  national_id: "National ID card (NIN)",
-  passport: "International passport",
+  passport: "Passport",
+  national_id: "National identity card",
   drivers_licence: "Driver's licence",
-  voters_card: "Voter's card",
+  residence_permit: "Residence permit",
 } as const;
 
 export const ADDRESS_DOC_LABEL = {
-  utility_bill: "Utility bill",
-  bank_statement: "Bank statement",
-  tenancy_agreement: "Tenancy agreement",
-  government_letter: "Government letter",
+  utility_bill: "Utility bill (last 3 months)",
+  bank_statement: "Bank or credit card statement (last 3 months)",
+  government_letter: "Government or tax letter (last 12 months)",
+  tenancy_agreement: "Lease or tenancy agreement",
 } as const;
 
 export const SERVICE_LABEL = {

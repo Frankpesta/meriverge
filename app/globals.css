@@ -448,3 +448,7 @@
   .mv-legal h2, .mv-legal p, .mv-legal li, .mv-legal strong { color: #000; }
   .mv-legal a { color: #000; }
 }
+
+/* Scrollable without a visible scrollbar (sidebar nav on short screens). Keyboard/wheel/touch scrolling still work. */
+.mv-no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.mv-no-scrollbar::-webkit-scrollbar { display: none; }

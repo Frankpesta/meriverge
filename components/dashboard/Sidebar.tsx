@@ -75,7 +75,7 @@ export function Sidebar({ mode, onNavigate }: { mode: "user" | "admin"; onNaviga
         ) : null}
       </Link>
 
-      <nav aria-label={mode === "admin" ? "Administration" : "Dashboard"} className="-mx-1 flex flex-1 flex-col gap-5 overflow-y-auto px-1">
+      <nav aria-label={mode === "admin" ? "Administration" : "Dashboard"} className="mv-no-scrollbar -mx-1 flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-1">
         {mode === "user" ? (
           <div className="flex flex-col gap-1">
             <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-mv-dim">Menu</p>
