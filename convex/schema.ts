@@ -71,6 +71,7 @@ export default defineSchema({
     .index("by_kycStatus", ["kycStatus"])
     .index("by_status", ["status"])
     .index("by_referredBy", ["referredBy"])
+    .index("by_kycApprovedAt", ["kycApprovedAt"])
     .searchIndex("search_users", {
       searchField: "searchText",
       filterFields: ["kycStatus", "status", "role"],
@@ -100,7 +101,9 @@ export default defineSchema({
     lifetimeEarningsCents: v.number(),
     lifetimeReferralCents: v.number(),
     updatedAt: v.number(),
-  }).index("by_user", ["userId"]),
+  })
+    .index("by_user", ["userId"])
+    .index("by_invested", ["investedCents"]),
 
   ledgerEntries: defineTable({
     userId: v.id("users"),
@@ -471,4 +474,15 @@ export default defineSchema({
     earningsCents: v.number(),
     aumCents: v.number(),
   }).index("by_day", ["day"]),
+
+  // D50: platform-wide totals, recomputed from `balances` by a cron; the overview adds ledger deltas since `asOf`.
+  platformTotals: defineTable({
+    key: v.literal("platform"),
+    asOf: v.number(),
+    users: v.number(),
+    depositedCents: v.number(),
+    withdrawnCents: v.number(),
+    earningsCents: v.number(),
+    aumCents: v.number(),
+  }).index("by_key", ["key"]),
 });

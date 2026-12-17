@@ -73,3 +73,15 @@
 - Tests: 95 unit/convex-test (+3: home balances / series / allocation / monthly earnings; feed merge, filters, period, search, summary; entry before → after and owner-only) + Playwright home + transactions + entry detail, with a 360px no-horizontal-scroll check (desktop + mobile).
 
 **Next:** Phase 8 (admin users, ledger, overview, settings).
+
+## 2026-12-17 — Phase 8: Admin users, ledger, overview, settings ✅
+- `/admin` per AdminOverview.dc.html: queue cards (pending KYC with oldest, deposits and withdrawals with $ totals, open tickets), five KPI cards (users, deposited, withdrawn, earnings, AUM, each with this week/month), money in vs out bars, invested-by-service donut, sign-ups vs KYC approvals, "waiting for action" (oldest 10 across queues), 14/30/90-day range (D50).
+- `/admin/users` per AdminUsers.dc.html: filter chips with counts, search, table, quick-view panel with the adjust-balance form at ≥ 1280px (D52). `/admin/users/[id]`: header (KYC/role/status, ref, country, phone, joined, last seen, referral code, referred by, 2FA), actions (adjust balance drawer, edit profile, reset 2FA, promote with typed email, suspend with optional visible reason / unsuspend), tabs: overview (8 balance cards, portfolio chart, recent ledger), KYC (submissions + review panel), investments, deposits, withdrawals, ledger, referrals, support, emails.
+- `/admin/transactions` global ledger (ref search, type, date range, amount range, totals for the filter) and `/admin/transactions/[id]` (before → after, source links, adjustment reason + admin; the audit log itself stays unexposed).
+- `/admin/settings`: referrals, security, maintenance (confirm on toggle), deposit review time, notifications, marketing, contact, company register; one Save per card, audited with a before/after diff.
+- Crons: platform totals hourly, daily snapshots nightly (back-fills 90 days). Emails: `balance.adjusted`, `account.suspended`, `account.reactivated`.
+- Safety (D51): no self-adjust / self-suspend / self-reset / self-promote; promotion only for empty accounts.
+- Not yet: the profile's "Send email" action arrives with the email composer in Phase 9.
+- Tests: 105 unit/convex-test (+10: reason ≥ 10, adjustment + ledger + audit before/after, user views never show the reason, debit floor, earnings bucket, notify off, self/admin guards, suspend/unsuspend, reset 2FA, promote rules, list/filters, settings validation + audit diff, overview reconciles with balances before/after a refresh + snapshots, global ledger filters/totals) + Playwright admin flow on desktop and mobile, with a 360px overflow check on four admin pages.
+
+**Next:** Phase 9 (support + admin emails).

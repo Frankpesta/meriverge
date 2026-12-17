@@ -1,20 +1,16 @@
-import Link from "next/link";
-import { Card, PageBody } from "@/components/dashboard/primitives";
+import type { Metadata } from "next";
+import { AdminOverview } from "@/components/admin/AdminOverview";
+import { PageBody } from "@/components/dashboard/primitives";
 import { Topbar } from "@/components/dashboard/Topbar";
 
-// Placeholder — the overview (docs/06 §1, AdminOverview.dc.html) is built in Phase 8.
-export default function AdminOverview() {
+export const metadata: Metadata = { title: "Overview" };
+
+export default function AdminOverviewPage() {
   return (
     <>
-      <Topbar mode="admin" title="Overview" subtitle="Queues, platform totals and activity." />
+      <Topbar mode="admin" title="Overview" subtitle="Platform health and everything waiting on you." />
       <PageBody>
-        <Card className="p-6 text-mv-muted">
-          The overview dashboard arrives in a later phase. Meanwhile, review identity submissions in{" "}
-          <Link href="/admin/kyc" className="font-semibold text-mv-rose hover:underline">
-            KYC reviews
-          </Link>
-          .
-        </Card>
+        <AdminOverview />
       </PageBody>
     </>
   );

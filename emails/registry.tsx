@@ -1,7 +1,9 @@
 import type { ReactElement } from "react";
 import type { EmailBrand } from "./components/theme";
 import AccountWelcome from "./templates/AccountWelcome";
+import AccountStatus, { accountStatusSubjects, type AccountStatusKind } from "./templates/AccountStatus";
 import AdminAlert from "./templates/AdminAlert";
+import BalanceAdjusted, { balanceAdjustedSubject } from "./templates/BalanceAdjusted";
 import KycStatus, { kycSubjects, type KycStatusKind } from "./templates/KycStatus";
 import AuthCode from "./templates/AuthCode";
 import WithdrawalStatus, { withdrawalSubjects, type WithdrawalKind } from "./templates/WithdrawalStatus";
@@ -125,6 +127,29 @@ const security = (kind: SecurityEventKind): Entry => ({
   render: (brand, p) => <SecurityEvent brand={brand} kind={kind} firstName={str(p, "firstName")} when={when(p)} />,
 });
 
+const accountStatus = (kind: AccountStatusKind): Entry => ({
+  subject: () => accountStatusSubjects[kind],
+  render: (brand, p) => <AccountStatus brand={brand} kind={kind} firstName={str(p, "firstName")} reason={str(p, "reason")} />,
+});
+
+const direction = (p: Props): "credit" | "debit" => (str(p, "direction") === "debit" ? "debit" : "credit");
+
+const balanceAdjusted: Entry = {
+  subject: (p) => balanceAdjustedSubject(direction(p)),
+  render: (brand, p) => (
+    <BalanceAdjusted
+      brand={brand}
+      firstName={str(p, "firstName")}
+      direction={direction(p)}
+      bucket={str(p, "bucket") === "earnings" ? "earnings" : "available"}
+      amountCents={num(p, "amountCents")}
+      note={str(p, "note")}
+      reference={str(p, "ref")}
+      entryId={str(p, "entryId")}
+    />
+  ),
+};
+
 type Entry = { subject: (p: Props) => string; render: (brand: EmailBrand, p: Props) => ReactElement };
 
 export const templates = {
@@ -146,6 +171,9 @@ export const templates = {
   "deposit.received": deposit("received"),
   "deposit.approved": deposit("approved"),
   "deposit.rejected": deposit("rejected"),
+  "account.suspended": accountStatus("suspended"),
+  "account.reactivated": accountStatus("reactivated"),
+  "balance.adjusted": balanceAdjusted,
   "referral.reward": {
     subject: (p) => `You earned a ${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(num(p, "amountCents") / 100)} referral reward`,
     render: (brand, p) => (

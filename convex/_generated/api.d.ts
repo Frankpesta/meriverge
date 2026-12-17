@@ -9,11 +9,14 @@
  */
 
 import type * as account from "../account.js";
+import type * as admin_dashboard from "../admin/dashboard.js";
 import type * as admin_investments from "../admin/investments.js";
 import type * as admin_kyc from "../admin/kyc.js";
 import type * as admin_payments from "../admin/payments.js";
 import type * as admin_plans from "../admin/plans.js";
 import type * as admin_settings from "../admin/settings.js";
+import type * as admin_transactions from "../admin/transactions.js";
+import type * as admin_users from "../admin/users.js";
 import type * as admin_wallets from "../admin/wallets.js";
 import type * as auth from "../auth.js";
 import type * as crons from "../crons.js";
@@ -25,6 +28,7 @@ import type * as files from "../files.js";
 import type * as http from "../http.js";
 import type * as investments from "../investments.js";
 import type * as kyc from "../kyc.js";
+import type * as lib_adminLedger from "../lib/adminLedger.js";
 import type * as lib_audit from "../lib/audit.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_engine from "../lib/engine.js";
@@ -38,6 +42,7 @@ import type * as lib_money from "../lib/money.js";
 import type * as lib_notify from "../lib/notify.js";
 import type * as lib_password from "../lib/password.js";
 import type * as lib_plans from "../lib/plans.js";
+import type * as lib_portfolio from "../lib/portfolio.js";
 import type * as lib_rateLimit from "../lib/rateLimit.js";
 import type * as lib_referrals from "../lib/referrals.js";
 import type * as lib_refs from "../lib/refs.js";
@@ -69,11 +74,14 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   account: typeof account;
+  "admin/dashboard": typeof admin_dashboard;
   "admin/investments": typeof admin_investments;
   "admin/kyc": typeof admin_kyc;
   "admin/payments": typeof admin_payments;
   "admin/plans": typeof admin_plans;
   "admin/settings": typeof admin_settings;
+  "admin/transactions": typeof admin_transactions;
+  "admin/users": typeof admin_users;
   "admin/wallets": typeof admin_wallets;
   auth: typeof auth;
   crons: typeof crons;
@@ -85,6 +93,7 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   investments: typeof investments;
   kyc: typeof kyc;
+  "lib/adminLedger": typeof lib_adminLedger;
   "lib/audit": typeof lib_audit;
   "lib/auth": typeof lib_auth;
   "lib/engine": typeof lib_engine;
@@ -98,6 +107,7 @@ declare const fullApi: ApiFromModules<{
   "lib/notify": typeof lib_notify;
   "lib/password": typeof lib_password;
   "lib/plans": typeof lib_plans;
+  "lib/portfolio": typeof lib_portfolio;
   "lib/rateLimit": typeof lib_rateLimit;
   "lib/referrals": typeof lib_referrals;
   "lib/refs": typeof lib_refs;
