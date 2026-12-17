@@ -48,6 +48,8 @@ describe("dashboardGate", () => {
     const u = { ...base, status: "suspended" as const };
     expect(dashboardGate(u, "/dashboard")).toEqual({ kind: "redirect", to: "/dashboard/suspended" });
     expect(dashboardGate(u, "/dashboard/suspended")).toEqual({ kind: "ok" });
+    expect(dashboardGate(u, "/dashboard/support/new")).toEqual({ kind: "ok" });
+    expect(dashboardGate(u, "/dashboard/deposit")).toEqual({ kind: "redirect", to: "/dashboard/suspended" });
   });
   test("admins are sent to /admin", () => {
     expect(dashboardGate({ ...base, role: "admin" }, "/dashboard")).toEqual({ kind: "redirect", to: "/admin" });

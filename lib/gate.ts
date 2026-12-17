@@ -9,6 +9,8 @@ export type Me = FunctionReturnType<typeof api.users.me>;
 /** Dashboard routes allowed before KYC approval (docs/01 §3). */
 const KYC_ALLOW = [/^\/dashboard\/verification$/, /^\/dashboard\/settings(\/.*)?$/, /^\/dashboard\/notifications$/, /^\/dashboard\/support(\/.*)?$/];
 
+const SUPPORT = /^\/dashboard\/support(\/.*)?$/;
+
 export type GateResult = { kind: "ok" } | { kind: "redirect"; to: string } | { kind: "notFound" } | { kind: "signOut"; to: string };
 
 function withNext(path: string, next: string): string {
@@ -28,7 +30,8 @@ export function dashboardGate(me: Me, pathname: string): GateResult {
   if (s !== null || me === null) return s ?? { kind: "redirect", to: "/sign-in" };
   if (me.role === "admin") return { kind: "redirect", to: "/admin" };
   if (me.status === "suspended") {
-    return pathname === "/dashboard/suspended" ? { kind: "ok" } : { kind: "redirect", to: "/dashboard/suspended" };
+    // Suspended users keep support (docs/04 §12: support functions allow suspended users).
+    return pathname === "/dashboard/suspended" || SUPPORT.test(pathname) ? { kind: "ok" } : { kind: "redirect", to: "/dashboard/suspended" };
   }
   if (pathname === "/dashboard/suspended") return { kind: "redirect", to: "/dashboard" };
   if (me.kycStatus !== "approved") {

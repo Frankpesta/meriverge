@@ -10,11 +10,14 @@
 
 import type * as account from "../account.js";
 import type * as admin_dashboard from "../admin/dashboard.js";
+import type * as admin_emails from "../admin/emails.js";
+import type * as admin_emailsNode from "../admin/emailsNode.js";
 import type * as admin_investments from "../admin/investments.js";
 import type * as admin_kyc from "../admin/kyc.js";
 import type * as admin_payments from "../admin/payments.js";
 import type * as admin_plans from "../admin/plans.js";
 import type * as admin_settings from "../admin/settings.js";
+import type * as admin_support from "../admin/support.js";
 import type * as admin_transactions from "../admin/transactions.js";
 import type * as admin_users from "../admin/users.js";
 import type * as admin_wallets from "../admin/wallets.js";
@@ -48,8 +51,10 @@ import type * as lib_referrals from "../lib/referrals.js";
 import type * as lib_refs from "../lib/refs.js";
 import type * as lib_schedule from "../lib/schedule.js";
 import type * as lib_settings from "../lib/settings.js";
+import type * as lib_support from "../lib/support.js";
 import type * as lib_totp from "../lib/totp.js";
 import type * as lib_turnstile from "../lib/turnstile.js";
+import type * as lib_unsub from "../lib/unsub.js";
 import type * as lib_users from "../lib/users.js";
 import type * as lib_validators from "../lib/validators.js";
 import type * as notifications from "../notifications.js";
@@ -57,6 +62,7 @@ import type * as plans from "../plans.js";
 import type * as referrals from "../referrals.js";
 import type * as sessions from "../sessions.js";
 import type * as shell from "../shell.js";
+import type * as support from "../support.js";
 import type * as testing from "../testing.js";
 import type * as transactions from "../transactions.js";
 import type * as twoFactor from "../twoFactor.js";
@@ -75,11 +81,14 @@ import type {
 declare const fullApi: ApiFromModules<{
   account: typeof account;
   "admin/dashboard": typeof admin_dashboard;
+  "admin/emails": typeof admin_emails;
+  "admin/emailsNode": typeof admin_emailsNode;
   "admin/investments": typeof admin_investments;
   "admin/kyc": typeof admin_kyc;
   "admin/payments": typeof admin_payments;
   "admin/plans": typeof admin_plans;
   "admin/settings": typeof admin_settings;
+  "admin/support": typeof admin_support;
   "admin/transactions": typeof admin_transactions;
   "admin/users": typeof admin_users;
   "admin/wallets": typeof admin_wallets;
@@ -113,8 +122,10 @@ declare const fullApi: ApiFromModules<{
   "lib/refs": typeof lib_refs;
   "lib/schedule": typeof lib_schedule;
   "lib/settings": typeof lib_settings;
+  "lib/support": typeof lib_support;
   "lib/totp": typeof lib_totp;
   "lib/turnstile": typeof lib_turnstile;
+  "lib/unsub": typeof lib_unsub;
   "lib/users": typeof lib_users;
   "lib/validators": typeof lib_validators;
   notifications: typeof notifications;
@@ -122,6 +133,7 @@ declare const fullApi: ApiFromModules<{
   referrals: typeof referrals;
   sessions: typeof sessions;
   shell: typeof shell;
+  support: typeof support;
   testing: typeof testing;
   transactions: typeof transactions;
   twoFactor: typeof twoFactor;

@@ -9,6 +9,7 @@ import schema from "./schema";
 process.env.SITE_URL ??= "http://localhost:3000";
 process.env.EMAIL_FROM ??= "Meriverge <test@example.com>";
 process.env.EMAIL_REPLY_TO ??= "support@example.com";
+process.env.EMAIL_UNSUB_SECRET ??= "test-unsubscribe-secret";
 /* eslint-enable @convex-dev/no-process-env */
 
 export const modules = import.meta.glob("./**/*.*s");

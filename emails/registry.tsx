@@ -3,6 +3,8 @@ import type { EmailBrand } from "./components/theme";
 import AccountWelcome from "./templates/AccountWelcome";
 import AccountStatus, { accountStatusSubjects, type AccountStatusKind } from "./templates/AccountStatus";
 import AdminAlert from "./templates/AdminAlert";
+import AdminComposed from "./templates/AdminComposed";
+import SupportReply, { supportReplySubject } from "./templates/SupportReply";
 import BalanceAdjusted, { balanceAdjustedSubject } from "./templates/BalanceAdjusted";
 import KycStatus, { kycSubjects, type KycStatusKind } from "./templates/KycStatus";
 import AuthCode from "./templates/AuthCode";
@@ -150,6 +152,37 @@ const balanceAdjusted: Entry = {
   ),
 };
 
+const supportReply: Entry = {
+  subject: (p) => supportReplySubject(num(p, "number"), str(p, "subject")),
+  render: (brand, p) => (
+    <SupportReply brand={brand} firstName={str(p, "firstName")} subject={str(p, "subject")} number={num(p, "number")} ticketId={str(p, "ticketId")} excerpt={str(p, "excerpt")} />
+  ),
+};
+
+/** Admin-composed: `merge` carries the recipient's merge data; `unsubscribeUrl` only for broadcasts. */
+const composed: Entry = {
+  subject: (p) => {
+    const m = (p.merge ?? {}) as Record<string, string>;
+    return str(p, "subject").replace(/\{\{\s*(firstName|lastName|email)\s*\}\}/g, (_, k: string) => m[k] ?? "");
+  },
+  render: (brand, p) => {
+    const m = (p.merge ?? {}) as Record<string, unknown>;
+    const merge = { firstName: String(m.firstName ?? ""), lastName: String(m.lastName ?? ""), email: String(m.email ?? "") };
+    return (
+      <AdminComposed
+        brand={brand}
+        subject={str(p, "subject")}
+        preheader={str(p, "preheader")}
+        bodyJson={p.bodyJson}
+        ctaLabel={str(p, "ctaLabel")}
+        ctaUrl={str(p, "ctaUrl")}
+        merge={merge}
+        unsubscribeUrl={str(p, "unsubscribeUrl") || undefined}
+      />
+    );
+  },
+};
+
 type Entry = { subject: (p: Props) => string; render: (brand: EmailBrand, p: Props) => ReactElement };
 
 export const templates = {
@@ -174,6 +207,9 @@ export const templates = {
   "account.suspended": accountStatus("suspended"),
   "account.reactivated": accountStatus("reactivated"),
   "balance.adjusted": balanceAdjusted,
+  "support.reply": supportReply,
+  "admin.direct": composed,
+  "admin.campaign": composed,
   "referral.reward": {
     subject: (p) => `You earned a ${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(num(p, "amountCents") / 100)} referral reward`,
     render: (brand, p) => (

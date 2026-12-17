@@ -279,3 +279,41 @@
     stroke-dashoffset: 0;
   }
 }
+
+/* Rich-text editor content (admin email composer). Existing tokens only. */
+.mv-prose h2 {
+  margin: 1rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--mv-text);
+}
+.mv-prose h3 {
+  margin: 0.9rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--mv-text);
+}
+.mv-prose p {
+  margin: 0 0 0.75rem;
+}
+.mv-prose ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin: 0 0 0.75rem;
+}
+.mv-prose ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin: 0 0 0.75rem;
+}
+.mv-prose a {
+  color: var(--mv-rose);
+  text-decoration: underline;
+}
+.mv-prose hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 1rem 0;
+}

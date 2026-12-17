@@ -3,6 +3,7 @@
 import { usePaginatedQuery, useQuery } from "convex/react";
 import { ArrowLeftRight, CircleSlash, Search } from "lucide-react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { RefCode } from "@/components/data/display";
 import { Card, CardTitle, EmptyState, SkeletonBlock } from "@/components/dashboard/primitives";
@@ -19,13 +20,14 @@ const sel = "min-h-10 rounded-[10px] border border-white/12 bg-mv-ink-2 px-3 tex
 const DAY = 86_400_000;
 
 export function AdminLedger({ userId }: { userId?: string }) {
+  const params = useSearchParams();
   const [type, setType] = useState<LedgerType | "">("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [min, setMin] = useState("");
   const [max, setMax] = useState("");
-  const [refInput, setRefInput] = useState("");
-  const [ref, setRef] = useState("");
+  const [refInput, setRefInput] = useState(params.get("ref") ?? "");
+  const [ref, setRef] = useState(params.get("ref") ?? "");
   const filters = {
     type: type || undefined,
     from: from ? Date.parse(`${from}T00:00:00Z`) : undefined,

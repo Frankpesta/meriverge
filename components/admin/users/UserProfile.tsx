@@ -88,9 +88,14 @@ export function UserProfile({ userId }: { userId: string }) {
           </div>
           <div className="flex flex-col gap-2 lg:items-end">
             {p.role === "user" && !p.isSelf ? (
-              <Button size="sm" className="self-start lg:self-end" onClick={() => setAdjustOpen(true)}>
-                Adjust balance
-              </Button>
+              <div className="flex flex-wrap gap-2 self-start lg:self-end">
+                <Button asChild variant="secondary" size="sm" className="border-white/12">
+                  <Link href={`/admin/emails/new?userId=${p.id}`}>Send email</Link>
+                </Button>
+                <Button size="sm" onClick={() => setAdjustOpen(true)}>
+                  Adjust balance
+                </Button>
+              </div>
             ) : null}
             <UserActions
               isSelf={p.isSelf}
