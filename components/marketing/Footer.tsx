@@ -88,7 +88,7 @@ export function Footer({ settings, cta = true }: { settings: PublicSettings; cta
           </p>
         </div>
         <div className="mt-8 flex flex-wrap justify-between gap-4 text-[13px] text-mv-dim">
-          <span>© 2023 – {year} Meriverge. All rights reserved.</span>
+          <span>© 2013 – {year} Meriverge. All rights reserved.</span>
           <span className="flex gap-5">
             <Link href="/legal/privacy" className="text-mv-muted hover:text-mv-text">
               Privacy
