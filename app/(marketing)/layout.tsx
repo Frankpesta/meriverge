@@ -1,6 +1,6 @@
+import { SmartsuppChat } from "@/components/chat/SmartsuppChat";
 import { Footer } from "@/components/marketing/Footer";
 import { Nav } from "@/components/marketing/Nav";
-import { TawkChat } from "@/components/marketing/TawkChat";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { getPublicSettings } from "@/lib/publicData";
 
@@ -16,7 +16,7 @@ export default async function MarketingLayout({ children }: LayoutProps<"/">) {
       <main id="main">{children}</main>
       <Footer settings={settings} />
       <RevealObserver />
-      <TawkChat />
+      <SmartsuppChat />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SmartsuppChat } from "@/components/chat/SmartsuppChat";
 import { AppShell } from "@/components/dashboard/AppShell";
 import { ClientGate } from "@/components/gates/ClientGate";
 import { AuthProviders } from "@/components/providers/AuthProviders";
@@ -11,6 +12,7 @@ export default function DashboardLayout({ children }: LayoutProps<"/dashboard">)
     <AuthProviders>
       <ClientGate area="dashboard">
         <AppShell mode="user">{children}</AppShell>
+        <SmartsuppChat raiseOnMobile />
       </ClientGate>
     </AuthProviders>
   );

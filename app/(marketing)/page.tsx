@@ -38,11 +38,7 @@ export default async function Home() {
         <div className="pointer-events-none absolute -right-[120px] -top-20 size-[640px] rounded-full bg-[radial-gradient(circle,rgba(215,38,61,.28),transparent_65%)]" />
         <div className="relative mx-auto flex max-w-[1240px] flex-wrap items-center gap-12">
           <div className="min-w-0 flex-[1_1_540px]">
-            <p className="mv-hero-in inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/3 px-3.5 py-2 text-[13px] text-mv-text-2">
-              <span className="size-2 rounded-full bg-mv-signal shadow-[0_0_12px_var(--mv-signal)]" aria-hidden="true" />
-              {hero.eyebrow}
-            </p>
-            <h1 className="mt-7 font-display text-[clamp(56px,7.4vw,112px)] font-bold leading-[0.94] tracking-[-0.045em]">
+            <h1 className="font-display text-[clamp(56px,7.4vw,112px)] font-bold leading-[0.94] tracking-[-0.045em]">
               <span className="mv-hero-in inline-block" style={{ animationDelay: "120ms" }}>
                 Capital,
               </span>

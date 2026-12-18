@@ -1,6 +1,5 @@
 // Home page copy (docs/07 §2, Main.dc.html). Edit freely — components read from here.
 export const hero = {
-  eyebrow: "Now onboarding our founding investors",
   sub: "One secure account for crypto, forex, metals, energy and real estate — with real-time market data behind every decision.",
   trust: ["KYC-verified accounts", "2FA on every sign-in", "Human support, every day"],
 };
